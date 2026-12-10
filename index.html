@@ -36,12 +36,16 @@
 
       --thermoGlow: rgba(110,231,255,.40);
       --thermoGlowStrong: rgba(110,231,255,.85);
+      --neon-pink:#ff2fb3;
+      --neon-cyan:#00e5ff;
+      --neon-gold:#ffd700;
+      --neon-purple:#b517ff;
     }
 
     *{ box-sizing:border-box; }
     body{
       margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
       color: var(--text);
       background:
         radial-gradient(1100px 800px at 15% 10%, var(--panelAlt1), transparent 55%),
@@ -78,7 +82,7 @@
       flex: 0 0 auto;
     }
     .logo img{ width:100%; height:100%; object-fit:cover; }
-    .brand h1{ margin:0; font-size: 16px; font-weight: 1100; line-height: 1.1; }
+    .brand h1{ margin:0; font-size: 16px; font-weight: 1400; line-height: 1.1; text-transform:uppercase; letter-spacing:.06em; background:linear-gradient(90deg,#ffd700,#ff2fb3,#00e5ff,#b517ff); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 18px rgba(181,23,255,.35); }
     .brand p{ margin:2px 0 0; font-size: 12px; color: var(--muted); }
 
     .tabs{ display:flex; gap:10px; align-items:center; }
@@ -242,7 +246,14 @@
     /* Uma só barra de rolagem: a da página. Sem rolagens internas. */
     .installBar,.actionBar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:rgba(110,231,255,.10); border:1px solid rgba(110,231,255,.35); border-radius:18px; padding:14px; margin-bottom:12px; }
     .installBar h2,.actionBar h2{ margin:0; font-size:18px; font-weight:1300; }
-    .sectionTitle{ margin:0 0 8px; font-size:18px !important; font-weight:1300 !important; }
+    .sectionTitle{ margin:0 0 8px; font-size:18px !important; font-weight:1400 !important; text-transform:uppercase; letter-spacing:.05em; text-shadow:0 0 14px rgba(0,229,255,.45); }
+    .gameTag{ display:inline-block; font-size:11px; font-weight:1400; letter-spacing:.12em; text-transform:uppercase; padding:4px 10px; border-radius:999px; border:1px solid rgba(255,215,0,.55); background:linear-gradient(90deg,rgba(255,215,0,.22),rgba(255,47,179,.22)); color:#ffe98a; }
+    .heroCard{ background:linear-gradient(160deg, rgba(181,23,255,.20), rgba(0,229,255,.10) 45%, rgba(0,0,0,.25)); border:2px solid rgba(0,229,255,.35); }
+    .card{ border:2px solid rgba(181,23,255,.30); background:linear-gradient(180deg, rgba(181,23,255,.10), rgba(255,255,255,.06)); }
+    .btn.primary{ background:linear-gradient(90deg, rgba(0,229,255,.35), rgba(181,23,255,.35)); border-color:rgba(0,229,255,.65); text-transform:uppercase; letter-spacing:.04em; }
+    .btn.good{ background:linear-gradient(90deg, rgba(34,197,94,.35), rgba(0,229,255,.25)); }
+    .btn.bad{ background:linear-gradient(90deg, rgba(239,68,68,.35), rgba(255,47,179,.25)); }
+    .tabbtn.active{ background:linear-gradient(90deg, rgba(0,229,255,.28), rgba(181,23,255,.28)); border-color:rgba(0,229,255,.60); text-transform:uppercase; letter-spacing:.05em; }
     .sectionTitle .step{ display:inline-grid; place-items:center; width:30px; height:30px; border-radius:999px; background:rgba(110,231,255,.22); border:1px solid rgba(110,231,255,.50); margin-right:8px; font-size:15px; }
     .saveStatus{ font-size:13px; font-weight:1200; color:#a7f3d0; }
     .csvResult{ font-size:13px; line-height:1.5; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:10px 12px; margin-top:8px; white-space:pre-line; }
@@ -497,14 +508,26 @@
 
     .thermoWrap{ display:flex; gap: 18px; align-items:stretch; min-width:0; flex-wrap:wrap; }
     .thermoText{ min-width:0; }
+    /* Barra de XP do game: 10 níveis, % e selo de nível */
+    .xpHeader{ display:flex; gap:8px; align-items:center; justify-content:space-between; width:min(220px,100%); margin-bottom:8px; }
+    .levelBadge{ font-weight:1400; font-size:15px; letter-spacing:.08em; text-transform:uppercase; padding:8px 12px; border-radius:999px; border:2px solid var(--neon-gold); background:linear-gradient(90deg, rgba(255,215,0,.35), rgba(255,47,179,.30)); color:#fff; text-shadow:0 0 10px rgba(255,215,0,.8); box-shadow:0 0 18px rgba(255,215,0,.45); white-space:nowrap; }
+    .xpPct{ font-weight:1400; font-size:18px; color:var(--neon-cyan); text-shadow:0 0 12px rgba(0,229,255,.7); }
+    .xpBar{ position:relative; width:min(220px,100%); height:26px; margin-top:10px; border-radius:999px; border:2px solid rgba(255,255,255,.35); background:rgba(0,0,0,.45); overflow:hidden; box-shadow:0 0 16px rgba(0,229,255,.35); }
+    .xpFill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#b517ff,#00e5ff,#22c55e,#ffd700); background-size:200% 100%; animation:xpShine 2s linear infinite; transition:width .35s ease; box-shadow:0 0 18px rgba(255,215,0,.7); }
+    @keyframes xpShine{ 0%{ background-position:0% 0; } 100%{ background-position:200% 0; } }
+    .xpSegments{ position:absolute; inset:0; display:flex; }
+    .xpSeg{ flex:1; border-right:2px solid rgba(0,0,0,.55); }
+    .xpSeg:last-child{ border-right:none; }
+    .xpSeg.on{ background:rgba(255,255,255,.14); }
+    .xpLabel{ width:min(220px,100%); text-align:center; font-size:11px; font-weight:1200; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
     .thermoBox{
       position: relative;
-      width: min(190px, 100%);
+      width: min(220px, 100%);
       flex: 0 0 auto;
-      min-height: 380px;
+      min-height: 420px;
       border-radius: 26px;
-      border: 2px solid rgba(255,255,255,.28);
-      background: rgba(0,0,0,.22);
+      border: 3px solid var(--thermoGlowStrong);
+      background: linear-gradient(180deg, rgba(181,23,255,.28), rgba(0,229,255,.14) 50%, rgba(0,0,0,.30));
       padding: 14px;
       overflow:hidden;
       display:flex;
@@ -531,8 +554,9 @@
 
     .thermoTube{
       position: relative;
-      width: 92px;
-      min-height: 340px;
+      width: 110px;
+      min-height: 360px;
+      box-shadow:0 0 24px var(--thermoGlowStrong), inset 0 0 18px rgba(255,255,255,.15);
       border-radius: 999px;
       background: rgba(255,255,255,.12);
       border: 2px solid rgba(255,255,255,.28);
@@ -540,7 +564,9 @@
       z-index:1;
     }
     .thermoBands{ position:absolute; inset:0; display:flex; flex-direction:column; z-index:1; pointer-events:none; }
-    .band{ flex:1; border-bottom: 1px solid rgba(255,255,255,.12); opacity:.25; transition:.18s ease; }
+    .band{ flex:1; border-bottom: 2px solid rgba(0,0,0,.45); opacity:.25; transition:.18s ease; }
+    .band.active{ animation:bandGlow 1.6s ease-in-out infinite; }
+    @keyframes bandGlow{ 0%,100%{ filter:brightness(1); } 50%{ filter:brightness(1.45); } }
     .band:last-child{ border-bottom:none; }
     .band.active{ opacity:1; box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); }
 
@@ -575,8 +601,13 @@
     .tickNum{ font-size:13px; font-weight:1300; color: rgba(255,255,255,.92); width:18px; text-align:right; }
 
     .thermoText{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; gap:8px; }
-    .thermoText .title{ font-weight:1400; font-size:22px; }
+    .thermoText .title{ font-weight:1400; font-size:22px; text-transform:uppercase; letter-spacing:.06em; text-shadow:0 0 16px var(--thermoGlowStrong); }
     .thermoText .phrase{ font-size:15px; font-weight:1200; color: var(--text); }
+    /* Card de tarefa ao lado do termômetro */
+    .taskCard{ border:2px solid rgba(0,229,255,.55); background:linear-gradient(160deg, rgba(0,229,255,.16), rgba(181,23,255,.16)); border-radius:18px; padding:14px; box-shadow:0 0 22px rgba(0,229,255,.25); min-width:min(320px,100%); }
+    .taskCardTitle{ font-weight:1400; font-size:16px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; text-shadow:0 0 14px rgba(0,229,255,.6); }
+    .taskCard select{ font-weight:1200; }
+    .taskCard .btn{ font-size:14px; }
 
     .toast{
       position: fixed;
@@ -609,17 +640,21 @@
     }
     .maxMsgOverlay.show{ display:grid; }
     .maxMsgBox{
-      background: rgba(0,0,0,.55);
-      border: 1px solid rgba(255,255,255,.22);
+      background: linear-gradient(160deg, rgba(255,215,0,.28), rgba(255,47,179,.28) 55%, rgba(0,0,0,.75));
+      border: 3px solid var(--neon-gold);
       border-radius: 26px;
-      padding: 22px 18px;
-      box-shadow: 0 24px 70px rgba(0,0,0,.55);
+      padding: 28px 18px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 60px rgba(255,215,0,.55);
       text-align:center;
       max-width: 880px;
       width: calc(100% - 40px);
+      animation:maxPop .5s ease-out;
     }
-    .maxMsgBox .nm{ font-size: 40px; font-weight: 1400; text-transform: uppercase; }
-    .maxMsgBox .msg{ margin-top: 8px; font-size: 32px; font-weight: 1400; }
+    @keyframes maxPop{ 0%{ transform:scale(.7); opacity:0; } 70%{ transform:scale(1.06); } 100%{ transform:scale(1); opacity:1; } }
+    .maxMsgBox .nm{ font-size: clamp(28px,6vw,44px); font-weight: 1400; text-transform: uppercase; letter-spacing:.04em; }
+    .maxMsgBox .msg{ margin-top: 8px; font-size: clamp(26px,6vw,46px); font-weight: 1400; text-transform:uppercase; line-height:1.1; background:linear-gradient(90deg,#ffd700,#ff2fb3,#00e5ff,#ffd700); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 14px rgba(255,215,0,.65)); animation:maxGlow 1.4s ease-in-out infinite; }
+    @keyframes maxGlow{ 0%,100%{ filter:drop-shadow(0 0 10px rgba(255,215,0,.5)); } 50%{ filter:drop-shadow(0 0 24px rgba(255,215,0,.95)); } }
+    .maxMsgBox .maxSub{ margin-top:12px; font-size:clamp(16px,3.5vw,22px); font-weight:1300; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.6); }
     .blinkStars{
       margin-top: 10px;
       font-size: 26px;
@@ -995,41 +1030,65 @@
               </div>
 
               <div class="thermoWrap">
-                <div class="thermoBox" id="stuThermoBox">
-                  <div class="thermoTube">
-                    <div class="thermoBands" id="stuBands"></div>
-                    <div class="thermoFill" id="stuFill"></div>
-                    <div class="thermoActiveMark" id="stuMark"></div>
+                <div>
+                  <div class="xpHeader">
+                    <span class="levelBadge" id="stuLevelBadge">⭐ NÍVEL 0</span>
+                    <span class="xpPct" id="stuXpPct">0%</span>
                   </div>
-                  <div class="thermoTicks" id="stuTicks"></div>
+                  <div class="thermoBox" id="stuThermoBox">
+                    <div class="thermoTube">
+                      <div class="thermoBands" id="stuBands"></div>
+                      <div class="thermoFill" id="stuFill"></div>
+                      <div class="thermoActiveMark" id="stuMark"></div>
+                    </div>
+                    <div class="thermoTicks" id="stuTicks"></div>
+                  </div>
+                  <div class="xpBar" aria-label="Barra de XP">
+                    <div class="xpFill" id="stuXpFill"></div>
+                    <div class="xpSegments" id="stuXpSegments"></div>
+                  </div>
+                  <div class="xpLabel">Barra de XP • 10 níveis • 100 AURAS por nível • Máx: 1000</div>
                 </div>
 
                 <div class="thermoText">
                   <div class="title" id="stuThermoTitle">AURA</div>
                   <div class="phrase" id="stuThermoPhrase">Selecione um aluno para ver a faixa.</div>
 
-                  <div class="hr"></div>
-
-                  <div class="row">
-                    <select id="stuTask"></select>
-                    <button class="btn primary" id="btnApplyTask" type="button">Aplicar tarefa</button>
-                  </div>
-
-                  <div class="hr"></div>
-
-                  <div class="row">
-                    <button class="btn good" id="btnQuickPlus" type="button">✅ +100</button>
-                    <button class="btn bad" id="btnQuickMinus" type="button">❌ -100</button>
-                    <button class="btn ghost" id="btnClearHistoryAluno" type="button">🧹 Limpar histórico</button>
+                  <div class="taskCard">
+                    <div class="taskCardTitle">🎮 Aplicar tarefa</div>
+                    <div class="row">
+                      <select id="stuTask"></select>
+                      <button class="btn primary" id="btnApplyTask" type="button">Aplicar tarefa</button>
+                    </div>
+                    <div class="hr"></div>
+                    <div class="row">
+                      <button class="btn good" id="btnQuickPlus" type="button">✅ +100</button>
+                      <button class="btn bad" id="btnQuickMinus" type="button">❌ -100</button>
+                      <button class="btn ghost" id="btnClearHistoryAluno" type="button">🧹 Limpar histórico</button>
+                    </div>
+                    <div class="hint" style="margin-top:8px;">Cada tarefa vale 100 AURAS. A skin do aluno pode dar um bônus por cima.</div>
                   </div>
 
                   <div class="hint" style="margin-top:6px;">
-                    Ao atingir 1000, aparece “<b>NOME + VOCÊ TEM MUITA AURA!</b>” e cai estrelinha até clique/Enter.
+                    Ao atingir 1000, aparece “<b>PARABÉNS! VOCÊ TEM MUITA AURA</b>” e cai estrelinha até clique/Enter.
                   </div>
                 </div>
               </div>
 
             </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px; font-size:14px;">🎭 Atribuir skin — professor <span class="gameTag">Poder por AURAS</span></h3>
+            <div class="row">
+              <div style="flex:1 1 260px;">
+                <label>Skin (o aluno precisa ter as AURAS pedidas)</label>
+                <select id="selSkinAluno"></select>
+              </div>
+              <button class="btn primary" id="btnGrantSkinAluno" type="button">⚡ Atribuir skin ao aluno</button>
+            </div>
+            <div class="hint" id="alunoSkinInfo" style="margin-top:8px;">Selecione um aluno e uma skin para ver o significado e o poder.</div>
+            <div class="hint" style="margin-top:6px;">Skins: Sem Skin (0) • Ninja do Foco (100 AURAS, +10) • Mago da Recuperação (200, +20 na recuperação) • Guardião da Disciplina (300, penalidade -25%) • Alquimista do Progresso (500, +5 / +10 / -10%) • Skin Suprema (1000, +20 / +40 / -50%). A mesma regra do painel do professor vale aqui.</div>
           </div>
 
           <div class="card">
@@ -1047,7 +1106,8 @@
 <div class="maxMsgOverlay" id="maxMsgOverlay">
   <div class="maxMsgBox">
     <div class="nm" id="maxMsgName">ALUNO</div>
-    <div class="msg">VOCÊ TEM MUITA AURA!</div>
+    <div class="msg">PARABÉNS! VOCÊ TEM MUITA AURA</div>
+    <div class="maxSub">Você não só ganhou AURAS. Você virou a AURA! 🏆✨</div>
     <div class="blinkStars">⭐ ✨ ⭐ ✨ ⭐</div>
     <div class="hint" style="margin-top:10px; color: rgba(230,235,245,.86);">
       Clique ou aperte <b>Enter</b> para parar as estrelinhas.
@@ -1696,6 +1756,30 @@
     showToast(`Skin aplicada: ${skin.icon} ${skin.name}`);
   }
 
+  /* ATRIBUIR SKIN NO PAINEL DO ALUNO (professor) — usa a mesma regra de grantSkin */
+  function renderAlunoSkinGrant(){
+    const sel=$("selSkinAluno");
+    if(!sel) return;
+    if(!sel.options.length){
+      SKINS.forEach(s=>{
+        const opt=document.createElement("option");
+        opt.value=s.id;
+        opt.textContent=`${s.icon} ${s.name} — ${s.req||0} AURAS • ${skinPowerText(s)}`;
+        sel.appendChild(opt);
+      });
+    }
+    sel.value=state.ui.selectedSkinToGrant || "ninja";
+    const skin=getSkin(sel.value);
+    const st=getStudent();
+    const info=$("alunoSkinInfo");
+    if(info){
+      const req=skin.req||0;
+      const can=st ? st.auras>=req : false;
+      const status=!st ? "Selecione um aluno." : (can ? `✅ ${escapeHtml(st.name)} pode receber — tem ${st.auras} AURAS.` : `🔒 ${escapeHtml(st.name)} tem ${st.auras} AURAS e precisa de ${req}.`);
+      info.innerHTML=`<b>${escapeHtml(skin.icon)} ${escapeHtml(skin.name)}</b> — ${escapeHtml(skin.desc)}<br><b>Poder:</b> ${escapeHtml(skinPowerText(skin))}<br>${status}`;
+    }
+  }
+
   /* TASKS */
   function renderTasks(){
     const sel=$("stuTask");
@@ -1823,6 +1907,21 @@
     }
 
     const pct=clamp((auras/MAX_AURAS)*100,0,100);
+    const lvlBadge=$("stuLevelBadge");
+    if(lvlBadge) lvlBadge.textContent=`⭐ NÍVEL ${h}${h>=HEARTS_TOTAL?" • MÁXIMO":""}`;
+    const xpPctEl=$("stuXpPct");
+    if(xpPctEl) xpPctEl.textContent=`${Math.round(pct)}% XP`;
+    const xpFill=$("stuXpFill");
+    if(xpFill){ xpFill.style.width=pct+"%"; xpFill.style.background=`linear-gradient(90deg, #b517ff, ${tier.color}, #ffd700)`; }
+    const xpSegs=$("stuXpSegments");
+    if(xpSegs){
+      xpSegs.innerHTML="";
+      for(let i=1;i<=HEARTS_TOTAL;i++){
+        const s=document.createElement("div");
+        s.className="xpSeg"+(i<=h?" on":"");
+        xpSegs.appendChild(s);
+      }
+    }
     fill.style.height=pct+"%";
     fill.style.background=`linear-gradient(180deg, #ffffff, ${tier.color} 40%, ${tier.color})`;
     fill.style.filter=`saturate(${2.6+within*1.2}) contrast(${1.45+within*0.35}) brightness(${1.20+within*0.25})`;
@@ -2236,6 +2335,7 @@
 
     renderTasks();
     renderSkins();
+    renderAlunoSkinGrant();
     renderSchoolUI();
     renderStudentsTable();
     renderFilters();
@@ -2290,6 +2390,13 @@
   const bsd=$("btnShareDrive2"); if(bsd) bsd.onclick=cloudBackup;
 
   $("btnGrantSkin").onclick=grantSkin;
+  const selAlunoSkin=$("selSkinAluno");
+  if(selAlunoSkin) selAlunoSkin.onchange=()=>{
+    state.ui.selectedSkinToGrant=selAlunoSkin.value;
+    saveState(); renderSkins(); renderAlunoSkinGrant();
+  };
+  const btnGrantAluno=$("btnGrantSkinAluno");
+  if(btnGrantAluno) btnGrantAluno.onclick=grantSkin;
 
   $("btnApplyColorsProf").onclick=()=>applyManualFromInputs($("profC1").value,$("profC2").value,$("profC3").value);
   $("btnApplyColorsAluno").onclick=()=>applyManualFromInputs($("alunoC1").value,$("alunoC2").value,$("alunoC3").value);
