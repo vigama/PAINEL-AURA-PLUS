@@ -707,12 +707,12 @@
             <div style="font-weight:1300; font-size:13px;">Onde quer guardar o backup?</div>
             <div class="hint" style="margin:4px 0 10px;">Os dados já foram salvos neste computador. Escolha onde guardar uma cópia para levar para casa:</div>
             <div class="row">
-              <button class="btn primary" id="btnSaveDownload" type="button">💾 Baixar arquivo (pendrive / computador)</button>
-              <button class="btn good" id="btnSaveEmail" type="button">✉️ Enviar por e-mail</button>
-              <button class="btn ghost" id="btnSaveCloud" type="button">☁️ Guardar na nuvem (Google Drive)</button>
+              <button class="btn primary" id="btnSaveDownload" type="button">💾 Baixar backup (pendrive / computador)</button>
+              <button class="btn good" id="btnSaveEmail" type="button">✉️ Enviar backup por e-mail</button>
+              <button class="btn ghost" id="btnSaveCloud" type="button">☁️ Guardar backup na nuvem (Google Drive)</button>
               <button class="btn ghost" id="btnSaveShare" type="button">📤 Compartilhar</button>
             </div>
-            <div class="hint" style="margin-top:8px;">No e-mail e na nuvem, primeiro baixa o arquivo — depois é só anexar / subir esse arquivo.</div>
+            <div class="hint" style="margin-top:8px;">⚠️ O arquivo de backup <b>não abre o painel sozinho</b> — ele só guarda os dados (um monte de letras é normal, é o arquivo de dados). Para abrir o painel em outra máquina, use o link <b>https://vigama.github.io/PAINEL-AURA-PLUS/</b> e depois clique em “Carregar backup salvo” e escolha esse arquivo.</div>
           </div>
         </div>
         <button class="btn good" id="btnSaveAllProf2" type="button">💾 Salvar dados</button>
@@ -1215,7 +1215,7 @@
   function cloudBackup(){
     downloadJsonBackup();
     window.open("https://drive.google.com/drive/my-drive","_blank","noopener");
-    showToast("Arquivo baixado — suba-o no Google Drive ☁️");
+    showToast("Backup baixado — suba-o no Google Drive. Depois, abra o painel pelo link e carregue esse backup. ☁️");
   }
   async function shareBackup(){
     const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
