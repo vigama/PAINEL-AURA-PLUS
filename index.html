@@ -703,6 +703,17 @@
           <span class="saveStatus" id="saveStatusProf">Ainda não salvo nesta sessão.</span>
           <div class="hint" style="margin-top:10px; line-height:1.6;"><b>Vai abrir em casa?</b><br/>1️⃣ Na escola, clique em “Salvar dados” e guarde o arquivo que baixar (pendrive, e-mail ou Drive).<br/>2️⃣ Em casa, abra o link do painel e clique em “Carregar backup salvo”.<br/>3️⃣ Escolha o arquivo guardado. Pronto — os alunos, as AURAS, as skins e o histórico voltam.</div>
           <div class="hint" style="margin-top:8px;">Em outro computador? <a href="#" id="lnkLoadBackup" style="color:inherit; font-weight:1200;">Carregar backup salvo</a></div>
+          <div class="card hidden" id="saveOptions" style="margin-top:10px;">
+            <div style="font-weight:1300; font-size:13px;">Onde quer guardar o backup?</div>
+            <div class="hint" style="margin:4px 0 10px;">Os dados já foram salvos neste computador. Escolha onde guardar uma cópia para levar para casa:</div>
+            <div class="row">
+              <button class="btn primary" id="btnSaveDownload" type="button">💾 Baixar arquivo (pendrive / computador)</button>
+              <button class="btn good" id="btnSaveEmail" type="button">✉️ Enviar por e-mail</button>
+              <button class="btn ghost" id="btnSaveCloud" type="button">☁️ Guardar na nuvem (Google Drive)</button>
+              <button class="btn ghost" id="btnSaveShare" type="button">📤 Compartilhar</button>
+            </div>
+            <div class="hint" style="margin-top:8px;">No e-mail e na nuvem, primeiro baixa o arquivo — depois é só anexar / subir esse arquivo.</div>
+          </div>
         </div>
         <button class="btn good" id="btnSaveAllProf2" type="button">💾 Salvar dados</button>
       </div>
@@ -1183,14 +1194,39 @@
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(a.href);
   }
-  /* Salvar dados: persiste nome, série, turma, escola, AURAS, skinId, histórico e conquistas em localStorage + backup JSON */
+  /* Salvar dados: persiste nome, série, turma, escola, AURAS, skinId, histórico e conquistas em localStorage + mostra onde guardar o backup */
   function saveAllData(){
     try{ saveState(); }catch(e){ showToast("Não consegui salvar neste navegador 😕"); return; }
-    downloadJsonBackup();
     const t=stampNow();
-    const p=$("saveStatusProf"); if(p) p.textContent=`Salvo às ${t} ✅ — backup JSON baixado.`;
-    const a=$("saveStatusAluno"); if(a) a.textContent=`Salvo às ${t} ✅ — backup JSON baixado.`;
+    const p=$("saveStatusProf"); if(p) p.textContent=`Salvo às ${t} ✅ — escolha onde guardar o backup abaixo.`;
+    const a=$("saveStatusAluno"); if(a) a.textContent=`Salvo às ${t} ✅ — escolha onde guardar o backup.`;
+    const opt=$("saveOptions"); if(opt) opt.classList.remove("hidden");
     showToast(`Dados salvos às ${t} 💾`);
+    if(opt) opt.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function emailBackup(){
+    downloadJsonBackup();
+    const d=new Date().toLocaleDateString("pt-BR");
+    const subject=encodeURIComponent(`Backup Painel de AURAS — ${d}`);
+    const body=encodeURIComponent(`Olá!\n\nSegue em anexo o backup do Painel de AURAS de ${d}, com alunos, AURAS, skins e histórico.\n\nPara usar em casa: abra o link do painel e clique em "Carregar backup salvo", depois escolha esse arquivo.\n\nLink do painel: https://vigama.github.io/PAINEL-AURA-PLUS/`);
+    window.location.href=`mailto:?subject=${subject}&body=${body}`;
+    showToast("Arquivo baixado — anexe-o no e-mail ✉️");
+  }
+  function cloudBackup(){
+    downloadJsonBackup();
+    window.open("https://drive.google.com/drive/my-drive","_blank","noopener");
+    showToast("Arquivo baixado — suba-o no Google Drive ☁️");
+  }
+  async function shareBackup(){
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const d=new Date();
+    const stamp=d.toISOString().slice(0,10)+"_"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
+    const file=new File([blob],`backup_auras_${stamp}.json`,{type:"application/json"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file], title:"Backup Painel de AURAS", text:"Backup do Painel de AURAS com alunos, AURAS, skins e histórico."}); return; }catch(e){ /* usuário cancelou */ return; }
+    }
+    downloadJsonBackup();
+    showToast("Compartilhar não disponível aqui — arquivo baixado 📤");
   }
   function downloadPanel(){
     const html="<!doctype html>\n"+document.documentElement.outerHTML;
@@ -2204,6 +2240,10 @@
   $("btnSaveAllProf").onclick=saveAllData;
   $("btnSaveAllProf2").onclick=saveAllData;
   $("btnSaveAllAluno").onclick=saveAllData;
+  const bdl=$("btnSaveDownload"); if(bdl) bdl.onclick=()=>{ downloadJsonBackup(); showToast("Backup baixado 💾 — guarde no pendrive ou no computador."); };
+  const bem=$("btnSaveEmail"); if(bem) bem.onclick=emailBackup;
+  const bcl=$("btnSaveCloud"); if(bcl) bcl.onclick=cloudBackup;
+  const bsh=$("btnSaveShare"); if(bsh) bsh.onclick=shareBackup;
 
   $("btnGrantSkin").onclick=grantSkin;
 
