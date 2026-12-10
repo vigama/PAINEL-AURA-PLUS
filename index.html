@@ -440,14 +440,14 @@
     /* Painel do aluno mais largo: abaixo de 1400px os filtros vão para cima e
        o jogador ocupa a largura toda; o termômetro + Aplicar Tarefa cabem lado
        a lado a partir de 900px (auditoria de largura no fim do CSS). */
-    @media (max-width: 899px){
+    @media (max-width: 799px){
       .heroGrid{ grid-template-columns: minmax(0,1fr); }
       .studentGrid{ grid-template-columns: minmax(0,1fr); }
     }
-    @media (min-width: 900px) and (max-width: 1399px){
+    @media (min-width: 800px) and (max-width: 1399px){
       .studentGrid{ grid-template-columns: minmax(0,1fr); }
-      .heroGrid{ grid-template-columns: minmax(0,200px) minmax(0,1fr); gap:12px; }
-      .thermoWrap{ display:grid; grid-template-columns: minmax(0,170px) minmax(120px,1fr) minmax(0,250px); gap:12px; align-items:start; }
+      .heroGrid{ grid-template-columns: minmax(0,180px) minmax(0,1fr); gap:12px; }
+      .thermoWrap{ display:grid; grid-template-columns: minmax(0,160px) minmax(110px,1fr) minmax(0,230px); gap:12px; align-items:start; }
       .thermoCol{ align-items:flex-start; }
     }
 
@@ -552,6 +552,7 @@
     .thermoWrap{ display:flex; flex-direction:column; gap:16px; align-items:stretch; min-width:0; width:100%; }
     .thermoWrap > *{ min-width:0; max-width:100%; }
     .thermoCol{ display:flex; flex-direction:column; align-items:center; width:100%; min-width:0; }
+    .thermoTitle{ font-weight:1400; font-size:clamp(18px,2.4vw,24px); letter-spacing:.08em; text-transform:uppercase; text-align:center; margin-bottom:8px; background:linear-gradient(90deg,#ff2fb3,#00e5ff,#ffd700); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 18px rgba(0,229,255,.35); }
     .thermoText{ min-width:0; overflow-wrap:break-word; }
     .thermoText .title, .thermoText .phrase, .thermoText .hint{ white-space:normal; overflow-wrap:break-word; max-width:100%; }
     @media (min-width: 1400px){
@@ -1093,6 +1094,7 @@
 
               <div class="thermoWrap">
                 <div class="thermoCol">
+                  <div class="thermoTitle">🌡️ Termômetro de Aura</div>
                   <div class="xpHeader">
                     <span class="levelBadge" id="stuLevelBadge">⭐ NÍVEL 0</span>
                     <span class="xpPct" id="stuXpPct">0%</span>
