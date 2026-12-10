@@ -708,6 +708,15 @@
       z-index: 9999;
     }
     .toast.show{ opacity:1; transform: translateX(-50%) translateY(-6px); }
+    .wizardOverlay{ position:fixed; inset:0; display:none; place-items:center; z-index:9998; background:rgba(10,6,30,.72); padding:16px; }
+    .wizardOverlay.show{ display:grid; }
+    .wizardBox{ background:linear-gradient(160deg,#241048,#12082b); border:2px solid rgba(0,229,255,.55); border-radius:24px; padding:24px; max-width:560px; width:100%; box-shadow:0 24px 70px rgba(0,0,0,.6), 0 0 32px rgba(0,229,255,.35); text-align:left; }
+    .wizardBox h2{ margin:0 0 4px; font-size:26px; }
+    .wizardBox .wizardStepTitle{ font-size:20px; font-weight:1400; margin:14px 0 8px; }
+    .wizardBox .wizardStepText{ font-size:16px; line-height:1.6; color:rgba(255,255,255,.92); }
+    .wizardBox .wizardDots{ font-size:14px; font-weight:1200; color:rgba(255,255,255,.75); margin-top:14px; }
+    .wizardBox .row{ margin-top:16px; }
+    .autoSavePill{ font-size:12px; font-weight:1200; padding:8px 10px; border-radius:999px; border:1px solid rgba(34,197,94,.5); background:rgba(34,197,94,.16); color:#fff; white-space:nowrap; }
 
     /* Overlay MUITA AURA */
     .maxMsgOverlay{
@@ -789,6 +798,8 @@
     <div class="tabs">
       <button class="tabbtn active" id="tabProf" type="button">👨‍🏫 Professor</button>
       <button class="tabbtn" id="tabAluno" type="button">🧑‍🎓 Aluno</button>
+      <button class="btn ghost" id="btnWizard" type="button">❓ Ajuda / Passo a passo</button>
+      <span class="autoSavePill" id="autoSaveStatus" role="status">💾 Salvo automaticamente</span>
     </div>
   </header>
 
@@ -898,6 +909,19 @@
           <div class="hint" style="margin-top:6px;">O nome e a disciplina aparecem no topo do painel e são salvos junto com os dados (vão no backup).</div>
 
           <div class="hr"></div>
+          <div class="row">
+            <div style="flex:1 1 240px;">
+              <label>Código da turma</label>
+              <div style="font-size:20px; font-weight:1400; letter-spacing:.08em;" id="turmaCode">AURA-····</div>
+              <div class="hint" style="margin-top:4px;">Guarde este código. Ele identifica a sua turma quando você levar os dados para outro aparelho.</div>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn primary" id="btnCopyTurmaLink" type="button">🔗 Copiar link da turma</button>
+            </div>
+          </div>
+          <div class="hint" style="margin-top:6px;">O link carrega os dados dentro dele — guarde-o no WhatsApp ou no e-mail. Se a turma for muito grande, o link fica longo; nesse caso, use o backup (o arquivo que o botão “Salvar dados” baixa).</div>
+
+          <div class="hr"></div>
           <div class="list" id="listSchools"></div>
         </div>
 
@@ -939,6 +963,18 @@
             <div style="flex:1 1 220px;">
               <label>Escola</label>
               <select id="selStuSchool"></select>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <div class="row">
+            <div style="flex:1 1 260px;">
+              <label>Adicionar vários alunos de uma vez — um nome por linha</label>
+              <textarea id="inpBulkStudents" rows="3" placeholder="Ana&#10;Bruno&#10;Carla" style="width:100%;"></textarea>
+              <div class="hint" style="margin-top:4px;">Escreva um nome em cada linha. A série e a turma são as que você já escreveu acima.</div>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn primary" id="btnBulkAddStudents" type="button">➕ Adicionar alunos</button>
             </div>
           </div>
 
@@ -1240,6 +1276,20 @@
   </section>
 </div>
 
+<div class="wizardOverlay" id="wizardOverlay" role="dialog" aria-label="Passo a passo">
+  <div class="wizardBox">
+    <h2>👋 Vamos começar?</h2>
+    <div class="hint">São só 3 passos. Você pode voltar aqui quando quiser, no botão “Ajuda / Passo a passo”.</div>
+    <div class="wizardStepTitle" id="wizardStepTitle">Passo 1 de 3</div>
+    <div class="wizardStepText" id="wizardStepText"></div>
+    <div class="wizardDots" id="wizardDots">● ○ ○</div>
+    <div class="row">
+      <button class="btn primary" id="btnWizardNext" type="button">Próximo ➡️</button>
+      <button class="btn ghost" id="btnWizardSkip" type="button">Pular</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <div class="maxMsgOverlay" id="maxMsgOverlay">
@@ -1336,6 +1386,8 @@
   const DEFAULT_STATE = () => ({
     teacherName: "",
     teacherSubject: "",
+    turmaCode: "",
+    wizardSeen: false,
     tasks: TASKS_DEFAULT.map(x=>({...x})),
     taskValue: 100,
     activeSchoolId: null,
@@ -1387,6 +1439,8 @@
       const obj=JSON.parse(raw);
       if(typeof obj.teacherName!=="string") obj.teacherName="";
       if(typeof obj.teacherSubject!=="string") obj.teacherSubject="";
+      if(typeof obj.turmaCode!=="string") obj.turmaCode="";
+      if(typeof obj.wizardSeen!=="boolean") obj.wizardSeen=false;
       if(!Array.isArray(obj.tasks) || !obj.tasks.length) obj.tasks=TASKS_DEFAULT.map(x=>({...x}));
       obj.tasks=obj.tasks.filter(x=>x && typeof x.id==="string" && typeof x.label==="string").map(x=>({
         id:x.id, label:x.label,
@@ -1418,8 +1472,123 @@
       return DEFAULT_STATE();
     }
   }
-  function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function saveState(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const el=document.getElementById("autoSaveStatus");
+    if(el) el.textContent=`💾 Salvo automaticamente às ${stampNow()} ✅`;
+  }
   function stampNow(){ return new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+  const PANEL_URL="https://vigama.github.io/PAINEL-AURA-PLUS/";
+  function generateTurmaCode(){
+    const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let s="";
+    for(let i=0;i<4;i++) s+=chars[Math.floor(Math.random()*chars.length)];
+    return "AURA-"+s;
+  }
+  function ensureTurmaCode(){
+    if(!state.turmaCode){ state.turmaCode=generateTurmaCode(); saveState(); }
+    const el=$("turmaCode"); if(el) el.textContent=state.turmaCode;
+  }
+  function encodeStateToHash(obj){
+    const bytes=new TextEncoder().encode(JSON.stringify(obj));
+    let bin=""; const chunk=0x8000;
+    for(let i=0;i<bytes.length;i+=chunk) bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+chunk));
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function decodeStateFromHash(hash){
+    let b64=hash.replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length%4) b64+="=";
+    const bin=atob(b64);
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function buildTurmaLink(){
+    saveState();
+    return PANEL_URL+"#turma="+encodeStateToHash(state);
+  }
+  function loadTurmaFromHash(){
+    const m=(location.hash||"").match(/#turma=([A-Za-z0-9_-]+)/);
+    if(!m) return false;
+    let obj;
+    try{ obj=decodeStateFromHash(m[1]); }catch{ showToast("Não consegui abrir este link da turma 😕"); return false; }
+    if(!obj || typeof obj!=="object") return false;
+    if(!confirm("Carregar os dados desta turma? Isso vai substituir o que está neste aparelho.")) return true;
+    state=obj;
+    if(typeof state.teacherName!=="string") state.teacherName="";
+    if(typeof state.teacherSubject!=="string") state.teacherSubject="";
+    if(typeof state.turmaCode!=="string") state.turmaCode="";
+    if(typeof state.wizardSeen!=="boolean") state.wizardSeen=false;
+    if(!Array.isArray(state.tasks) || !state.tasks.length) state.tasks=TASKS_DEFAULT.map(x=>({...x}));
+    if(typeof state.taskValue!=="number" || !isFinite(state.taskValue)) state.taskValue=100;
+    if(!state.ui) state.ui=DEFAULT_STATE().ui;
+    if(!state.schools) state.schools=[];
+    if(!state.students) state.students=[];
+    state.students.forEach(s=>{
+      if(!s.skinId) s.skinId="none";
+      if(!Array.isArray(s.historico)) s.historico=[];
+      if(typeof s.auras!=="number") s.auras=MIN_AURAS;
+      s.auras=clamp(s.auras, MIN_AURAS, MAX_AURAS);
+    });
+    ensureTurmaCode();
+    saveState(); renderAll();
+    showToast("Dados da turma carregados ✅");
+    return true;
+  }
+  const WIZARD_STEPS=[
+    { title:"Passo 1 de 3 — Sua escola e você", text:"Escreva o nome da escola, o seu nome e a sua matéria na seção “Escola”. É só isso para começar.", target:"inpSchoolName", tab:"prof" },
+    { title:"Passo 2 de 3 — Seus alunos", text:"Escreva o nome de cada aluno, a série e a turma, e clique em “Adicionar”. Para vários alunos de uma vez, escreva um nome em cada linha no campo “Adicionar vários alunos”. Ou traga a lista pronta da escola.", target:"inpStuName", tab:"prof" },
+    { title:"Passo 3 de 3 — Dar AURAS", text:"Clique num aluno, abra o painel do Aluno e clique em “Aplicar tarefa”. Cada tarefa vale as AURAS que você escolheu. Quando o aluno chegar a 5000, aparece a comemoração!", target:"stuTask", tab:"aluno" }
+  ];
+  let wizardStep=0;
+  function showWizardStep(i){
+    wizardStep=i;
+    const s=WIZARD_STEPS[i];
+    $("wizardStepTitle").textContent=s.title;
+    $("wizardStepText").textContent=s.text;
+    $("wizardDots").textContent=["● ○ ○","○ ● ○","○ ○ ●"][i];
+    $("btnWizardNext").textContent = i<WIZARD_STEPS.length-1 ? "Próximo ➡️" : "Começar a usar 🚀";
+  }
+  function openWizard(){
+    wizardStep=0;
+    showWizardStep(0);
+    $("wizardOverlay").classList.add("show");
+  }
+  function closeWizard(){
+    $("wizardOverlay").classList.remove("show");
+    state.wizardSeen=true; saveState();
+  }
+  function wizardNext(){
+    const s=WIZARD_STEPS[wizardStep];
+    if(wizardStep<WIZARD_STEPS.length-1){
+      wizardStep++;
+      showWizardStep(wizardStep);
+      return;
+    }
+    closeWizard();
+    setTab(s.tab||"prof");
+    const el=$(s.target); if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    if(s.target==="stuTask") setTab("aluno");
+  }
+  function addBulkStudents(){
+    const lines=($("inpBulkStudents").value||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    if(!lines.length){ showToast("Escreva pelo menos um nome 🙂"); return; }
+    const serie=normalizeText($("inpStuSerie").value);
+    const turma=normalizeText($("inpStuTurma").value);
+    const schoolId=$("selStuSchool").value||state.activeSchoolId||null;
+    let added=0;
+    lines.forEach(name=>{
+      if(state.students.some(s=>s.name.toLowerCase()===name.toLowerCase() && s.turma===turma)) return;
+      state.students.push({ id:uid(), name, serie, turma, schoolId, avatarDataUrl:null, auras:MIN_AURAS, skinId:"none",
+        historico:[{quando:nowStr(),acao:"Aluno cadastrado",delta:0,auras:MIN_AURAS,coracoes:heartsCount(MIN_AURAS),emoji:"🧑‍🎓"}],
+        createdAt:nowStr(), updatedAt:nowStr() });
+      added++;
+    });
+    if(!state.selectedId && state.students[0]) state.selectedId=state.students[0].id;
+    $("inpBulkStudents").value="";
+    saveState(); renderAll();
+    showToast(added? `${added} aluno(s) adicionado(s) 🧑‍🎓` : "Esses alunos já estavam na lista 🙂");
+  }
   function downloadJsonBackup(){
     saveState();
     const d=new Date();
@@ -2581,6 +2750,7 @@
     applyPanelBgImage();
 
     renderTeacherInfo();
+    ensureTurmaCode();
     renderTasks();
     renderSkins();
     renderAlunoSkinGrant();
@@ -2595,6 +2765,16 @@
   /* EVENTS */
   $("tabProf").onclick=()=>setTab("prof");
   $("tabAluno").onclick=()=>setTab("aluno");
+  const bw=$("btnWizard"); if(bw) bw.onclick=openWizard;
+  const bwn=$("btnWizardNext"); if(bwn) bwn.onclick=wizardNext;
+  const bws=$("btnWizardSkip"); if(bws) bws.onclick=closeWizard;
+  const bct=$("btnCopyTurmaLink");
+  if(bct) bct.onclick=async ()=>{
+    const link=buildTurmaLink();
+    try{ await navigator.clipboard.writeText(link); showToast("Link da turma copiado 🔗 — cole no WhatsApp ou no e-mail."); }
+    catch(e){ prompt("Copie o link da turma:", link); }
+  };
+  const bba=$("btnBulkAddStudents"); if(bba) bba.onclick=addBulkStudents;
 
   $("btnAddSchool").onclick=addSchool;
   const inpTN=$("inpTeacherName");
@@ -2730,6 +2910,8 @@
         if(typeof state.taskValue!=="number" || !isFinite(state.taskValue) || state.taskValue<1 || state.taskValue>1000) state.taskValue=100;
         if(typeof state.teacherName!=="string") state.teacherName="";
         if(typeof state.teacherSubject!=="string") state.teacherSubject="";
+        if(typeof state.turmaCode!=="string") state.turmaCode="";
+        if(typeof state.wizardSeen!=="boolean") state.wizardSeen=false;
         if(!state.ui) state.ui=DEFAULT_STATE().ui;
         if(!state.ui.manualColors) state.ui.manualColors=DEFAULT_STATE().ui.manualColors;
         if(!state.schools) state.schools=[];
@@ -2756,8 +2938,10 @@
   if(lnkLoad) lnkLoad.onclick=(e)=>{ e.preventDefault(); importJson(); };
 
   /* INIT */
+  const turmaLoaded=loadTurmaFromHash();
   setTab(state.ui.tab || "prof");
   renderAll();
+  if(!turmaLoaded && !state.wizardSeen && !state.schools.length && !state.students.length) openWizard();
 
   /* FUNCTIONS MISSING in this section are already declared above:
      applyPaletteFull, renderPaletteChips, syncColorInputs, applyManualFromInputs,
