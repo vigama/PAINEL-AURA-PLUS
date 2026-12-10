@@ -789,6 +789,91 @@
       8%{ opacity: 1; }
       100%{ transform: translateY(112vh) rotate(520deg) scale(1.15); opacity: 0; }
     }
+
+    /* ============ VERSÃO CELULAR (até 700px) — só vale no celular; o
+       computador (>=900px) não muda nada. Este bloco vem por último no CSS
+       para sobrepor as regras de 600px+ que colocavam "Aplicar tarefa" ao
+       lado do termômetro. ============ */
+    @media (max-width: 700px){
+      html, body{ overflow-x:hidden; }
+      .wrap{ padding:10px; }
+      /* Cabeçalho: título menor, abas empilham em 2 por linha, botão de ajuda
+         e selo de salvamento ocupam a largura toda */
+      header{ flex-direction:column; align-items:stretch; gap:10px; }
+      .brand{ padding:10px 12px; }
+      .brand h1{ font-size:20px; }
+      .brand p{ font-size:13px; }
+      .logo{ width:44px; height:44px; }
+      .tabs{ width:100%; gap:8px; }
+      .tabs .tabbtn, .tabs .btn{ flex:1 1 calc(50% - 4px); min-height:44px; }
+      .tabs .autoSavePill{ flex:1 1 100%; text-align:center; white-space:normal; }
+      /* Painel do professor: 1 coluna, cartões na largura toda */
+      .teacherGrid{ column-count:1; }
+      .panel .bd{ padding:10px 10px 14px; }
+      .card{ padding:12px; }
+      .panel .hd{ grid-template-columns:1fr; text-align:center; }
+      .schoolLogoBig{ justify-self:center; }
+      .schoolTitleCenter b{ font-size:22px; }
+      .sectionTitle{ font-size:16px !important; }
+      .installBar, .actionBar{ padding:10px; }
+      .installBar .btn, .actionBar .btn{ flex:1 1 100%; }
+      .installBar h2, .actionBar h2{ font-size:16px; }
+      /* Botões e campos grandes para o dedo (mín. 44px) e fonte legível;
+         16px nos campos evita o zoom automático do iPhone ao tocar */
+      .btn, .tabbtn{ min-height:44px; font-size:15px; }
+      input[type="text"], input[type="number"], select, textarea{
+        min-height:44px; font-size:16px; padding:12px;
+      }
+      input[type="file"]{ min-height:44px; font-size:15px; }
+      label{ font-size:14px; }
+      .hint{ font-size:14px; }
+      .chip{ min-height:44px; font-size:14px; }
+      .tdBtns .btn{ min-height:44px; }
+      /* Painel do aluno empilha: foto, termômetro, texto e só depois a
+         tarefa, tudo na largura toda — nada ao lado, nada cortado */
+      .studentGrid{ grid-template-columns:minmax(0,1fr); }
+      .heroGrid{ grid-template-columns:minmax(0,1fr); }
+      .heroCard{ position:relative; top:auto; }
+      .thermoWrap{ display:flex; flex-direction:column; gap:14px; }
+      .thermoLeft{ display:flex; flex-direction:column; gap:10px; }
+      .thermoCol{ align-items:center; }
+      .avatarCol{ align-items:center; }
+      .bigAvatarWrap{ width:min(200px,100%); }
+      .pointsNear{ width:100%; }
+      .thermoBox{ width:min(200px,100%); min-height:320px; }
+      .thermoTube{ min-height:260px; }
+      .xpHeader, .xpBar, .xpLabel{ width:100%; }
+      .thermoText .phrase{ font-size:15px; }
+      /* Aplicar tarefa: campo na largura toda, botão na largura toda,
+         botões rápidos 2 por linha (+100 / -100) e Limpar embaixo */
+      .taskCard{ padding:12px; }
+      .taskCard .row{ flex-direction:column; align-items:stretch; }
+      .taskCard select{ flex:1 1 100%; width:100%; }
+      .taskCard .row .btn{ flex:1 1 calc(50% - 5px); min-height:44px; font-size:15px; padding:12px 8px; }
+      .taskCard .row .btn:last-child{ flex-basis:100%; }
+      /* A 2ª linha (botões rápidos, depois do divisor) volta a ser linha para caber 2 por vez */
+      .taskCard .hr + .row{ flex-direction:row; flex-wrap:wrap; }
+      /* Skins e avatares: 3 por linha; tabela rola só dentro dela, sem
+         empurrar a página para o lado */
+      .avatarGrid{ grid-template-columns:repeat(3,1fr); }
+      .skinCard{ padding:10px; }
+      .skinDesc, .skinPower{ font-size:13px; }
+      .tableWrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      table{ min-width:560px; }
+      th, td{ font-size:13px; }
+      .taskRow{ grid-template-columns:minmax(0,1fr) 84px; }
+      .taskRow .btn{ min-height:44px; }
+      /* Assistente passo a passo cabe na tela do celular */
+      .wizardOverlay{ padding:8px; }
+      .wizardBox{ max-width:92vw; padding:18px; }
+      .wizardBox h2{ font-size:22px; }
+      .wizardBox .wizardStepTitle{ font-size:18px; }
+      .wizardBox .wizardStepText{ font-size:15px; }
+      .wizardBox .row{ flex-direction:column; align-items:stretch; }
+      .wizardBox .row .btn{ flex:1 1 100%; width:100%; }
+      .toast{ max-width:92vw; white-space:normal; text-align:center; font-size:14px; }
+      .maxMsgBox{ width:calc(100% - 24px); padding:20px 12px; }
+    }
   </style>
 </head>
 
