@@ -699,7 +699,7 @@
       <div class="actionBar" role="region" aria-label="Ações do professor">
         <div style="flex:1 1 260px;">
           <h2>💾 Salvar dados</h2>
-          <p class="hint" style="margin:6px 0 0;">Salva tudo neste computador e baixa um backup. Para continuar na próxima aula, é só abrir neste mesmo navegador.</p>
+          <p class="hint" style="margin:6px 0 0;">⚠️ Os dados ficam salvos <b>só neste aparelho / navegador</b>. Em outro aparelho o painel abre zerado — é normal. Para levar os dados, baixe o backup aqui e carregue-o no outro aparelho. Salva tudo neste computador e baixa um backup automaticamente.</p>
           <span class="saveStatus" id="saveStatusProf">Ainda não salvo nesta sessão.</span>
           <div class="hint" style="margin-top:10px; line-height:1.6;"><b>Vai abrir em casa?</b><br/>1️⃣ Na escola, clique em “Salvar dados” e guarde o arquivo que baixar (pendrive, e-mail ou Drive).<br/>2️⃣ Em casa, abra o link do painel e clique em “Carregar backup salvo”.<br/>3️⃣ Escolha o arquivo guardado. Pronto — os alunos, as AURAS, as skins e o histórico voltam.</div>
           <div class="hint" style="margin-top:8px;">Em outro computador? <a href="#" id="lnkLoadBackup" style="color:inherit; font-weight:1200;">Carregar backup salvo</a></div>
@@ -1200,14 +1200,15 @@
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(a.href);
   }
-  /* Salvar dados: persiste nome, série, turma, escola, AURAS, skinId, histórico e conquistas em localStorage + mostra onde guardar o backup */
+  /* Salvar dados: persiste nome, série, turma, escola, AURAS, skinId, histórico e conquistas em localStorage + baixa o backup automaticamente */
   function saveAllData(){
     try{ saveState(); }catch(e){ showToast("Não consegui salvar neste navegador 😕"); return; }
+    downloadJsonBackup();
     const t=stampNow();
-    const p=$("saveStatusProf"); if(p) p.textContent=`Salvo às ${t} ✅ — escolha onde guardar o backup abaixo.`;
-    const a=$("saveStatusAluno"); if(a) a.textContent=`Salvo às ${t} ✅ — escolha onde guardar o backup.`;
+    const p=$("saveStatusProf"); if(p) p.textContent=`Salvo às ${t} ✅ — backup baixado. Guarde esse arquivo para abrir em outro aparelho.`;
+    const a=$("saveStatusAluno"); if(a) a.textContent=`Salvo às ${t} ✅ — backup baixado. Guarde esse arquivo para abrir em outro aparelho.`;
     const opt=$("saveOptions"); if(opt) opt.classList.remove("hidden");
-    showToast(`Dados salvos às ${t} 💾`);
+    showToast(`Dados salvos às ${t} 💾 — backup baixado`);
     if(opt) opt.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
   function emailBackup(){
