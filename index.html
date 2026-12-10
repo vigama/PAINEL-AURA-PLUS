@@ -418,8 +418,14 @@
       overflow:hidden;
       display:grid; place-items:center;
       position: relative;
-      box-shadow: 0 18px 40px rgba(0,0,0,.18);
-      transition: background .25s ease, border-color .25s ease;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18), 0 0 36px var(--auraColor), 0 0 80px var(--thermoGlowStrong);
+      transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+      filter: saturate(1.9) brightness(1.12);
+      animation: auraSparkle 2.4s ease-in-out infinite;
+    }
+    @keyframes auraSparkle{
+      0%,100%{ box-shadow: 0 18px 40px rgba(0,0,0,.18), 0 0 28px var(--auraColor), 0 0 64px var(--thermoGlowStrong); filter: saturate(1.9) brightness(1.10); }
+      50%{ box-shadow: 0 18px 40px rgba(0,0,0,.18), 0 0 52px var(--auraColor), 0 0 110px var(--thermoGlowStrong); filter: saturate(2.4) brightness(1.28); }
     }
     .bigAvatarWrap::before{
       content:"";
@@ -428,9 +434,11 @@
       border-radius: 26px;
       background: var(--auraBorder);
       filter: blur(12px);
-      opacity: .60;
+      opacity: .85;
       z-index:0;
+      animation: auraSparkleGlow 2.4s ease-in-out infinite;
     }
+    @keyframes auraSparkleGlow{ 0%,100%{ opacity:.65; transform:scale(1); } 50%{ opacity:1; transform:scale(1.06); } }
     .bigAvatar{
       width: 224px; height: 224px;
       border-radius: 20px;
@@ -537,7 +545,7 @@
       height:0%;
       z-index:2;
       transition: height .25s ease, background .25s ease, filter .25s ease, box-shadow .25s ease;
-      filter: saturate(2.2) contrast(1.35) brightness(1.12);
+      filter: saturate(2.8) contrast(1.5) brightness(1.22);
     }
     .thermoActiveMark{
       position:absolute;
@@ -654,7 +662,7 @@
       <div class="logo" id="appLogo">🏫</div>
       <div>
         <h1>Termômetro de AURAS</h1>
-        <p>10 ❤️ • 500 AURAS por ❤️ • Mín: 1000 • Máx: 5000</p>
+        <p>10 ❤️ • 100 AURAS por ❤️ • Começa em 0 • Máx: 1000</p>
       </div>
     </div>
     <div class="tabs">
@@ -890,7 +898,7 @@
       <div class="schoolLogoBig" id="alunoLogoBig">🏫</div>
       <div class="schoolTitleCenter">
         <b id="alunoSchoolName">Painel do Aluno</b>
-        <span>10 ❤️ • 500 AURAS por ❤️ • Mín: 1000 • Máx: 5000</span>
+        <span>10 ❤️ • 100 AURAS por ❤️ • Começa em 0 • Máx: 1000</span>
       </div>
       <div class="row" style="justify-content:flex-end;">
         <button class="btn good" id="btnSaveAllAluno" type="button">💾 Salvar dados</button>
@@ -951,8 +959,8 @@
 
                 <div class="pointsNear">
                   <div>
-                    <div class="big" id="stuAuras">1000</div>
-                    <div class="small">/ 5000 AURAS</div>
+                    <div class="big" id="stuAuras">0</div>
+                    <div class="small">/ 1000 AURAS</div>
                   </div>
                   <div class="deltaTag neutral" id="stuDelta">Δ 0</div>
                 </div>
@@ -1006,13 +1014,13 @@
                   <div class="hr"></div>
 
                   <div class="row">
-                    <button class="btn good" id="btnQuickPlus" type="button">✅ +250</button>
-                    <button class="btn bad" id="btnQuickMinus" type="button">❌ -250</button>
+                    <button class="btn good" id="btnQuickPlus" type="button">✅ +100</button>
+                    <button class="btn bad" id="btnQuickMinus" type="button">❌ -100</button>
                     <button class="btn ghost" id="btnClearHistoryAluno" type="button">🧹 Limpar histórico</button>
                   </div>
 
                   <div class="hint" style="margin-top:6px;">
-                    Ao atingir 5000, aparece “<b>NOME + VOCÊ TEM MUITA AURA!</b>” e cai estrelinha até clique/Enter.
+                    Ao atingir 1000, aparece “<b>NOME + VOCÊ TEM MUITA AURA!</b>” e cai estrelinha até clique/Enter.
                   </div>
                 </div>
               </div>
@@ -1048,24 +1056,24 @@
 (() => {
   "use strict";
 
-  const MIN_AURAS = 1000;
-  const MAX_AURAS = 5000;
+  const MIN_AURAS = 0;
+  const MAX_AURAS = 1000;
   const HEARTS_TOTAL = 10;
-  const AURAS_PER_HEART = 500;
+  const AURAS_PER_HEART = 100;
 
   const STORAGE_KEY = "aura_app_v9_fixed_final";
 
   const TASKS = [
-    { id:"coop", label:"🤝 Cooperou com a turma", delta:+250, kind:"gain" },
-    { id:"particip", label:"🙋 Participação excelente", delta:+500, kind:"gain" },
-    { id:"entregou", label:"📘 Entregou atividade completa", delta:+500, kind:"gain" },
-    { id:"ajudou", label:"🧠 Ajudou colegas", delta:+250, kind:"gain" },
-    { id:"melhorou", label:"🩹 Melhorou comportamento (recuperação)", delta:+750, kind:"heal" },
-    { id:"celular", label:"📵 Uso indevido do celular", delta:-250, kind:"penalty" },
-    { id:"atrapalhou", label:"🗯️ Atrapalhou a aula", delta:-500, kind:"penalty" },
-    { id:"naoentregou", label:"❗ Não entregou atividade", delta:-500, kind:"penalty" },
-    { id:"desrespeito", label:"😤 Desrespeitou colegas", delta:-750, kind:"penalty" },
-    { id:"grave", label:"💥 Falta grave", delta:-1000, kind:"penalty" },
+    { id:"coop", label:"🤝 Cooperou com a turma", delta:+100, kind:"gain" },
+    { id:"particip", label:"🙋 Participação excelente", delta:+100, kind:"gain" },
+    { id:"entregou", label:"📘 Entregou atividade completa", delta:+100, kind:"gain" },
+    { id:"ajudou", label:"🧠 Ajudou colegas", delta:+100, kind:"gain" },
+    { id:"melhorou", label:"🩹 Melhorou comportamento (recuperação)", delta:+100, kind:"heal" },
+    { id:"celular", label:"📵 Uso indevido do celular", delta:-100, kind:"penalty" },
+    { id:"atrapalhou", label:"🗯️ Atrapalhou a aula", delta:-100, kind:"penalty" },
+    { id:"naoentregou", label:"❗ Não entregou atividade", delta:-100, kind:"penalty" },
+    { id:"desrespeito", label:"😤 Desrespeitou colegas", delta:-100, kind:"penalty" },
+    { id:"grave", label:"💥 Falta grave", delta:-100, kind:"penalty" },
   ];
 
   const PALETTES = [
@@ -1100,25 +1108,25 @@
       svg: svgIconUnique("none","#111827","#0b1020", `<circle cx="32" cy="30" r="14" fill="rgba(255,255,255,.20)"/><circle cx="26" cy="30" r="2" fill="rgba(0,0,0,.35)"/><circle cx="38" cy="30" r="2" fill="rgba(0,0,0,.35)"/>`),
       power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
     { id:"ninja", name:"Ninja do Foco", tag:"COMUM", icon:"🥷",
-      desc:"Ganhos +50 AURAS nas tarefas positivas.",
+      desc:"Ganhos +10 AURAS nas tarefas positivas.",
       svg: svgIconUnique("ninja","#4f46e5","#7c3aed", `<path d="M16 30c6-12 26-12 32 0c-6 6-26 6-32 0z" fill="rgba(0,0,0,.25)"/><rect x="18" y="28" width="28" height="10" rx="5" fill="rgba(255,255,255,.18)"/>`),
-      power:{ gainBonus:50, healBonus:0, penaltyReduction:0 } },
+      power:{ gainBonus:10, healBonus:0, penaltyReduction:0 } },
     { id:"mage", name:"Mago da Recuperação", tag:"RARO", icon:"🧙",
-      desc:"Curas +100 AURAS nas tarefas de recuperação.",
+      desc:"Curas +20 AURAS nas tarefas de recuperação.",
       svg: svgIconUnique("mage","#2563eb","#0ea5e9", `<path d="M18 46l14-28l14 28z" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.26)" stroke-width="2"/><circle cx="32" cy="26" r="7" fill="rgba(255,255,255,.18)"/>`),
-      power:{ gainBonus:0, healBonus:100, penaltyReduction:0 } },
+      power:{ gainBonus:0, healBonus:20, penaltyReduction:0 } },
     { id:"guardian", name:"Guardião da Disciplina", tag:"RARO", icon:"🛡️",
       desc:"Penalidades reduzidas em 25%.",
       svg: svgIconUnique("guardian","#16a34a","#0ea5e9", `<path d="M32 14l16 6v14c0 10-8 18-16 20c-8-2-16-10-16-20V20z" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.28)" stroke-width="2"/>`),
       power:{ gainBonus:0, healBonus:0, penaltyReduction:0.25 } },
     { id:"alchemist", name:"Alquimista do Progresso", tag:"ÉPICO", icon:"⚗️",
-      desc:"Bônus em tudo: ganho +25 / cura +50 / penalidade -10%.",
+      desc:"Bônus em tudo: ganho +5 / cura +10 / penalidade -10%.",
       svg: svgIconUnique("alchemist","#db2777","#6366f1", `<path d="M26 14h12v6l-2 4v6l8 14c2 4-1 8-6 8H26c-5 0-8-4-6-8l8-14v-6l-2-4z" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.30)" stroke-width="2"/>`),
-      power:{ gainBonus:25, healBonus:50, penaltyReduction:0.10 } },
+      power:{ gainBonus:5, healBonus:10, penaltyReduction:0.10 } },
     { id:"supreme", name:"SKIN SUPREMA • AURA MÁXIMA", tag:"SUPREMA", icon:"👑",
-      desc:"Somente se aluno tiver 5000 AURAS (10 ❤️).",
+      desc:"Somente se aluno tiver 1000 AURAS (10 ❤️).",
       svg: svgIconUnique("supreme","#f5c542","#e9eefc", `<path d="M14 40l6-16l12 10l12-10l6 16" fill="rgba(0,0,0,.20)" stroke="rgba(255,255,255,.34)" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="40" width="32" height="10" rx="5" fill="rgba(0,0,0,.18)" stroke="rgba(255,255,255,.26)" stroke-width="2"/>`),
-      power:{ gainBonus:100, healBonus:200, penaltyReduction:0.50 } }
+      power:{ gainBonus:20, healBonus:40, penaltyReduction:0.50 } }
   ];
 
   const DEFAULT_STATE = () => ({
@@ -1253,11 +1261,12 @@
   function heartsCount(auras){ return clamp(Math.floor(auras / AURAS_PER_HEART), 0, HEARTS_TOTAL); }
 
   function auraTierFromHearts(h){
-    if(h <= 1) return { color:"#b517ff", label:"AURA FRACA", phrase:"ABAIXO DO MÍNIMO", emoji:"🟣" };
-    if(h <= 3) return { color:"#7c3aed", label:"AURA MÍNIMA", phrase:"NO MÍNIMO (1000+)", emoji:"🟪" };
+    if(h <= 0) return { color:"#9ca3af", label:"SEM AURA", phrase:"COMEÇANDO DO ZERO", emoji:"⚪" };
+    if(h <= 1) return { color:"#d946ef", label:"AURA FRACA", phrase:"COMEÇANDO A FARMAR", emoji:"🟣" };
+    if(h <= 3) return { color:"#8b5cf6", label:"AURA MÍNIMA", phrase:"NO COMEÇO (100+)", emoji:"🟪" };
     if(h <= 5) return { color:"#00bfff", label:"AURA MÉDIA", phrase:"AURA CRESCENDO", emoji:"🔵" };
     if(h <= 7) return { color:"#22c55e", label:"FARMANDO", phrase:"VOCÊ ESTÁ FARMANDO", emoji:"🟢" };
-    if(h <= 9) return { color:"#f97316", label:"AURA ALTA", phrase:"AURA ALTA", emoji:"🟠" };
+    if(h <= 9) return { color:"#ff6b00", label:"AURA ALTA", phrase:"AURA ALTA", emoji:"🟠" };
     return { color:"#ffd700", label:"AURA MÁXIMA", phrase:"VOCÊ TEM MUITA AURA!", emoji:"🟡" };
   }
 
@@ -1671,7 +1680,7 @@
     if(!st){ showToast("Selecione um aluno 🙂"); return; }
     const skinId=state.ui.selectedSkinToGrant || "ninja";
     if(skinId==="supreme" && st.auras < MAX_AURAS){
-      showToast("Skin Suprema só com 5000 AURAS (10 ❤️) 👑");
+      showToast("Skin Suprema só com 1000 AURAS (10 ❤️) 👑");
       return;
     }
     const skin=getSkin(skinId);
@@ -1767,10 +1776,13 @@
   function clearHistory(){
     const st=getStudent();
     if(!st){ showToast("Selecione um aluno 🙂"); return; }
-    if(!confirm("Limpar histórico do aluno?")) return;
-    st.historico=[{quando:nowStr(),acao:"Histórico limpo",delta:0,auras:st.auras,coracoes:heartsCount(st.auras),emoji:"🧹"}];
+    if(!confirm("Apagar o histórico do aluno e zerar as AURAS? O termômetro volta para 0.")) return;
+    st.auras=MIN_AURAS;
+    lastDelta=0;
+    st.historico=[{quando:nowStr(),acao:"Histórico apagado — AURAS zeradas",delta:0,auras:MIN_AURAS,coracoes:heartsCount(MIN_AURAS),emoji:"🧹"}];
+    st.updatedAt=nowStr();
     saveState(); renderAll();
-    showToast("Histórico limpo 🧹");
+    showToast("Histórico apagado e AURAS zeradas 🧹");
   }
 
   /* TERMÔMETRO + PLAYER */
@@ -1789,8 +1801,8 @@
       d.className="band"+(level===h?" active":"");
       d.style.background=`linear-gradient(180deg, ${a.color}, rgba(0,0,0,.14))`;
       if(level===h){
-        d.style.opacity=String(0.70+within*0.30);
-        d.style.filter=`saturate(${1.7+within*0.8}) contrast(${1.25+within*0.30}) brightness(${1.05+within*0.25})`;
+        d.style.opacity=String(0.85+within*0.15);
+        d.style.filter=`saturate(${2.4+within*1.2}) contrast(${1.5+within*0.35}) brightness(${1.18+within*0.30})`;
       } else {
         const dist=Math.abs(level-h);
         d.style.opacity=String(clamp(0.55-dist*0.08,0.18,0.55));
@@ -1807,9 +1819,9 @@
 
     const pct=clamp((auras/MAX_AURAS)*100,0,100);
     fill.style.height=pct+"%";
-    fill.style.background=`linear-gradient(180deg, #ffffff, ${tier.color} 45%, ${tier.color})`;
-    fill.style.filter=`saturate(${2.0+within*1.0}) contrast(${1.30+within*0.35}) brightness(${1.10+within*0.22})`;
-    fill.style.boxShadow=`0 0 ${18+within*30}px ${tier.color}, 0 0 ${28+within*40}px ${tier.color}88`;
+    fill.style.background=`linear-gradient(180deg, #ffffff, ${tier.color} 40%, ${tier.color})`;
+    fill.style.filter=`saturate(${2.6+within*1.2}) contrast(${1.45+within*0.35}) brightness(${1.20+within*0.25})`;
+    fill.style.boxShadow=`0 0 ${28+within*36}px ${tier.color}, 0 0 ${44+within*48}px ${tier.color}cc`;
 
     const idx=(HEARTS_TOTAL-h);
     mark.style.top=`${idx*(100/11)}%`;
@@ -1889,9 +1901,12 @@
 
     $("stuAvatar").innerHTML = st.avatarDataUrl ? `<img src="${st.avatarDataUrl}" alt="Skin">` : `<div class="bigAvatarFallback">🙂</div>`;
     $("stuAvatarWrap").style.background =
-      `radial-gradient(circle at 30% 25%, ${tier.color}65, rgba(255,255,255,.06) 55%),
-       linear-gradient(180deg, ${tier.color}30, rgba(255,255,255,.06))`;
-    $("stuAvatarWrap").style.borderColor = `${tier.color}66`;
+      `radial-gradient(circle at 30% 25%, ${tier.color}cc, rgba(255,255,255,.10) 55%),
+       linear-gradient(160deg, ${tier.color}90, ${tier.color}55 45%, rgba(255,255,255,.08))`;
+    $("stuAvatarWrap").style.borderColor = tier.color;
+    $("stuAvatarWrap").style.boxShadow = `0 18px 40px rgba(0,0,0,.18), 0 0 36px ${tier.color}, 0 0 90px ${tier.color}99`;
+    document.documentElement.style.setProperty("--auraColor", tier.color);
+    document.documentElement.style.setProperty("--auraBorder", tier.color);
 
     const skin=getSkin(st.skinId||"none");
     $("stuSkinMini").textContent=skin.icon;
@@ -1985,7 +2000,7 @@
             </div>
           </div>
         </div>
-        <div class="btn ghost" style="pointer-events:none;">${Number(st.auras||MIN_AURAS)} / 5000</div>
+        <div class="btn ghost" style="pointer-events:none;">${Number(st.auras||MIN_AURAS)} / 1000</div>
       `;
       div.onclick=()=>{
         state.selectedId=st.id;
@@ -2293,8 +2308,8 @@
   };
 
   $("btnApplyTask").onclick=applyTask;
-  $("btnQuickPlus").onclick=()=>applyQuick(+250);
-  $("btnQuickMinus").onclick=()=>applyQuick(-250);
+  $("btnQuickPlus").onclick=()=>applyQuick(+100);
+  $("btnQuickMinus").onclick=()=>applyQuick(-100);
   $("btnClearHistoryAluno").onclick=clearHistory;
   $("btnClearHistoryProf").onclick=clearHistory;
 
