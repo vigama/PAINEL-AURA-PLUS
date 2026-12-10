@@ -270,6 +270,11 @@
     th, td{ overflow-wrap:break-word; }
     @media (max-width: 1400px){ th, td{ padding: 8px 8px; } }
 
+    /* Editor de tarefas (seção 5): linhas com nome, valor, tipo e Excluir */
+    .taskRow{ display:grid; grid-template-columns: minmax(0,1fr) 96px 160px auto; gap:8px; align-items:center; padding:8px; margin-bottom:8px; border:1px solid rgba(255,255,255,.14); border-radius:12px; background:rgba(0,0,0,.18); min-width:0; }
+    .taskRow input, .taskRow select{ min-width:0; width:100%; }
+    @media (max-width: 700px){ .taskRow{ grid-template-columns: minmax(0,1fr) 84px; } }
+
     /* Uma só barra de rolagem: a da página. Sem rolagens internas. */
     .installBar,.actionBar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:rgba(110,231,255,.10); border:1px solid rgba(110,231,255,.35); border-radius:18px; padding:14px; margin-bottom:12px; }
     .installBar h2,.actionBar h2{ margin:0; font-size:18px; font-weight:1300; }
@@ -1021,6 +1026,46 @@
           </div>
         </div>
 
+        <!-- Tarefas e valor das AURAS -->
+        <div class="card">
+          <h3 class="sectionTitle"><span class="step">5</span>🎮 Tarefas e valor das AURAS</h3>
+          <div class="hint">O professor configura quanto vale cada tarefa e quais tarefas farão o aluno farmar AURA ou perder AURA. As mudanças valem na hora e são salvas junto com os dados (vão no backup).</div>
+          <div class="hr"></div>
+          <div class="row">
+            <div style="flex:1 1 220px;">
+              <label>Valor padrão da AURA por tarefa</label>
+              <input type="number" id="inpTaskValue" min="1" max="1000" step="1" value="100"/>
+            </div>
+            <div class="hint" style="flex:2 1 260px;">É o valor dos botões rápidos ✅ + / ❌ − do painel do aluno e o valor sugerido ao inserir uma tarefa nova. Cada tarefa da lista abaixo pode ter o seu próprio valor.</div>
+          </div>
+          <div class="hr"></div>
+          <div class="hint" style="margin-bottom:8px;">Tarefas atuais — edite o nome, o valor (positivo = farmar AURA, negativo = perder AURA) e o tipo. A alteração é salva ao sair do campo.</div>
+          <div id="taskListEditor"></div>
+          <div class="hr"></div>
+          <div class="hint" style="margin-bottom:8px;">Inserir tarefa nova</div>
+          <div class="row">
+            <div style="flex:2 1 240px;">
+              <label>Nome da tarefa</label>
+              <input type="text" id="inpNewTaskLabel" placeholder="Ex.: Leu um livro"/>
+            </div>
+            <div style="flex:1 1 100px;">
+              <label>Valor (AURAS)</label>
+              <input type="number" id="inpNewTaskDelta" min="-1000" max="1000" step="1" value="100"/>
+            </div>
+            <div style="flex:1 1 160px;">
+              <label>Tipo</label>
+              <select id="selNewTaskKind">
+                <option value="gain">🌱 Farmar AURA</option>
+                <option value="heal">🩹 Recuperar</option>
+                <option value="penalty">💥 Perder AURA</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn primary" id="btnAddTask" type="button">➕ Inserir tarefa</button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1167,7 +1212,7 @@
                     <button class="btn bad" id="btnQuickMinus" type="button">❌ -100</button>
                     <button class="btn ghost" id="btnClearHistoryAluno" type="button">🧹 Limpar histórico</button>
                   </div>
-                  <div class="hint" style="margin-top:8px;">Cada tarefa vale 100 AURAS. A skin do aluno pode dar um bônus por cima.</div>
+                  <div class="hint" style="margin-top:8px;">Cada tarefa vale o valor configurado pelo professor (seção 5). A skin do aluno pode dar um bônus por cima.</div>
                 </div>
               </div>
 
@@ -1223,7 +1268,7 @@
 
   const STORAGE_KEY = "aura_app_v9_fixed_final";
 
-  const TASKS = [
+  const TASKS_DEFAULT = [
     { id:"coop", label:"🤝 Cooperou com a turma", delta:+100, kind:"gain" },
     { id:"particip", label:"🙋 Participação excelente", delta:+100, kind:"gain" },
     { id:"entregou", label:"📘 Entregou atividade completa", delta:+100, kind:"gain" },
@@ -1293,6 +1338,8 @@
   const DEFAULT_STATE = () => ({
     teacherName: "",
     teacherSubject: "",
+    tasks: TASKS_DEFAULT.map(x=>({...x})),
+    taskValue: 100,
     activeSchoolId: null,
     schools: [],
     students: [],
@@ -1342,6 +1389,15 @@
       const obj=JSON.parse(raw);
       if(typeof obj.teacherName!=="string") obj.teacherName="";
       if(typeof obj.teacherSubject!=="string") obj.teacherSubject="";
+      if(!Array.isArray(obj.tasks) || !obj.tasks.length) obj.tasks=TASKS_DEFAULT.map(x=>({...x}));
+      obj.tasks=obj.tasks.filter(x=>x && typeof x.id==="string" && typeof x.label==="string").map(x=>({
+        id:x.id, label:x.label,
+        delta:(typeof x.delta==="number" && isFinite(x.delta)) ? clamp(Math.round(x.delta),-1000,1000) : 100,
+        kind:(x.kind==="heal"||x.kind==="penalty") ? x.kind : "gain"
+      }));
+      if(!obj.tasks.length) obj.tasks=TASKS_DEFAULT.map(x=>({...x}));
+      if(typeof obj.taskValue!=="number" || !isFinite(obj.taskValue) || obj.taskValue<1 || obj.taskValue>1000) obj.taskValue=100;
+      obj.taskValue=Math.round(obj.taskValue);
       if(!obj.ui) obj.ui=DEFAULT_STATE().ui;
       if(!obj.ui.manualColors) obj.ui.manualColors=DEFAULT_STATE().ui.manualColors;
       if(!obj.ui.paletteMode) obj.ui.paletteMode="preset";
@@ -1885,22 +1941,98 @@
     }
   }
 
-  /* TASKS */
+  /* TASKS — configuráveis pelo professor, guardadas em state.tasks */
+  function getTasks(){
+    if(!Array.isArray(state.tasks) || !state.tasks.length){
+      state.tasks=TASKS_DEFAULT.map(x=>({...x}));
+      if(typeof state.taskValue!=="number" || !state.taskValue) state.taskValue=100;
+    }
+    return state.tasks;
+  }
+  function kindLabel(kind){
+    return kind==="heal" ? "🩹 Recuperar" : kind==="penalty" ? "💥 Perder AURA" : "🌱 Farmar AURA";
+  }
   function renderTasks(){
     const sel=$("stuTask");
+    const prev=sel.value;
     sel.innerHTML="";
-    TASKS.forEach(t=>{
+    getTasks().forEach(t=>{
       const opt=document.createElement("option");
       opt.value=t.id;
       opt.textContent = `${t.label} (${t.delta>0?"+":""}${t.delta})`;
       sel.appendChild(opt);
+    });
+    if(prev && getTasks().some(x=>x.id===prev)) sel.value=prev;
+    const v=state.taskValue||100;
+    const qp=$("btnQuickPlus"), qm=$("btnQuickMinus");
+    if(qp) qp.textContent=`✅ +${v}`;
+    if(qm) qm.textContent=`❌ -${v}`;
+    renderTasksEditor();
+  }
+
+  function renderTasksEditor(){
+    const list=$("taskListEditor");
+    if(!list) return;
+    const tv=$("inpTaskValue");
+    if(tv && document.activeElement!==tv) tv.value=state.taskValue||100;
+    list.innerHTML="";
+    getTasks().forEach(t=>{
+      const row=document.createElement("div");
+      row.className="taskRow";
+      row.innerHTML=`
+        <input type="text" value="${escapeHtml(t.label)}" aria-label="Nome da tarefa" data-task-field="label" data-task-id="${escapeHtml(t.id)}"/>
+        <input type="number" value="${t.delta}" min="-1000" max="1000" step="1" aria-label="Valor em AURAS (positivo farma, negativo perde)" data-task-field="delta" data-task-id="${escapeHtml(t.id)}"/>
+        <select aria-label="Tipo da tarefa" data-task-field="kind" data-task-id="${escapeHtml(t.id)}">
+          <option value="gain"${t.kind==="gain"?" selected":""}>🌱 Farmar AURA</option>
+          <option value="heal"${t.kind==="heal"?" selected":""}>🩹 Recuperar</option>
+          <option value="penalty"${t.kind==="penalty"?" selected":""}>💥 Perder AURA</option>
+        </select>
+        <button class="btn bad" type="button" id="btnDelTask-${escapeHtml(t.id)}">🗑️ Excluir</button>`;
+      list.appendChild(row);
+    });
+    list.querySelectorAll("[data-task-field]").forEach(el=>{
+      el.addEventListener("change",()=>{
+        const task=getTasks().find(x=>x.id===el.dataset.taskId);
+        if(!task) return;
+        const field=el.dataset.taskField;
+        if(field==="label"){
+          const v=normalizeText(el.value);
+          if(!v){ showToast("O nome da tarefa não pode ficar vazio 😕"); renderTasksEditor(); return; }
+          task.label=v;
+        }else if(field==="delta"){
+          const v=Math.round(Number(el.value));
+          if(!isFinite(v) || v===0){ showToast("O valor precisa ser diferente de zero 😕"); renderTasksEditor(); return; }
+          task.delta=clamp(v,-1000,1000);
+          // Mantém coerência: valor negativo = perder AURA; positivo = farmar/recuperar.
+          if(task.delta<0) task.kind="penalty";
+          else if(task.kind==="penalty") task.kind="gain";
+        }else if(field==="kind"){
+          task.kind=el.value;
+          if(task.kind==="penalty" && task.delta>0) task.delta=-task.delta;
+          if(task.kind!=="penalty" && task.delta<0) task.delta=-task.delta;
+        }
+        saveState(); renderTasks();
+        showToast("Tarefa atualizada ✅");
+      });
+    });
+    list.querySelectorAll("[id^='btnDelTask-']").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const id=btn.id.replace("btnDelTask-","");
+        const task=getTasks().find(x=>x.id===id);
+        if(!task) return;
+        if(getTasks().length<=1){ showToast("Precisa ficar pelo menos 1 tarefa 🙂"); return; }
+        if(!confirm(`Excluir a tarefa "${task.label}"?`)) return;
+        state.tasks=getTasks().filter(x=>x.id!==id);
+        saveState(); renderTasks();
+        showToast("Tarefa excluída 🗑️");
+      });
     });
   }
 
   function applyTask(){
     const st=getStudent();
     if(!st){ showToast("Selecione um aluno 🙂"); return; }
-    const t=TASKS.find(x=>x.id===$("stuTask").value);
+    const t=getTasks().find(x=>x.id===$("stuTask").value);
     if(!t) return;
 
     const beforeH=heartsCount(st.auras);
@@ -2511,6 +2643,31 @@
   const bse=$("btnShareEmail2"); if(bse) bse.onclick=emailBackup;
   const bsd=$("btnShareDrive2"); if(bsd) bsd.onclick=cloudBackup;
 
+  const inpTV=$("inpTaskValue");
+  if(inpTV) inpTV.addEventListener("change",()=>{
+    const v=Math.round(Number(inpTV.value));
+    if(!isFinite(v) || v<1 || v>1000){ showToast("O valor padrão precisa ser de 1 a 1000 😕"); inpTV.value=state.taskValue||100; return; }
+    state.taskValue=v;
+    saveState(); renderTasks();
+    showToast(`Valor padrão: ${v} AURAS por tarefa ✅`);
+  });
+  $("btnAddTask").onclick=()=>{
+    const label=normalizeText($("inpNewTaskLabel").value);
+    if(!label){ showToast("Escreva o nome da tarefa 🙂"); return; }
+    let delta=Math.round(Number($("inpNewTaskDelta").value));
+    if(!isFinite(delta) || delta===0){ showToast("O valor precisa ser diferente de zero 😕"); return; }
+    delta=clamp(delta,-1000,1000);
+    let kind=$("selNewTaskKind").value||"gain";
+    if(delta<0) kind="penalty";
+    else if(kind==="penalty") kind="gain";
+    getTasks().push({ id:"t"+uid(), label, delta, kind });
+    $("inpNewTaskLabel").value="";
+    $("inpNewTaskDelta").value=state.taskValue||100;
+    saveState(); renderTasks();
+    const sel=$("stuTask"); if(sel) sel.value=getTasks()[getTasks().length-1].id;
+    showToast("Tarefa inserida ✅");
+  };
+
   $("btnGrantSkin").onclick=grantSkin;
   const selAlunoSkin=$("selSkinAluno");
   if(selAlunoSkin) selAlunoSkin.onchange=()=>{
@@ -2542,8 +2699,8 @@
   };
 
   $("btnApplyTask").onclick=applyTask;
-  $("btnQuickPlus").onclick=()=>applyQuick(+100);
-  $("btnQuickMinus").onclick=()=>applyQuick(-100);
+  $("btnQuickPlus").onclick=()=>applyQuick(+(state.taskValue||100));
+  $("btnQuickMinus").onclick=()=>applyQuick(-(state.taskValue||100));
   $("btnClearHistoryAluno").onclick=clearHistory;
   $("btnClearHistoryProf").onclick=clearHistory;
 
@@ -2565,6 +2722,14 @@
       try{
         const obj=JSON.parse(await f.text());
         state=obj;
+        if(!Array.isArray(state.tasks) || !state.tasks.length) state.tasks=TASKS_DEFAULT.map(x=>({...x}));
+        state.tasks=state.tasks.filter(x=>x && typeof x.id==="string" && typeof x.label==="string").map(x=>({
+          id:x.id, label:x.label,
+          delta:(typeof x.delta==="number" && isFinite(x.delta)) ? clamp(Math.round(x.delta),-1000,1000) : 100,
+          kind:(x.kind==="heal"||x.kind==="penalty") ? x.kind : "gain"
+        }));
+        if(!state.tasks.length) state.tasks=TASKS_DEFAULT.map(x=>({...x}));
+        if(typeof state.taskValue!=="number" || !isFinite(state.taskValue) || state.taskValue<1 || state.taskValue>1000) state.taskValue=100;
         if(typeof state.teacherName!=="string") state.teacherName="";
         if(typeof state.teacherSubject!=="string") state.teacherSubject="";
         if(!state.ui) state.ui=DEFAULT_STATE().ui;
