@@ -375,6 +375,7 @@
       cursor:pointer;
       transition: .15s ease;
     }
+    .skinGroupTitle{ font-weight:1400; font-size:14px; letter-spacing:.06em; text-transform:uppercase; padding:10px 12px; border-radius:12px; background:linear-gradient(90deg, rgba(255,47,179,.25), rgba(0,229,255,.20)); border:1px solid rgba(255,255,255,.18); }
     .skinCard:hover{ transform: translateY(-1px); border-color: rgba(110,231,255,.34); }
     .skinCard.active{ background: rgba(110,231,255,.16); border-color: rgba(110,231,255,.56); }
     .skinArt{
@@ -1054,7 +1055,7 @@
         <!-- Skins + Cores -->
         <div class="card">
           <h3 class="sectionTitle"><span class="step">3</span>🎭 Skins</h3>
-          <div class="hint">Skins e descrições visíveis.</div>
+          <div class="hint">Skins e descrições visíveis. Banco de skins: 12 modelos originais para o professor atribuir a qualquer aluno. As 6 primeiras têm poder por AURAS; as do banco são só visuais.</div>
 
           <div class="hr"></div>
           <div class="row" style="justify-content:space-between;">
@@ -1380,7 +1381,56 @@
     { id:"supreme", name:"SKIN SUPREMA • AURA MÁXIMA", tag:"SUPREMA", icon:"👑", req:5000,
       desc:"Aura máxima — somente com 5000 AURAS (10 ❤️). Significado: chegou ao topo sem desistir. Poder: ganho +20 / cura +40 / penalidade -50%.",
       svg: svgIconUnique("supreme","#f5c542","#e9eefc", `<path d="M14 40l6-16l12 10l12-10l6 16" fill="rgba(0,0,0,.20)" stroke="rgba(255,255,255,.34)" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="40" width="32" height="10" rx="5" fill="rgba(0,0,0,.18)" stroke="rgba(255,255,255,.26)" stroke-width="2"/>`),
-      power:{ gainBonus:20, healBonus:40, penaltyReduction:0.50 } }
+      power:{ gainBonus:20, healBonus:40, penaltyReduction:0.50 } },
+    /* BANCO DE SKINS — 12 modelos originais, só visuais, para o professor atribuir a qualquer aluno (req 0, sem poder extra) */
+    { id:"heroRelampago", name:"Capitão Relâmpago", tag:"HERÓI", icon:"⚡", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("heroRelampago","#f59e0b","#2563eb", `<path d="M36 10l-14 24h10l-4 20 16-26H28z" fill="rgba(255,255,255,.85)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"guardiaEstelar", name:"Guardiã Estelar", tag:"HERÓI", icon:"⭐", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("guardiaEstelar","#ff2fb3","#7c3aed", `<path d="M32 12l5 12 13 2-9 9 2 13-11-6-11 6 2-13-9-9 13-2z" fill="rgba(255,255,255,.85)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"guerreiroGalactico", name:"Guerreiro Galáctico", tag:"ESPAÇO", icon:"🚀", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("guerreiroGalactico","#2563eb","#00e5ff", `<path d="M32 10c8 8 8 20 0 30-8-10-8-22 0-30z" fill="rgba(255,255,255,.85)"/><circle cx="32" cy="46" r="5" fill="rgba(255,255,255,.70)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"sombraVeloz", name:"Sombra Veloz", tag:"URBANO", icon:"🥷", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("sombraVeloz","#7c3aed","#111827", `<path d="M14 34c8-14 28-14 36 0-8 8-28 8-36 0z" fill="rgba(255,255,255,.80)"/><circle cx="26" cy="34" r="2.5" fill="rgba(0,0,0,.5)"/><circle cx="38" cy="34" r="2.5" fill="rgba(0,0,0,.5)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"magaAurora", name:"Maga Aurora", tag:"MAGIA", icon:"🔮", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("magaAurora","#ff2fb3","#00e5ff", `<circle cx="32" cy="28" r="12" fill="rgba(255,255,255,.80)"/><path d="M20 46h24l-4 8H24z" fill="rgba(255,255,255,.60)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"roboTurbo", name:"Robô Turbo", tag:"GAMER", icon:"🤖", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("roboTurbo","#22c55e","#00e5ff", `<rect x="16" y="18" width="32" height="26" rx="8" fill="rgba(255,255,255,.80)"/><circle cx="26" cy="30" r="3" fill="rgba(0,0,0,.5)"/><circle cx="38" cy="30" r="3" fill="rgba(0,0,0,.5)"/><rect x="26" y="38" width="12" height="3" rx="1.5" fill="rgba(0,0,0,.5)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"dragaoFogo", name:"Dragão de Fogo", tag:"FANTASIA", icon:"🐉", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("dragaoFogo","#ef4444","#f59e0b", `<path d="M12 40c6-14 18-20 26-14 6 5 4 14-4 18-8 4-18 2-22-4z" fill="rgba(255,255,255,.80)"/><circle cx="38" cy="30" r="3" fill="rgba(0,0,0,.5)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"rainhaGelo", name:"Rainha do Gelo", tag:"FANTASIA", icon:"❄️", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("rainhaGelo","#38bdf8","#e0f2fe", `<path d="M32 12v40M14 22l36 20M50 22L14 42" stroke="rgba(255,255,255,.90)" stroke-width="4" stroke-linecap="round"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"cacadorCometas", name:"Caçador de Cometas", tag:"ESPAÇO", icon:"☄️", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("cacadorCometas","#f97316","#7c3aed", `<circle cx="36" cy="26" r="11" fill="rgba(255,255,255,.85)"/><path d="M28 34L14 48M32 38l-8 12" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"pandaGamer", name:"Panda Gamer", tag:"GAMER", icon:"🐼", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("pandaGamer","#22c55e","#e9eefc", `<circle cx="32" cy="32" r="14" fill="rgba(255,255,255,.85)"/><circle cx="22" cy="20" r="5" fill="rgba(0,0,0,.45)"/><circle cx="42" cy="20" r="5" fill="rgba(0,0,0,.45)"/><circle cx="26" cy="32" r="3" fill="rgba(0,0,0,.5)"/><circle cx="38" cy="32" r="3" fill="rgba(0,0,0,.5)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"fenixDourada", name:"Fênix Dourada", tag:"FANTASIA", icon:"🔥", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("fenixDourada","#f5c542","#ef4444", `<path d="M32 12c8 10 12 16 12 24a12 12 0 1 1-24 0c0-8 4-14 12-24z" fill="rgba(255,255,255,.85)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
+    { id:"samuraiNeon", name:"Samurai Neon", tag:"ANIME", icon:"⚔️", req:0,
+      desc:"Banco de skins — visual original, sem poder extra. Para o professor atribuir a qualquer aluno.",
+      svg: svgIconUnique("samuraiNeon","#00e5ff","#ff2fb3", `<path d="M16 48L48 16M48 48L16 16" stroke="rgba(255,255,255,.90)" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="rgba(255,255,255,.85)"/>`),
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } }
   ];
 
   const DEFAULT_STATE = () => ({
@@ -2047,7 +2097,36 @@
     const selected=state.ui.selectedSkinToGrant || "ninja";
     $("lblSkinSelected").textContent = getSkin(selected).name;
 
-    SKINS.filter(s=>s.id!=="none").forEach(s=>{
+    const powerSkinIds=["ninja","mage","guardian","alchemist","supreme"];
+    const powerSkins=SKINS.filter(s=>powerSkinIds.includes(s.id));
+    const bankSkins=SKINS.filter(s=>!powerSkinIds.includes(s.id) && s.id!=="none");
+    const addGroupTitle=(text)=>{
+      const h=document.createElement("div");
+      h.className="skinGroupTitle";
+      h.textContent=text;
+      grid.appendChild(h);
+    };
+    addGroupTitle("Skins com poder (por AURAS)");
+    powerSkins.forEach(s=>{
+      const div=document.createElement("div");
+      div.className="skinCard"+(s.id===selected?" active":"");
+      div.innerHTML=`
+        <div class="skinArt">${s.svg}</div>
+        <div class="skinInfo">
+          <b>${escapeHtml(s.icon)} ${escapeHtml(s.name)} <span class="skinTag">${escapeHtml(s.tag)}</span></b>
+          <div class="skinDesc">${escapeHtml(s.desc)}</div>
+          <div class="skinPower"><b>Poder:</b> <span>${escapeHtml(skinPowerText(s))}</span></div>
+        </div>
+      `;
+      div.onclick=()=>{
+        state.ui.selectedSkinToGrant=s.id;
+        saveState();
+        renderSkins();
+      };
+      grid.appendChild(div);
+    });
+    addGroupTitle("Banco de skins — modelos para atribuir");
+    bankSkins.forEach(s=>{
       const div=document.createElement("div");
       div.className="skinCard"+(s.id===selected?" active":"");
       div.innerHTML=`
