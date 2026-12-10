@@ -405,7 +405,7 @@
 
     .heroGrid{
       display:grid;
-      grid-template-columns: minmax(0,320px) minmax(0,1fr);
+      grid-template-columns: minmax(0,300px) minmax(0,1fr);
       gap: 18px;
       align-items: stretch;
     }
@@ -506,8 +506,9 @@
       box-shadow: 0 0 0 3px rgba(255,255,255,.10);
     }
 
-    .thermoWrap{ display:flex; gap: 18px; align-items:stretch; min-width:0; flex-wrap:wrap; }
+    .thermoWrap{ display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr) minmax(0,340px); gap: 18px; align-items:start; min-width:0; }
     .thermoText{ min-width:0; }
+    @media (max-width: 1100px){ .thermoWrap{ grid-template-columns: 1fr; } }
     /* Barra de XP do game: 10 níveis, % e selo de nível */
     .xpHeader{ display:flex; gap:8px; align-items:center; justify-content:space-between; width:min(220px,100%); margin-bottom:8px; }
     .levelBadge{ font-weight:1400; font-size:15px; letter-spacing:.08em; text-transform:uppercase; padding:8px 12px; border-radius:999px; border:2px solid var(--neon-gold); background:linear-gradient(90deg, rgba(255,215,0,.35), rgba(255,47,179,.30)); color:#fff; text-shadow:0 0 10px rgba(255,215,0,.8); box-shadow:0 0 18px rgba(255,215,0,.45); white-space:nowrap; }
@@ -1053,25 +1054,24 @@
                 <div class="thermoText">
                   <div class="title" id="stuThermoTitle">AURA</div>
                   <div class="phrase" id="stuThermoPhrase">Selecione um aluno para ver a faixa.</div>
-
-                  <div class="taskCard">
-                    <div class="taskCardTitle">🎮 Aplicar tarefa</div>
-                    <div class="row">
-                      <select id="stuTask"></select>
-                      <button class="btn primary" id="btnApplyTask" type="button">Aplicar tarefa</button>
-                    </div>
-                    <div class="hr"></div>
-                    <div class="row">
-                      <button class="btn good" id="btnQuickPlus" type="button">✅ +100</button>
-                      <button class="btn bad" id="btnQuickMinus" type="button">❌ -100</button>
-                      <button class="btn ghost" id="btnClearHistoryAluno" type="button">🧹 Limpar histórico</button>
-                    </div>
-                    <div class="hint" style="margin-top:8px;">Cada tarefa vale 100 AURAS. A skin do aluno pode dar um bônus por cima.</div>
-                  </div>
-
                   <div class="hint" style="margin-top:6px;">
                     Ao atingir 1000, aparece “<b>PARABÉNS! VOCÊ TEM MUITA AURA</b>” e cai estrelinha até clique/Enter.
                   </div>
+                </div>
+
+                <div class="taskCard">
+                  <div class="taskCardTitle">🎮 Aplicar tarefa</div>
+                  <div class="row">
+                    <select id="stuTask"></select>
+                    <button class="btn primary" id="btnApplyTask" type="button">Aplicar tarefa</button>
+                  </div>
+                  <div class="hr"></div>
+                  <div class="row">
+                    <button class="btn good" id="btnQuickPlus" type="button">✅ +100</button>
+                    <button class="btn bad" id="btnQuickMinus" type="button">❌ -100</button>
+                    <button class="btn ghost" id="btnClearHistoryAluno" type="button">🧹 Limpar histórico</button>
+                  </div>
+                  <div class="hint" style="margin-top:8px;">Cada tarefa vale 100 AURAS. A skin do aluno pode dar um bônus por cima.</div>
                 </div>
               </div>
 
