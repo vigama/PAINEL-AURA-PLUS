@@ -14,12 +14,12 @@
       --line:rgba(255,255,255,.20);
       --shadow:0 14px 40px rgba(0,0,0,.28);
 
-      --purple:#7c3aed;
+      --purple:#b517ff;
       --indigo:#4f46e5;
-      --blue:#2563eb;
-      --white:#e9eefc;
-      --red:#ef4444;
-      --gold:#f5c542;
+      --blue:#00bfff;
+      --white:#22c55e;
+      --red:#ff3b30;
+      --gold:#ffd700;
 
       --panelBg: rgba(255,255,255,.10);
       --panelHeader: rgba(255,255,255,.14);
@@ -237,11 +237,18 @@
     }
     @media (max-width: 1100px){ .teacherGrid{ grid-template-columns: 1fr; } }
 
+    /* Uma só barra de rolagem: a da página. Sem rolagens internas. */
+    .installBar,.actionBar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:rgba(110,231,255,.10); border:1px solid rgba(110,231,255,.35); border-radius:18px; padding:14px; margin-bottom:12px; }
+    .installBar h2,.actionBar h2{ margin:0; font-size:18px; font-weight:1300; }
+    .sectionTitle{ margin:0 0 8px; font-size:18px !important; font-weight:1300 !important; }
+    .sectionTitle .step{ display:inline-grid; place-items:center; width:30px; height:30px; border-radius:999px; background:rgba(110,231,255,.22); border:1px solid rgba(110,231,255,.50); margin-right:8px; font-size:15px; }
+    .saveStatus{ font-size:13px; font-weight:1200; color:#a7f3d0; }
+    .csvResult{ font-size:13px; line-height:1.5; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:10px 12px; margin-top:8px; white-space:pre-line; }
     .list{
       display:flex; flex-direction:column; gap: 8px;
-      max-height: 320px;
-      overflow:auto;
-      padding-right: 6px;
+      max-height:none;
+      overflow:visible;
+      padding-right: 0;
     }
     .item{
       display:flex; align-items:center; justify-content:space-between; gap: 10px;
@@ -269,8 +276,8 @@
     .meta{ font-size: 11px; color: var(--muted); white-space: nowrap; overflow:hidden; text-overflow: ellipsis; }
 
     .tableWrap{
-      max-height: 360px;
-      overflow:auto;
+      max-height:none;
+      overflow:visible;
       border-radius: 16px;
       border: 1px solid rgba(255,255,255,.18);
       background: rgba(0,0,0,.18);
@@ -284,11 +291,10 @@
       color: rgba(255,255,255,.94);
     }
     th{
-      position: sticky; top: 0; z-index: 1;
+      position: static;
       color: var(--muted);
       font-weight: 1200;
       background: rgba(0,0,0,.45);
-      backdrop-filter: blur(8px);
     }
     tr:last-child td{ border-bottom:none; }
     .tdBtns{ display:flex; gap:8px; flex-wrap:wrap; }
@@ -310,9 +316,9 @@
       display:grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      max-height: 640px;
-      overflow:auto;
-      padding-right: 6px;
+      max-height:none;
+      overflow:visible;
+      padding-right: 0;
     }
     .skinCard{
       display:flex;
@@ -386,11 +392,11 @@
 
     .heroGrid{
       display:grid;
-      grid-template-columns: 280px 1fr;
-      gap: 14px;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
       align-items: stretch;
     }
-    @media (max-width: 980px){ .heroGrid{ grid-template-columns: 1fr; } }
+    @media (max-width: 980px){ .heroGrid{ grid-template-columns: 1fr; } .thermoWrap{ flex-direction:column; } }
 
     .heartsBlock{ display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
     .heartsBig{ display:flex; gap: 6px; flex-wrap:wrap; align-items:center; user-select:none; max-width: 280px; }
@@ -405,9 +411,9 @@
 
     .avatarCol{ display:flex; flex-direction:column; gap: 10px; align-items:flex-start; }
     .bigAvatarWrap{
-      width: 200px; height: 200px;
+      width: 240px; height: 240px;
       border-radius: 24px;
-      border: 2px solid rgba(255,255,255,.20);
+      border: 3px solid rgba(255,255,255,.20);
       background: rgba(255,255,255,.10);
       overflow:hidden;
       display:grid; place-items:center;
@@ -426,7 +432,7 @@
       z-index:0;
     }
     .bigAvatar{
-      width: 184px; height: 184px;
+      width: 224px; height: 224px;
       border-radius: 20px;
       border: 1px solid rgba(255,255,255,.16);
       overflow:hidden;
@@ -438,15 +444,15 @@
 
     .pointsNear{
       display:flex; align-items:baseline; gap: 10px;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.18);
-      background: rgba(0,0,0,.22);
+      border: 2px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.28);
       font-weight: 1200;
-      width: 240px;
+      width: 280px;
     }
-    .pointsNear .big{ font-size: 18px; }
-    .pointsNear .small{ font-size: 12px; color: var(--muted); font-weight: 1100; }
+    .pointsNear .big{ font-size: 30px; font-weight:1400; }
+    .pointsNear .small{ font-size: 13px; color: var(--muted); font-weight: 1100; }
     .deltaTag{
       margin-left:auto;
       font-size: 12px;
@@ -479,19 +485,20 @@
       box-shadow: 0 0 0 3px rgba(255,255,255,.10);
     }
 
-    .thermoWrap{ display:flex; gap: 14px; align-items:stretch; }
+    .thermoWrap{ display:flex; gap: 18px; align-items:stretch; }
     .thermoBox{
       position: relative;
-      width: 130px;
+      width: 190px;
+      min-height: 380px;
       border-radius: 26px;
-      border: 1px solid rgba(255,255,255,.20);
-      background: rgba(0,0,0,.18);
-      padding: 12px;
+      border: 2px solid rgba(255,255,255,.28);
+      background: rgba(0,0,0,.22);
+      padding: 14px;
       overflow:hidden;
       display:flex;
       align-items:stretch;
       justify-content:center;
-      box-shadow: 0 18px 40px rgba(0,0,0,.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,.16), 0 0 34px var(--thermoGlowStrong);
     }
     .thermoBox::before{
       content:"";
@@ -512,10 +519,11 @@
 
     .thermoTube{
       position: relative;
-      width: 62px;
+      width: 92px;
+      min-height: 340px;
       border-radius: 999px;
       background: rgba(255,255,255,.12);
-      border: 1px solid rgba(255,255,255,.18);
+      border: 2px solid rgba(255,255,255,.28);
       overflow:hidden;
       z-index:1;
     }
@@ -529,7 +537,7 @@
       height:0%;
       z-index:2;
       transition: height .25s ease, background .25s ease, filter .25s ease, box-shadow .25s ease;
-      filter: saturate(1.6) contrast(1.2) brightness(1.06);
+      filter: saturate(2.2) contrast(1.35) brightness(1.12);
     }
     .thermoActiveMark{
       position:absolute;
@@ -552,11 +560,11 @@
     }
     .tick{ display:flex; align-items:center; gap:8px; justify-content:flex-end; }
     .tickLine{ width:12px; height:2px; background: rgba(255,255,255,.30); border-radius:999px; }
-    .tickNum{ font-size:11px; font-weight:1200; color: rgba(255,255,255,.84); width:16px; text-align:right; }
+    .tickNum{ font-size:13px; font-weight:1300; color: rgba(255,255,255,.92); width:18px; text-align:right; }
 
     .thermoText{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; gap:8px; }
-    .thermoText .title{ font-weight:1300; font-size:14px; }
-    .thermoText .phrase{ font-size:12px; color: var(--muted); }
+    .thermoText .title{ font-weight:1400; font-size:22px; }
+    .thermoText .phrase{ font-size:15px; font-weight:1200; color: var(--text); }
 
     .toast{
       position: fixed;
@@ -664,6 +672,7 @@
         <span id="profSchoolSub">Cadastre e selecione a escola ativa.</span>
       </div>
       <div class="row" style="justify-content:flex-end;">
+        <button class="btn good" id="btnSaveAllProf" type="button">💾 Salvar dados</button>
         <button class="btn ghost" id="btnExport" type="button">Exportar JSON</button>
         <button class="btn ghost" id="btnImport" type="button">Importar JSON</button>
         <button class="btn bad" id="btnReset" type="button">Zerar Tudo</button>
@@ -671,11 +680,42 @@
     </div>
 
     <div class="bd">
+      <!-- INSTALAÇÃO -->
+      <div class="installBar" role="region" aria-label="Instalar no computador">
+        <div style="flex:1 1 320px;">
+          <h2>⬇️ Instalar no computador</h2>
+          <p class="hint" style="margin:6px 0 0;">Use este painel em qualquer computador, sem instalar programa. Os dados ficam salvos neste navegador e no backup JSON.</p>
+          <div id="installSteps" class="hint hidden" style="margin-top:8px; line-height:1.6;">
+            <b>Como instalar:</b><br/>
+            1️⃣ Clique em “Baixar o Painel (index.html)”.<br/>
+            2️⃣ Salve o arquivo numa pasta, por exemplo “Painel-AURAS”.<br/>
+            3️⃣ Dê duplo clique no arquivo para abrir no navegador.<br/>
+            4️⃣ Os dados ficam salvos neste navegador. Para continuar na próxima aula, use “💾 Salvar dados” e guarde o backup JSON, ou abra neste mesmo navegador.
+          </div>
+        </div>
+        <button class="btn primary" id="btnDownloadPanel" type="button">⬇️ Baixar o Painel (index.html)</button>
+        <a class="btn ghost" href="https://github.com/vigama/PAINEL-AURA-PLUS" target="_blank" rel="noopener" style="text-decoration:none;">🌐 Abrir versão online</a>
+        <button class="btn ghost" id="btnHowInstall" type="button">Como instalar</button>
+      </div>
+
+      <!-- AÇÕES DO PROFESSOR -->
+      <div class="actionBar" role="region" aria-label="Ações do professor">
+        <div style="flex:1 1 260px;">
+          <h2>💾 Salvar e backup</h2>
+          <p class="hint" style="margin:6px 0 0;">Os dados ficam salvos neste navegador e no backup JSON. Para continuar na próxima aula, importe o backup JSON ou abra neste mesmo navegador.</p>
+          <span class="saveStatus" id="saveStatusProf">Ainda não salvo nesta sessão.</span>
+        </div>
+        <button class="btn good" id="btnSaveAllProf2" type="button">💾 Salvar dados</button>
+        <button class="btn ghost" id="btnExport2" type="button">Exportar JSON</button>
+        <button class="btn ghost" id="btnImport2" type="button">Importar JSON</button>
+        <button class="btn bad" id="btnReset2" type="button">Zerar Tudo</button>
+      </div>
+
       <div class="teacherGrid">
 
         <!-- Escolas -->
         <div class="card">
-          <h3 style="margin:0 0 8px; font-size:14px;">🏫 Escolas</h3>
+          <h3 class="sectionTitle"><span class="step">1</span>🏫 Escola</h3>
           <div class="hr"></div>
 
           <div class="row">
@@ -707,14 +747,18 @@
 
         <!-- Alunos -->
         <div class="card">
-          <h3 style="margin:0 0 8px; font-size:14px;">🧑‍🎓 Alunos</h3>
+          <h3 class="sectionTitle"><span class="step">2</span>🧑‍🎓 Alunos</h3>
           <div class="hr"></div>
 
           <div class="row">
             <div style="flex:1 1 260px;">
               <label>Importar planilha (CSV)</label>
               <input type="file" id="inpCsv" accept=".csv,text/csv,.txt,text/plain"/>
-              <div class="hint" style="margin-top:6px;">Se for .XLSX, converta para CSV.</div>
+              <div class="hint" style="margin-top:6px;">Aceita CSV com ; , ou tab. Se for .XLSX, salve como CSV no Excel / Planilhas Google: Arquivo → Fazer download → CSV. Baixe o modelo abaixo.</div>
+              <div class="row" style="margin-top:8px;">
+                <button class="btn ghost" id="btnCsvTemplate" type="button">⬇️ Baixar modelo CSV</button>
+              </div>
+              <div class="csvResult hidden" id="csvResult" role="status"></div>
             </div>
             <div style="display:flex; align-items:flex-end;">
               <button class="btn good" id="btnImportCsv" type="button">Importar CSV</button>
@@ -744,7 +788,7 @@
 
           <div class="row" style="margin-top:10px;">
             <div style="flex:1 1 260px;">
-              <label>Avatar (upload)</label>
+              <label>Skin (upload)</label>
               <input type="file" id="inpStuAvatar" accept="image/*"/>
             </div>
             <div style="display:flex; gap:10px; align-items:flex-end;">
@@ -777,8 +821,8 @@
 
         <!-- Skins + Cores -->
         <div class="card">
-          <h3 style="margin:0 0 8px; font-size:14px;">🎭 Skins & 🎨 Cores</h3>
-          <div class="hint">Skins e descrições visíveis. Cores manuais mudam o painel (também no aluno).</div>
+          <h3 class="sectionTitle"><span class="step">3</span>🎭 Skins</h3>
+          <div class="hint">Skins e descrições visíveis.</div>
 
           <div class="hr"></div>
           <div class="row" style="justify-content:space-between;">
@@ -790,6 +834,8 @@
           <div class="skinsGrid" id="gridSkins"></div>
 
           <div class="hr"></div>
+          <h3 class="sectionTitle"><span class="step">4</span>🎨 Cores e fundo</h3>
+          <div class="hint">As cores são globais: mudam o painel do professor e do aluno ao mesmo tempo.</div>
           <div style="font-weight:1200; font-size:12px; margin-bottom:8px;">Paletas prontas</div>
           <div class="chipRow" id="chipsPal"></div>
 
@@ -834,6 +880,8 @@
         <span>10 ❤️ • 500 AURAS por ❤️ • Mín: 1000 • Máx: 5000</span>
       </div>
       <div class="row" style="justify-content:flex-end;">
+        <button class="btn good" id="btnSaveAllAluno" type="button">💾 Salvar dados</button>
+        <span class="saveStatus" id="saveStatusAluno">Ainda não salvo nesta sessão.</span>
         <span class="btn ghost" style="pointer-events:none;">
           🎯 <span id="lblCount">0 alunos</span>
         </span>
@@ -865,14 +913,14 @@
 
           <div class="hr"></div>
 
-          <h3 style="margin:0 0 8px; font-size:14px;">🎨 Cores (Aluno)</h3>
+          <h3 style="margin:0 0 8px; font-size:14px;">🎨 Cores — globais (mesmas do professor)</h3>
           <div class="row">
             <div><label>Cor 1</label><input type="color" id="alunoC1"></div>
             <div><label>Cor 2</label><input type="color" id="alunoC2"></div>
             <div><label>Cor 3</label><input type="color" id="alunoC3"></div>
             <button class="btn primary" id="btnApplyColorsAluno" type="button">Aplicar (Aluno)</button>
           </div>
-          <div class="hint" style="margin-top:6px;">As cores são globais (mudam o painel do app inteiro).</div>
+          <div class="hint" style="margin-top:6px;">As cores são globais (mudam o painel do app inteiro). Para continuar na próxima aula, use “💾 Salvar dados” no topo e guarde o backup JSON — ele salva nome, série, turma, escola, AURAS, skin e histórico.</div>
         </div>
 
         <div class="playerArea">
@@ -961,7 +1009,7 @@
 
           <div class="card">
             <h3 style="margin:0 0 8px; font-size:14px;">🧾 Histórico</h3>
-            <div class="list" id="stuHistory" style="max-height:260px;"></div>
+            <div class="list" id="stuHistory"></div>
           </div>
         </div>
       </div>
@@ -1127,6 +1175,37 @@
     }
   }
   function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function stampNow(){ return new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+  function downloadJsonBackup(){
+    saveState();
+    const d=new Date();
+    const stamp=d.toISOString().slice(0,10)+"_"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=`backup_auras_${stamp}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(a.href);
+  }
+  /* Salvar dados: persiste nome, série, turma, escola, AURAS, skinId, histórico e conquistas em localStorage + backup JSON */
+  function saveAllData(){
+    try{ saveState(); }catch(e){ showToast("Não consegui salvar neste navegador 😕"); return; }
+    downloadJsonBackup();
+    const t=stampNow();
+    const p=$("saveStatusProf"); if(p) p.textContent=`Salvo às ${t} ✅ — backup JSON baixado.`;
+    const a=$("saveStatusAluno"); if(a) a.textContent=`Salvo às ${t} ✅ — backup JSON baixado.`;
+    showToast(`Dados salvos às ${t} 💾`);
+  }
+  function downloadPanel(){
+    const html="<!doctype html>\n"+document.documentElement.outerHTML;
+    const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="index.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(a.href);
+    showToast("Painel baixado ⬇️ — salve numa pasta e abra com duplo clique.");
+  }
 
   function getStudent(){ return state.students.find(s=>s.id===state.selectedId) || null; }
   function getSkin(id){ return SKINS.find(s=>s.id===id) || SKINS[0]; }
@@ -1135,12 +1214,12 @@
   function heartsCount(auras){ return clamp(Math.floor(auras / AURAS_PER_HEART), 0, HEARTS_TOTAL); }
 
   function auraTierFromHearts(h){
-    if(h <= 1) return { color:"var(--purple)", label:"AURA FRACA", phrase:"ABAIXO DO MÍNIMO", emoji:"🟣" };
-    if(h <= 3) return { color:"var(--indigo)", label:"AURA MÍNIMA", phrase:"NO MÍNIMO (1000+)", emoji:"🟪" };
-    if(h <= 5) return { color:"var(--blue)", label:"AURA MÉDIA", phrase:"AURA CRESCENDO", emoji:"🔵" };
-    if(h <= 7) return { color:"var(--white)", label:"FARMANDO", phrase:"VOCÊ ESTÁ FARMANDO", emoji:"⚪" };
-    if(h <= 9) return { color:"var(--red)", label:"AURA ALTA", phrase:"AURA ALTA", emoji:"🔴" };
-    return { color:"var(--gold)", label:"AURA MÁXIMA", phrase:"VOCÊ TEM MUITA AURA!", emoji:"🟡" };
+    if(h <= 1) return { color:"#b517ff", label:"AURA FRACA", phrase:"ABAIXO DO MÍNIMO", emoji:"🟣" };
+    if(h <= 3) return { color:"#7c3aed", label:"AURA MÍNIMA", phrase:"NO MÍNIMO (1000+)", emoji:"🟪" };
+    if(h <= 5) return { color:"#00bfff", label:"AURA MÉDIA", phrase:"AURA CRESCENDO", emoji:"🔵" };
+    if(h <= 7) return { color:"#22c55e", label:"FARMANDO", phrase:"VOCÊ ESTÁ FARMANDO", emoji:"🟢" };
+    if(h <= 9) return { color:"#f97316", label:"AURA ALTA", phrase:"AURA ALTA", emoji:"🟠" };
+    return { color:"#ffd700", label:"AURA MÁXIMA", phrase:"VOCÊ TEM MUITA AURA!", emoji:"🟡" };
   }
 
   async function fileToDataURL(file, maxSize=520, quality=0.86){
@@ -1312,17 +1391,34 @@
     return sc.id;
   }
 
-  /* CSV */
+  /* CSV — tolerante: ; , tab, BOM, aspas, linhas vazias, 1ª linha de título */
+  function detectSep(firstLines){
+    const cands=[";","\t",","];
+    let best=";", bestN=-1;
+    for(const sep of cands){
+      const n=firstLines.slice(0,3).reduce((a,l)=>a+(l.split(sep).length-1),0);
+      if(n>bestN){ bestN=n; best=sep; }
+    }
+    return bestN>0 ? best : ";";
+  }
   function parseCsv(text){
-    text=text.replace(/\r/g,"").replace(/^\uFEFF/,"");
-    const lines=text.split("\n").filter(l=>l.trim().length);
+    text=(text||"").replace(/\r/g,"").replace(/^\uFEFF/,"");
+    const allLines=text.split("\n");
+    const lines=allLines.filter(l=>l.trim().length);
     if(!lines.length) return [];
-    const sep=(lines[0].includes(";") && !lines[0].includes(",")) ? ";" : ",";
+    const sep=detectSep(lines);
     const rows=lines.map(l=>splitLine(l,sep));
-    const header=rows[0].map(h=>normHeader(h));
+    /* Encontra a linha de cabeçalho: a primeira com "nome" ou com 2+ colunas conhecidas */
+    let headerIdx=0;
+    for(let i=0;i<Math.min(rows.length,3);i++){
+      const h=rows[i].map(x=>normHeader(x));
+      if(h.includes("nome")||h.includes("nomedoaluno")||h.includes("nomecompleto")||h.includes("aluno")||h.filter(x=>["nome","serie","turma","escola","skin"].includes(x)).length>=2){ headerIdx=i; break; }
+    }
+    const header=rows[headerIdx].map(h=>normHeader(h));
     const out=[];
-    for(let i=1;i<rows.length;i++){
+    for(let i=headerIdx+1;i<rows.length;i++){
       const r=rows[i];
+      if(!r.some(c=>String(c||"").trim())) continue;
       const obj={};
       header.forEach((h,idx)=>obj[h]=clean(r[idx]??""));
       out.push(obj);
@@ -1333,7 +1429,7 @@
     function normHeader(h){
       return clean(h).toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-        .replaceAll(" ","").replaceAll("-","").replaceAll("/","").replaceAll("_","");
+        .replace(/[^a-z0-9]/g,"");
     }
     function splitLine(line,sep){
       const res=[]; let cur=""; let q=false;
@@ -1359,48 +1455,62 @@
 
   async function importCsv(){
     const file=$("inpCsv").files[0];
-    if(!file){ showToast("Selecione um arquivo 🙂"); return; }
+    if(!file){ showToast("Selecione um arquivo CSV 🙂"); showCsvResult("Nenhum arquivo selecionado.\nEscolha um arquivo .csv e clique em Importar CSV."); return; }
     const name=(file.name||"").toLowerCase();
     if(name.endsWith(".xlsx") || name.endsWith(".xls")){
+      const msg="Arquivo Excel (.xlsx) não pode ser lido direto aqui, sem biblioteca externa.\nComo converter: no Excel ou no Planilhas Google, Arquivo → Fazer download → CSV (valores separados por vírgula), e importe o CSV.\nOu baixe o modelo CSV abaixo e cole os nomes nele.";
       showToast("Arquivo Excel (.xlsx) não é suportado aqui. Converta para CSV.");
+      showCsvResult(msg);
+      $("inpCsv").value="";
       return;
     }
-    const text=await file.text();
+    let text="";
+    try{ text=await file.text(); }catch(e){ showCsvResult("Não consegui ler o arquivo.\nTente salvar novamente como CSV (UTF-8)."); return; }
     const rows=parseCsv(text);
-    if(!rows.length){ showToast("Arquivo vazio 😕"); return; }
+    if(!rows.length){ showToast("Arquivo vazio 😕"); showCsvResult("Arquivo vazio ou sem cabeçalho reconhecível.\nUse o modelo CSV: Nome;Série;Turma;Escola"); $("inpCsv").value=""; return; }
 
-    let added=0;
-    rows.forEach(r=>{
-      const aluno=normalizeText(pick(r,["nome","name","aluno"]));
-      if(!aluno) return;
-
-      const serie=normalizeText(pick(r,["serie","serieano","anoserie","ano","grade","year","anoSerie","serieAno"]));
+    let added=0; const ignored=[];
+    rows.forEach((r,idx)=>{
+      const aluno=normalizeText(pick(r,["nome","nomedoaluno","nomecompleto","name","aluno","estudante"]));
+      if(!aluno){ ignored.push(`Linha ${idx+2}: sem nome — ignorada.`); return; }
+      const serie=normalizeText(pick(r,["serie","serieano","anoserie","ano","grade","year"]));
       const turma=normalizeText(pick(r,["turma","class","sala"]));
       const escola=normalizeText(pick(r,["escola","school"]));
-      const avatar=normalizeText(pick(r,["avatar","foto","photo"]));
-
+      const skinTxt=normalizeText(pick(r,["skin","avatar","foto","photo"]));
+      const skinId=skinTxt ? (SKINS.find(s=>s.name.toLowerCase()===skinTxt.toLowerCase()||s.id===skinTxt.toLowerCase())?.id || "none") : "none";
       const schoolId = escola ? findOrCreateSchoolByName(escola) : (state.activeSchoolId || null);
-
       state.students.push({
-        id:uid(),
-        name:aluno,
-        serie,
-        turma,
-        schoolId,
-        avatarDataUrl: avatar || null,
-        auras: MIN_AURAS,
-        skinId:"none",
+        id:uid(), name:aluno, serie, turma, schoolId,
+        avatarDataUrl: null,
+        auras: MIN_AURAS, skinId,
         historico:[{quando:nowStr(),acao:"Aluno importado (CSV)",delta:0,auras:MIN_AURAS,coracoes:heartsCount(MIN_AURAS),emoji:"📥"}],
-        createdAt: nowStr(),
-        updatedAt: nowStr()
+        createdAt: nowStr(), updatedAt: nowStr()
       });
       added++;
     });
 
     saveState();
     renderAll();
-    showToast(`CSV importado ✅ (${added} alunos)`);
+    const summary=`CSV importado ✅\n${added} aluno(s) importado(s).\n${ignored.length} linha(s) ignorada(s).`+(ignored.length?`\n${ignored.slice(0,10).join("\n")}`:"\nNenhuma linha ignorada.");
+    showCsvResult(summary);
+    showToast(`CSV importado ✅ (${added} alunos${ignored.length?`, ${ignored.length} ignorada(s)`:""})`);
     $("inpCsv").value="";
+  }
+  function showCsvResult(msg){
+    const el=$("csvResult");
+    if(!el) return;
+    el.classList.remove("hidden");
+    el.textContent=msg;
+  }
+  function downloadCsvTemplate(){
+    const csv="Nome;Série;Turma;Escola\nAna Silva;6º;A;Escola Municipal Aurora\nJoão Pedro;7º;B;Escola Municipal Aurora\n";
+    const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="modelo_lista_alunos.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(a.href);
+    showToast("Modelo CSV baixado 📄");
   }
 
   /* ALUNOS CRUD */
@@ -1658,9 +1768,9 @@
 
     const pct=clamp((auras/MAX_AURAS)*100,0,100);
     fill.style.height=pct+"%";
-    fill.style.background=`linear-gradient(180deg, rgba(255,255,255,.32), ${tier.color})`;
-    fill.style.filter=`saturate(${1.55+within*1.00}) contrast(${1.20+within*0.35}) brightness(${1.05+within*0.22})`;
-    fill.style.boxShadow=`0 0 ${10+within*24}px ${tier.color}, 0 0 ${18+within*34}px ${tier.color}88`;
+    fill.style.background=`linear-gradient(180deg, #ffffff, ${tier.color} 45%, ${tier.color})`;
+    fill.style.filter=`saturate(${2.0+within*1.0}) contrast(${1.30+within*0.35}) brightness(${1.10+within*0.22})`;
+    fill.style.boxShadow=`0 0 ${18+within*30}px ${tier.color}, 0 0 ${28+within*40}px ${tier.color}88`;
 
     const idx=(HEARTS_TOTAL-h);
     mark.style.top=`${idx*(100/11)}%`;
@@ -1738,7 +1848,7 @@
     $("stuBadge").querySelector(".dot").style.background=tier.color;
     $("stuBadgeText").textContent=`${tier.emoji} ${tier.phrase}`;
 
-    $("stuAvatar").innerHTML = st.avatarDataUrl ? `<img src="${st.avatarDataUrl}" alt="Avatar">` : `<div class="bigAvatarFallback">🙂</div>`;
+    $("stuAvatar").innerHTML = st.avatarDataUrl ? `<img src="${st.avatarDataUrl}" alt="Skin">` : `<div class="bigAvatarFallback">🙂</div>`;
     $("stuAvatarWrap").style.background =
       `radial-gradient(circle at 30% 25%, ${tier.color}65, rgba(255,255,255,.06) 55%),
        linear-gradient(180deg, ${tier.color}30, rgba(255,255,255,.06))`;
@@ -2091,6 +2201,13 @@
   $("btnClearStudent").onclick=clearStudentForm;
 
   $("btnImportCsv").onclick=importCsv;
+  $("btnCsvTemplate").onclick=downloadCsvTemplate;
+
+  $("btnDownloadPanel").onclick=downloadPanel;
+  $("btnHowInstall").onclick=()=>{ $("installSteps").classList.toggle("hidden"); };
+  $("btnSaveAllProf").onclick=saveAllData;
+  $("btnSaveAllProf2").onclick=saveAllData;
+  $("btnSaveAllAluno").onclick=saveAllData;
 
   $("btnGrantSkin").onclick=grantSkin;
 
@@ -2127,18 +2244,11 @@
     deleteStudent(st.id);
   };
 
-  $("btnExport").onclick=()=>{
-    const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download=`backup_auras_${new Date().toISOString().slice(0,10)}.json`;
-    document.body.appendChild(a);
-    a.click(); a.remove();
-    URL.revokeObjectURL(a.href);
+  function exportJson(){
+    downloadJsonBackup();
     showToast("Backup exportado 📦");
-  };
-
-  $("btnImport").onclick=()=>{
+  }
+  function importJson(){
     const inp=document.createElement("input");
     inp.type="file"; inp.accept="application/json,.json";
     inp.onchange=async ()=>{
@@ -2160,14 +2270,20 @@
       }catch{ showToast("JSON inválido 😕"); }
     };
     inp.click();
-  };
-
-  $("btnReset").onclick=()=>{
+  }
+  function resetAll(){
     if(!confirm("Tem certeza? Isso apaga tudo.")) return;
     state=DEFAULT_STATE();
     saveState(); renderAll();
     showToast("Tudo zerado 🧨");
-  };
+  }
+
+  $("btnExport").onclick=exportJson;
+  $("btnExport2").onclick=exportJson;
+  $("btnImport").onclick=importJson;
+  $("btnImport2").onclick=importJson;
+  $("btnReset").onclick=resetAll;
+  $("btnReset2").onclick=resetAll;
 
   /* INIT */
   setTab(state.ui.tab || "prof");
