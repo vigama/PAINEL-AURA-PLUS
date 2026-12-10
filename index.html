@@ -60,17 +60,17 @@
     @media (max-width: 640px){ .wrap{ padding: 10px; } }
 
     header{
-      display:flex; gap:12px; align-items:center; justify-content:space-between;
+      display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
       margin-bottom: 12px;
     }
     .brand{
-      display:flex; align-items:center; gap:12px;
+      display:flex; align-items:center; gap:12px; flex-wrap:wrap;
       background: rgba(255,255,255,.10);
       border:1px solid var(--line);
       border-radius: 18px;
       padding: 12px 14px;
       box-shadow: var(--shadow);
-      min-width: 280px;
+      min-width: 0; flex: 1 1 auto;
     }
     .logo{
       width:54px; height:54px;
@@ -82,10 +82,10 @@
       flex: 0 0 auto;
     }
     .logo img{ width:100%; height:100%; object-fit:cover; }
-    .brand h1{ margin:0; font-size: 16px; font-weight: 1400; line-height: 1.1; text-transform:uppercase; letter-spacing:.06em; background:linear-gradient(90deg,#ffd700,#ff2fb3,#00e5ff,#b517ff); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 18px rgba(181,23,255,.35); }
+    .brand h1{ margin:0; font-size: clamp(20px, 2.6vw, 28px); font-weight: 1400; line-height: 1.1; text-transform:uppercase; letter-spacing:.06em; background:linear-gradient(90deg,#ffd700,#ff2fb3,#00e5ff,#b517ff); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 18px rgba(181,23,255,.35); }
     .brand p{ margin:2px 0 0; font-size: 12px; color: var(--muted); }
 
-    .tabs{ display:flex; gap:10px; align-items:center; }
+    .tabs{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
     .tabbtn{
       border:1px solid var(--line);
       background: rgba(255,255,255,.10);
@@ -157,25 +157,22 @@
       font-weight: 1200;
       letter-spacing:.2px;
       line-height: 1.1;
-      white-space: nowrap;
-      overflow:hidden;
-      text-overflow: ellipsis;
-      max-width: 980px;
+      white-space: normal; overflow-wrap:break-word;
+      max-width: 100%;
       text-align:center;
     }
     .schoolTitleCenter span{
       font-size: 13px;
       color: var(--muted);
-      white-space: nowrap;
-      overflow:hidden;
-      text-overflow: ellipsis;
-      max-width: 980px;
+      white-space: normal; overflow-wrap:break-word;
+      max-width: 100%;
       text-align:center;
     }
 
     .panel .bd{ padding: 14px 14px 18px; display:flex; flex-direction:column; gap: 12px; }
 
     .card{
+      padding: 18px;
       background: rgba(255,255,255,.08);
       border: 1px solid rgba(255,255,255,.18);
       border-radius: 18px;
@@ -222,7 +219,8 @@
       font-weight: 1100;
       transition:.15s ease;
       user-select:none;
-      white-space: nowrap;
+      white-space: normal; text-align:center;
+      border-radius: 999px; padding: 12px 18px;
     }
     .btn:hover{ transform: translateY(-1px); }
     .btn.primary{ background: rgba(110,231,255,.20); border-color: rgba(110,231,255,.48); }
@@ -235,6 +233,7 @@
     .hr{ height:1px; background: rgba(255,255,255,.16); margin: 12px 0; }
     .hidden{ display:none !important; }
 
+    .item:hover{ transform: translateY(-1px); border-left-color: var(--neon-pink); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
     .teacherGrid{
       display:grid;
       grid-template-columns: 1.05fr 1.65fr 1.55fr;
@@ -265,6 +264,8 @@
     }
     .item{
       display:flex; align-items:center; justify-content:space-between; gap: 10px;
+      border-left: 4px solid var(--neon-cyan);
+      background: linear-gradient(90deg, rgba(0,229,255,.10), rgba(255,255,255,.05));
       padding: 10px 12px;
       border-radius: 16px;
       border: 1px solid rgba(255,255,255,.18);
@@ -389,7 +390,8 @@
     }
     @media (max-width: 980px){ .studentGrid{ grid-template-columns: 1fr; } }
 
-    .playerArea{ display:flex; flex-direction:column; gap: 12px; }
+    .playerArea{ display:flex; flex-direction:column; gap: 16px; min-width:0; }
+    .heroGrid > *, .studentGrid > *, .heroCard, .avatarCol{ min-width:0; max-width:100%; }
 
     .heroCard{
       border-radius: 22px;
@@ -409,12 +411,12 @@
       gap: 18px;
       align-items: stretch;
     }
-    @media (max-width: 1100px){ .heroGrid{ grid-template-columns: 1fr; } .thermoWrap{ flex-direction:column; } .studentGrid{ grid-template-columns: 1fr; } }
+    @media (max-width: 1100px){ .heroGrid{ grid-template-columns: 1fr; } .studentGrid{ grid-template-columns: 1fr; } }
 
     .heartsBlock{ display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
     .heartsBig{ display:flex; gap: 6px; flex-wrap:wrap; align-items:center; user-select:none; max-width: 280px; }
     .heartBig{
-      width: 24px; height: 24px;
+      width: 26px; height: 26px;
       display:grid; place-items:center;
       font-size: 18px;
       opacity: .22;
@@ -506,12 +508,23 @@
       box-shadow: 0 0 0 3px rgba(255,255,255,.10);
     }
 
-    .thermoWrap{ display:grid; grid-template-columns: minmax(0,220px) minmax(0,1fr) minmax(0,340px); gap: 18px; align-items:start; min-width:0; }
-    .thermoText{ min-width:0; }
-    @media (max-width: 1100px){ .thermoWrap{ grid-template-columns: 1fr; } }
+    /* OVERLAP FIX: empilhado por padrão — o card de tarefa NUNCA fica ao lado do texto
+       em telas < 1400px. Só em telas muito largas (1400px+) vira grade de 3 colunas,
+       com larguras que cabem de verdade no espaço disponível. */
+    .thermoWrap{ display:flex; flex-direction:column; gap:16px; align-items:stretch; min-width:0; width:100%; }
+    .thermoWrap > *{ min-width:0; max-width:100%; }
+    .thermoCol{ display:flex; flex-direction:column; align-items:center; width:100%; min-width:0; }
+    .thermoText{ min-width:0; overflow-wrap:break-word; }
+    .thermoText .title, .thermoText .phrase, .thermoText .hint{ white-space:normal; overflow-wrap:break-word; max-width:100%; }
+    @media (min-width: 1400px){
+      .studentGrid{ grid-template-columns: minmax(0,280px) minmax(0,1fr); }
+      .heroGrid{ grid-template-columns: minmax(0,240px) minmax(0,1fr); }
+      .thermoWrap{ display:grid; grid-template-columns: minmax(0,180px) minmax(140px,1fr) minmax(0,260px); gap:12px; align-items:start; }
+      .thermoCol{ align-items:flex-start; }
+    }
     /* Barra de XP do game: 10 níveis, % e selo de nível */
-    .xpHeader{ display:flex; gap:8px; align-items:center; justify-content:space-between; width:min(220px,100%); margin-bottom:8px; }
-    .levelBadge{ font-weight:1400; font-size:15px; letter-spacing:.08em; text-transform:uppercase; padding:8px 12px; border-radius:999px; border:2px solid var(--neon-gold); background:linear-gradient(90deg, rgba(255,215,0,.35), rgba(255,47,179,.30)); color:#fff; text-shadow:0 0 10px rgba(255,215,0,.8); box-shadow:0 0 18px rgba(255,215,0,.45); white-space:nowrap; }
+    .xpHeader{ display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; width:min(220px,100%); margin-bottom:8px; }
+    .levelBadge{ font-weight:1400; font-size:16px; letter-spacing:.08em; text-transform:uppercase; padding:8px 12px; border-radius:999px; border:2px solid var(--neon-gold); background:linear-gradient(90deg, rgba(255,215,0,.35), rgba(255,47,179,.30)); color:#fff; text-shadow:0 0 10px rgba(255,215,0,.8); box-shadow:0 0 18px rgba(255,215,0,.45); white-space:nowrap; }
     .xpPct{ font-weight:1400; font-size:18px; color:var(--neon-cyan); text-shadow:0 0 12px rgba(0,229,255,.7); }
     .xpBar{ position:relative; width:min(220px,100%); height:26px; margin-top:10px; border-radius:999px; border:2px solid rgba(255,255,255,.35); background:rgba(0,0,0,.45); overflow:hidden; box-shadow:0 0 16px rgba(0,229,255,.35); }
     .xpFill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#b517ff,#00e5ff,#22c55e,#ffd700); background-size:200% 100%; animation:xpShine 2s linear infinite; transition:width .35s ease; box-shadow:0 0 18px rgba(255,215,0,.7); }
@@ -523,7 +536,7 @@
     .xpLabel{ width:min(220px,100%); text-align:center; font-size:11px; font-weight:1200; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
     .thermoBox{
       position: relative;
-      width: min(220px, 100%);
+      width: min(180px, 100%);
       flex: 0 0 auto;
       min-height: 420px;
       border-radius: 26px;
@@ -555,7 +568,7 @@
 
     .thermoTube{
       position: relative;
-      width: 110px;
+      width: 100px;
       min-height: 360px;
       box-shadow:0 0 24px var(--thermoGlowStrong), inset 0 0 18px rgba(255,255,255,.15);
       border-radius: 999px;
@@ -602,11 +615,14 @@
     .tickNum{ font-size:13px; font-weight:1300; color: rgba(255,255,255,.92); width:18px; text-align:right; }
 
     .thermoText{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; gap:8px; }
-    .thermoText .title{ font-weight:1400; font-size:22px; text-transform:uppercase; letter-spacing:.06em; text-shadow:0 0 16px var(--thermoGlowStrong); }
+    .thermoText .title{ font-weight:1400; font-size:clamp(20px, 3vw, 26px); text-transform:uppercase; letter-spacing:.06em; text-shadow:0 0 16px var(--thermoGlowStrong); }
     .thermoText .phrase{ font-size:15px; font-weight:1200; color: var(--text); }
     /* Card de tarefa ao lado do termômetro */
-    .taskCard{ border:2px solid rgba(0,229,255,.55); background:linear-gradient(160deg, rgba(0,229,255,.16), rgba(181,23,255,.16)); border-radius:18px; padding:14px; box-shadow:0 0 22px rgba(0,229,255,.25); min-width:min(320px,100%); }
-    .taskCardTitle{ font-weight:1400; font-size:16px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; text-shadow:0 0 14px rgba(0,229,255,.6); }
+    .taskCard{ border:2px solid rgba(0,229,255,.55); background:linear-gradient(160deg, rgba(0,229,255,.16), rgba(181,23,255,.16)); border-radius:22px; padding:18px; box-shadow:0 0 22px rgba(0,229,255,.25); min-width:0; width:100%; max-width:100%; overflow-wrap:break-word; }
+    .taskCard .row{ flex-wrap:wrap; }
+    .taskCard .row > *{ min-width:0; max-width:100%; }
+    .taskCard select{ flex:1 1 160px; min-width:0; width:auto; }
+    .taskCardTitle{ font-weight:1400; font-size:18px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; text-shadow:0 0 14px rgba(0,229,255,.6); }
     .taskCard select{ font-weight:1200; }
     .taskCard .btn{ font-size:14px; }
 
@@ -1031,7 +1047,7 @@
               </div>
 
               <div class="thermoWrap">
-                <div>
+                <div class="thermoCol">
                   <div class="xpHeader">
                     <span class="levelBadge" id="stuLevelBadge">⭐ NÍVEL 0</span>
                     <span class="xpPct" id="stuXpPct">0%</span>
