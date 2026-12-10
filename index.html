@@ -767,7 +767,7 @@
       <div class="logo" id="appLogo">🏫</div>
       <div>
         <h1>Termômetro de AURAS</h1>
-        <p>10 ❤️ • 100 AURAS por ❤️ • Começa em 0 • Máx: 1000</p>
+        <p>10 ❤️ • 500 AURAS por ❤️ • Começa em 0 • Máx: 5000</p>
       </div>
     </div>
     <div class="tabs">
@@ -1003,7 +1003,7 @@
       <div class="schoolLogoBig" id="alunoLogoBig">🏫</div>
       <div class="schoolTitleCenter">
         <b id="alunoSchoolName">Painel do Aluno</b>
-        <span>10 ❤️ • 100 AURAS por ❤️ • Começa em 0 • Máx: 1000</span>
+        <span>10 ❤️ • 500 AURAS por ❤️ • Começa em 0 • Máx: 5000</span>
       </div>
       <div class="row" style="justify-content:flex-end;">
         <button class="btn good" id="btnSaveAllAluno" type="button">💾 Salvar dados</button>
@@ -1065,7 +1065,7 @@
                 <div class="pointsNear">
                   <div>
                     <div class="big" id="stuAuras">0</div>
-                    <div class="small">/ 1000 AURAS</div>
+                    <div class="small">/ 5000 AURAS</div>
                   </div>
                   <div class="deltaTag neutral" id="stuDelta">Δ 0</div>
                 </div>
@@ -1115,14 +1115,14 @@
                     <div class="xpFill" id="stuXpFill"></div>
                     <div class="xpSegments" id="stuXpSegments"></div>
                   </div>
-                  <div class="xpLabel">Barra de XP • 10 níveis • 100 AURAS por nível • Máx: 1000</div>
+                  <div class="xpLabel">Barra de XP • 10 níveis • 500 AURAS por nível • Máx: 5000</div>
                 </div>
 
                 <div class="thermoText">
                   <div class="title" id="stuThermoTitle">AURA</div>
                   <div class="phrase" id="stuThermoPhrase">Selecione um aluno para ver a faixa.</div>
                   <div class="hint" style="margin-top:6px;">
-                    Ao atingir 1000, aparece “<b>PARABÉNS! VOCÊ TEM MUITA AURA</b>” e cai estrelinha até clique/Enter.
+                    Ao atingir 5000, aparece “<b>PARABÉNS! VOCÊ TEM MUITA AURA</b>” e cai estrelinha até clique/Enter.
                   </div>
                 </div>
                 </div>
@@ -1156,7 +1156,7 @@
               <button class="btn primary" id="btnGrantSkinAluno" type="button">⚡ Atribuir skin ao aluno</button>
             </div>
             <div class="hint" id="alunoSkinInfo" style="margin-top:8px;">Selecione um aluno e uma skin para ver o significado e o poder.</div>
-            <div class="hint" style="margin-top:6px;">Skins: Sem Skin (0) • Ninja do Foco (100 AURAS, +10) • Mago da Recuperação (200, +20 na recuperação) • Guardião da Disciplina (300, penalidade -25%) • Alquimista do Progresso (500, +5 / +10 / -10%) • Skin Suprema (1000, +20 / +40 / -50%). A mesma regra do painel do professor vale aqui.</div>
+            <div class="hint" style="margin-top:6px;">Skins: Sem Skin (0) • Ninja do Foco (100 AURAS, +10) • Mago da Recuperação (200, +20 na recuperação) • Guardião da Disciplina (300, penalidade -25%) • Alquimista do Progresso (500, +5 / +10 / -10%) • Skin Suprema (5000, +20 / +40 / -50%). A mesma regra do painel do professor vale aqui.</div>
           </div>
 
           <div class="card">
@@ -1189,9 +1189,9 @@
   "use strict";
 
   const MIN_AURAS = 0;
-  const MAX_AURAS = 1000;
+  const MAX_AURAS = 5000;
   const HEARTS_TOTAL = 10;
-  const AURAS_PER_HEART = 100;
+  const AURAS_PER_HEART = 500;
 
   const STORAGE_KEY = "aura_app_v9_fixed_final";
 
@@ -1256,8 +1256,8 @@
       desc:"Progresso — a partir de 500 AURAS. Significado: transformar esforço em avanço. Poder: ganho +5 / cura +10 / penalidade -10%.",
       svg: svgIconUnique("alchemist","#db2777","#6366f1", `<path d="M26 14h12v6l-2 4v6l8 14c2 4-1 8-6 8H26c-5 0-8-4-6-8l8-14v-6l-2-4z" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.30)" stroke-width="2"/>`),
       power:{ gainBonus:5, healBonus:10, penaltyReduction:0.10 } },
-    { id:"supreme", name:"SKIN SUPREMA • AURA MÁXIMA", tag:"SUPREMA", icon:"👑", req:1000,
-      desc:"Aura máxima — somente com 1000 AURAS (10 ❤️). Significado: chegou ao topo sem desistir. Poder: ganho +20 / cura +40 / penalidade -50%.",
+    { id:"supreme", name:"SKIN SUPREMA • AURA MÁXIMA", tag:"SUPREMA", icon:"👑", req:5000,
+      desc:"Aura máxima — somente com 5000 AURAS (10 ❤️). Significado: chegou ao topo sem desistir. Poder: ganho +20 / cura +40 / penalidade -50%.",
       svg: svgIconUnique("supreme","#f5c542","#e9eefc", `<path d="M14 40l6-16l12 10l12-10l6 16" fill="rgba(0,0,0,.20)" stroke="rgba(255,255,255,.34)" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="40" width="32" height="10" rx="5" fill="rgba(0,0,0,.18)" stroke="rgba(255,255,255,.26)" stroke-width="2"/>`),
       power:{ gainBonus:20, healBonus:40, penaltyReduction:0.50 } }
   ];
@@ -2177,7 +2177,7 @@
             </div>
           </div>
         </div>
-        <div class="btn ghost" style="pointer-events:none;">${Number(st.auras||MIN_AURAS)} / 1000</div>
+        <div class="btn ghost" style="pointer-events:none;">${Number(st.auras||MIN_AURAS)} / 5000</div>
       `;
       div.onclick=()=>{
         state.selectedId=st.id;
