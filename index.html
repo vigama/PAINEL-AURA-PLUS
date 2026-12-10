@@ -439,18 +439,28 @@
     }
     /* Painel do aluno mais largo: abaixo de 1400px os filtros vão para cima e
        o jogador ocupa a largura toda; o termômetro + Aplicar Tarefa cabem lado
-       a lado a partir de 900px (auditoria de largura no fim do CSS). */
-    @media (max-width: 699px){
+       a lado a partir de 600px (auditoria de largura no fim do CSS). */
+    /* APLICAR TAREFA AO LADO DO TERMÔMETRO A PARTIR DE 600px (vale em zoom 109%):
+       colunas compactas — skin máx. 160px, termômetro ~150px, tarefa ~220px.
+       thermoWrap é 2 colunas: (termômetro + texto) à esquerda, tarefa à direita.
+       Abaixo de 600px empilha (termômetro, texto, tarefa embaixo) e nunca sobrepõe. */
+    @media (max-width: 599px){
       .heroGrid{ grid-template-columns: minmax(0,1fr); }
       .studentGrid{ grid-template-columns: minmax(0,1fr); }
     }
-    @media (min-width: 700px){
+    @media (min-width: 600px){
       .studentGrid{ grid-template-columns: minmax(0,1fr); }
-      .heroGrid{ grid-template-columns: minmax(0,180px) minmax(0,1fr); gap:12px; }
-      .thermoWrap{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,240px); gap:12px; align-items:start; }
-      .thermoLeft{ display:grid; grid-template-columns: minmax(0,180px) minmax(0,1fr); gap:12px; align-items:start; }
-    }
+      .heroGrid{ grid-template-columns: minmax(0,160px) minmax(0,1fr); gap:10px; }
+      .thermoWrap{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,220px); gap:10px; align-items:start; }
+      .thermoLeft{ display:grid; grid-template-columns: minmax(0,150px) minmax(0,1fr); gap:10px; align-items:start; }
       .thermoCol{ align-items:flex-start; }
+      .avatarCol{ min-width:0; }
+      .bigAvatarWrap{ width:min(160px,100%); }
+      .bigAvatar{ width:min(148px,92%); }
+      .pointsNear{ width:100%; padding:10px; flex-wrap:wrap; }
+      .pointsNear .big{ font-size:24px; }
+      .heartsBig{ max-width:160px; }
+      .heartBig{ width:20px; height:20px; font-size:14px; }
     }
 
     .heartsBlock{ display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
@@ -560,34 +570,34 @@
     @media (min-width: 1400px){
       .studentGrid{ grid-template-columns: minmax(0,280px) minmax(0,1fr); }
       .heroGrid{ grid-template-columns: minmax(0,240px) minmax(0,1fr); }
-      .thermoWrap{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,260px); gap:12px; align-items:start; }
-      .thermoLeft{ display:grid; grid-template-columns: minmax(0,180px) minmax(0,1fr); gap:12px; align-items:start; }
+      .thermoWrap{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,240px); gap:12px; align-items:start; }
+      .thermoLeft{ display:grid; grid-template-columns: minmax(0,150px) minmax(0,1fr); gap:10px; align-items:start; }
       .thermoCol{ align-items:flex-start; }
     }
-    /* AUDITORIA DE LARGURA — Aplicar Tarefa ao lado do termômetro:
-       A 900px de viewport: .wrap 900-36=864; .panel .bd -28=836; .heroCard -28=808;
-       .heroGrid 200px skin + 12px gap = 596px para o thermoWrap;
-       trilhas 170 + 120 + 250 + 2x12 gap = 564px -> folga de 32px. OK.
-       A 1000px: thermoWrap tem 696px -> folga de 132px. A 1400px+: 180+140+260+24=604
-       contra ~678px disponíveis -> folga de 74px. Abaixo de 900px o thermoWrap
-       empilha (termômetro, texto, Aplicar Tarefa embaixo) e nunca sobrepõe texto. */
+    /* AUDITORIA DE LARGURA — Aplicar Tarefa ao lado do termômetro (2 colunas):
+       Largura efetiva = viewport - paddings (.wrap 18px cada lado, .heroCard 14px cada lado).
+       A 700px: thermoWrap tem 700-36-28-160(skin)-10(gap)=466px; precisa 150(termo)+10+220(tarefa)+10(gap)=390px -> folga 76px.
+       A 900px: thermoWrap tem 666px; precisa 390px -> folga 276px.
+       A 1100px: thermoWrap tem 866px; precisa 390px -> folga 476px.
+       Zoom 109% numa tela de 1366px = ~1253px efetivos: thermoWrap ~1019px -> folga 629px.
+       Abaixo de 600px o thermoWrap empilha (termômetro, texto, tarefa embaixo) e nunca sobrepõe texto. */
     /* Barra de XP do game: 10 níveis, % e selo de nível */
-    .xpHeader{ display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; width:min(220px,100%); margin-bottom:8px; }
+    .xpHeader{ display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; width:min(150px,100%); margin-bottom:8px; }
     .levelBadge{ font-weight:1400; font-size:16px; letter-spacing:.08em; text-transform:uppercase; padding:8px 12px; border-radius:999px; border:2px solid var(--neon-gold); background:linear-gradient(90deg, rgba(255,215,0,.35), rgba(255,47,179,.30)); color:#fff; text-shadow:0 0 10px rgba(255,215,0,.8); box-shadow:0 0 18px rgba(255,215,0,.45); white-space:nowrap; }
     .xpPct{ font-weight:1400; font-size:18px; color:var(--neon-cyan); text-shadow:0 0 12px rgba(0,229,255,.7); }
-    .xpBar{ position:relative; width:min(220px,100%); height:26px; margin-top:10px; border-radius:999px; border:2px solid rgba(255,255,255,.35); background:rgba(0,0,0,.45); overflow:hidden; box-shadow:0 0 16px rgba(0,229,255,.35); }
+    .xpBar{ position:relative; width:min(150px,100%); height:26px; margin-top:10px; border-radius:999px; border:2px solid rgba(255,255,255,.35); background:rgba(0,0,0,.45); overflow:hidden; box-shadow:0 0 16px rgba(0,229,255,.35); }
     .xpFill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#b517ff,#00e5ff,#22c55e,#ffd700); background-size:200% 100%; animation:xpShine 2s linear infinite; transition:width .35s ease; box-shadow:0 0 18px rgba(255,215,0,.7); }
     @keyframes xpShine{ 0%{ background-position:0% 0; } 100%{ background-position:200% 0; } }
     .xpSegments{ position:absolute; inset:0; display:flex; }
     .xpSeg{ flex:1; border-right:2px solid rgba(0,0,0,.55); }
     .xpSeg:last-child{ border-right:none; }
     .xpSeg.on{ background:rgba(255,255,255,.14); }
-    .xpLabel{ width:min(220px,100%); text-align:center; font-size:11px; font-weight:1200; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+    .xpLabel{ width:min(150px,100%); text-align:center; font-size:11px; font-weight:1200; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
     .thermoBox{
       position: relative;
-      width: min(180px, 100%);
+      width: min(150px, 100%);
       flex: 0 0 auto;
-      min-height: 420px;
+      min-height: 400px;
       border-radius: 26px;
       border: 3px solid var(--thermoGlowStrong);
       background: linear-gradient(180deg, rgba(181,23,255,.28), rgba(0,229,255,.14) 50%, rgba(0,0,0,.30));
@@ -617,8 +627,8 @@
 
     .thermoTube{
       position: relative;
-      width: 100px;
-      min-height: 360px;
+      width: 84px;
+      min-height: 340px;
       box-shadow:0 0 24px var(--thermoGlowStrong), inset 0 0 18px rgba(255,255,255,.15);
       border-radius: 999px;
       background: rgba(255,255,255,.12);
@@ -667,13 +677,15 @@
     .thermoText .title{ font-weight:1400; font-size:clamp(20px, 3vw, 26px); text-transform:uppercase; letter-spacing:.06em; text-shadow:0 0 16px var(--thermoGlowStrong); }
     .thermoText .phrase{ font-size:15px; font-weight:1200; color: var(--text); }
     /* Card de tarefa ao lado do termômetro */
-    .taskCard{ border:2px solid rgba(0,229,255,.55); background:linear-gradient(160deg, rgba(0,229,255,.16), rgba(181,23,255,.16)); border-radius:22px; padding:18px; box-shadow:0 0 22px rgba(0,229,255,.25); min-width:0; width:100%; max-width:100%; overflow-wrap:break-word; }
+    .taskCard{ border:2px solid rgba(0,229,255,.55); background:linear-gradient(160deg, rgba(0,229,255,.16), rgba(181,23,255,.16)); border-radius:22px; padding:14px; box-shadow:0 0 22px rgba(0,229,255,.25); min-width:0; width:100%; max-width:100%; overflow-wrap:break-word; }
+    .teacherDisplay{ font-size:13px; font-weight:1200; color:var(--neon-cyan); text-shadow:0 0 10px rgba(0,229,255,.6); margin-top:2px; }
     .taskCard .row{ flex-wrap:wrap; }
     .taskCard .row > *{ min-width:0; max-width:100%; }
-    .taskCard select{ flex:1 1 160px; min-width:0; width:auto; }
+    .taskCard select{ flex:1 1 120px; min-width:0; width:auto; }
+    .taskCard .row .btn{ flex:1 1 auto; min-width:0; }
     .taskCardTitle{ font-weight:1400; font-size:18px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; text-shadow:0 0 14px rgba(0,229,255,.6); }
     .taskCard select{ font-weight:1200; }
-    .taskCard .btn{ font-size:14px; }
+    .taskCard .btn{ font-size:13px; padding:10px 8px; }
 
     .toast{
       position: fixed;
@@ -718,7 +730,8 @@
     }
     @keyframes maxPop{ 0%{ transform:scale(.7); opacity:0; } 70%{ transform:scale(1.06); } 100%{ transform:scale(1); opacity:1; } }
     .maxMsgBox .nm{ font-size: clamp(28px,6vw,44px); font-weight: 1400; text-transform: uppercase; letter-spacing:.04em; }
-    .maxMsgBox .msg{ margin-top: 8px; font-size: clamp(26px,6vw,46px); font-weight: 1400; text-transform:uppercase; line-height:1.1; background:linear-gradient(90deg,#ffd700,#ff2fb3,#00e5ff,#ffd700); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 14px rgba(255,215,0,.65)); animation:maxGlow 1.4s ease-in-out infinite; }
+    .maxMsgBox .msg{ margin-top: 8px; font-family:"Arial Black","Segoe UI Black","Archivo Black",system-ui,sans-serif; font-size:clamp(30px,7vw,56px); font-weight:900; text-transform:uppercase; line-height:1.05; letter-spacing:.05em; background:linear-gradient(90deg,#ffd700,#ff9d00,#ff2fb3,#00e5ff,#ffd700); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-stroke:1px rgba(255,215,0,.45); text-shadow:0 4px 0 rgba(0,0,0,.35), 0 0 32px rgba(255,215,0,.8); filter:drop-shadow(0 0 18px rgba(255,215,0,.75)) drop-shadow(0 0 42px rgba(255,47,179,.5)); animation:maxPopMsg .55s cubic-bezier(.2,1.6,.4,1) both, maxGlow 1.4s ease-in-out infinite; }
+    @keyframes maxPopMsg{ 0%{ transform:scale(.6) rotate(-2deg); opacity:0; } 60%{ transform:scale(1.08) rotate(1deg); opacity:1; } 100%{ transform:scale(1) rotate(0deg); opacity:1; } }
     @keyframes maxGlow{ 0%,100%{ filter:drop-shadow(0 0 10px rgba(255,215,0,.5)); } 50%{ filter:drop-shadow(0 0 24px rgba(255,215,0,.95)); } }
     .maxMsgBox .maxSub{ margin-top:12px; font-size:clamp(16px,3.5vw,22px); font-weight:1300; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.6); }
     .blinkStars{
@@ -768,6 +781,7 @@
       <div>
         <h1>Termômetro de AURAS</h1>
         <p>10 ❤️ • 500 AURAS por ❤️ • Começa em 0 • Máx: 5000</p>
+        <p class="teacherDisplay" id="teacherDisplay" style="display:none;"></p>
       </div>
     </div>
     <div class="tabs">
@@ -866,6 +880,20 @@
               <button class="btn primary" id="btnAddSchool" type="button">Adicionar Escola</button>
             </div>
           </div>
+
+          <div class="hr"></div>
+
+          <div class="row">
+            <div style="flex:1 1 240px;">
+              <label>Nome do professor</label>
+              <input type="text" id="inpTeacherName" placeholder="Ex.: Vilma Gama"/>
+            </div>
+            <div style="flex:1 1 240px;">
+              <label>Disciplina</label>
+              <input type="text" id="inpTeacherSubject" placeholder="Ex.: Informática e Robótica"/>
+            </div>
+          </div>
+          <div class="hint" style="margin-top:6px;">O nome e a disciplina aparecem no topo do painel e são salvos junto com os dados (vão no backup).</div>
 
           <div class="hr"></div>
           <div class="list" id="listSchools"></div>
@@ -1263,6 +1291,8 @@
   ];
 
   const DEFAULT_STATE = () => ({
+    teacherName: "",
+    teacherSubject: "",
     activeSchoolId: null,
     schools: [],
     students: [],
@@ -1310,6 +1340,8 @@
       const raw=localStorage.getItem(STORAGE_KEY);
       if(!raw) return DEFAULT_STATE();
       const obj=JSON.parse(raw);
+      if(typeof obj.teacherName!=="string") obj.teacherName="";
+      if(typeof obj.teacherSubject!=="string") obj.teacherSubject="";
       if(!obj.ui) obj.ui=DEFAULT_STATE().ui;
       if(!obj.ui.manualColors) obj.ui.manualColors=DEFAULT_STATE().ui.manualColors;
       if(!obj.ui.paletteMode) obj.ui.paletteMode="preset";
@@ -2395,6 +2427,18 @@
     return { c1:p.c1, c2:p.c2, c3:p.c3 };
   }
 
+  /* Nome e disciplina do professor: salvos no state (vão no backup JSON) */
+  function renderTeacherInfo(){
+    const name=(state.teacherName||"").trim();
+    const subj=(state.teacherSubject||"").trim();
+    const inpN=$("inpTeacherName"); if(inpN && document.activeElement!==inpN) inpN.value=state.teacherName||"";
+    const inpS=$("inpTeacherSubject"); if(inpS && document.activeElement!==inpS) inpS.value=state.teacherSubject||"";
+    const el=$("teacherDisplay"); if(!el) return;
+    if(!name && !subj){ el.style.display="none"; el.textContent=""; return; }
+    el.style.display="block";
+    el.textContent = name && subj ? `Prof. ${name} • ${subj}` : (name ? `Prof. ${name}` : subj);
+  }
+
   /* INIT RENDER */
   function renderAll(){
     if(!state.activeSchoolId && state.schools[0]) state.activeSchoolId=state.schools[0].id;
@@ -2406,6 +2450,7 @@
     syncColorInputs();
     applyPanelBgImage();
 
+    renderTeacherInfo();
     renderTasks();
     renderSkins();
     renderAlunoSkinGrant();
@@ -2422,6 +2467,10 @@
   $("tabAluno").onclick=()=>setTab("aluno");
 
   $("btnAddSchool").onclick=addSchool;
+  const inpTN=$("inpTeacherName");
+  if(inpTN) inpTN.addEventListener("input",()=>{ state.teacherName=inpTN.value; saveState(); renderTeacherInfo(); });
+  const inpTS=$("inpTeacherSubject");
+  if(inpTS) inpTS.addEventListener("input",()=>{ state.teacherSubject=inpTS.value; saveState(); renderTeacherInfo(); });
   $("selActiveSchool").onchange=()=>{
     state.activeSchoolId=$("selActiveSchool").value||null;
     saveState(); renderAll();
@@ -2516,6 +2565,8 @@
       try{
         const obj=JSON.parse(await f.text());
         state=obj;
+        if(typeof state.teacherName!=="string") state.teacherName="";
+        if(typeof state.teacherSubject!=="string") state.teacherSubject="";
         if(!state.ui) state.ui=DEFAULT_STATE().ui;
         if(!state.ui.manualColors) state.ui.manualColors=DEFAULT_STATE().ui.manualColors;
         if(!state.schools) state.schools=[];
