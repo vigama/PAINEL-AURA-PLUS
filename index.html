@@ -440,14 +440,16 @@
     /* Painel do aluno mais largo: abaixo de 1400px os filtros vão para cima e
        o jogador ocupa a largura toda; o termômetro + Aplicar Tarefa cabem lado
        a lado a partir de 900px (auditoria de largura no fim do CSS). */
-    @media (max-width: 799px){
+    @media (max-width: 699px){
       .heroGrid{ grid-template-columns: minmax(0,1fr); }
       .studentGrid{ grid-template-columns: minmax(0,1fr); }
     }
-    @media (min-width: 800px) and (max-width: 1399px){
+    @media (min-width: 700px){
       .studentGrid{ grid-template-columns: minmax(0,1fr); }
       .heroGrid{ grid-template-columns: minmax(0,180px) minmax(0,1fr); gap:12px; }
-      .thermoWrap{ display:grid; grid-template-columns: minmax(0,160px) minmax(110px,1fr) minmax(0,230px); gap:12px; align-items:start; }
+      .thermoWrap{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,240px); gap:12px; align-items:start; }
+      .thermoLeft{ display:grid; grid-template-columns: minmax(0,180px) minmax(0,1fr); gap:12px; align-items:start; }
+    }
       .thermoCol{ align-items:flex-start; }
     }
 
@@ -558,7 +560,8 @@
     @media (min-width: 1400px){
       .studentGrid{ grid-template-columns: minmax(0,280px) minmax(0,1fr); }
       .heroGrid{ grid-template-columns: minmax(0,240px) minmax(0,1fr); }
-      .thermoWrap{ display:grid; grid-template-columns: minmax(0,180px) minmax(140px,1fr) minmax(0,260px); gap:12px; align-items:start; }
+      .thermoWrap{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,260px); gap:12px; align-items:start; }
+      .thermoLeft{ display:grid; grid-template-columns: minmax(0,180px) minmax(0,1fr); gap:12px; align-items:start; }
       .thermoCol{ align-items:flex-start; }
     }
     /* AUDITORIA DE LARGURA — Aplicar Tarefa ao lado do termômetro:
@@ -1093,6 +1096,7 @@
               </div>
 
               <div class="thermoWrap">
+                <div class="thermoLeft">
                 <div class="thermoCol">
                   <div class="thermoTitle">🌡️ Termômetro de Aura</div>
                   <div class="xpHeader">
@@ -1120,6 +1124,7 @@
                   <div class="hint" style="margin-top:6px;">
                     Ao atingir 1000, aparece “<b>PARABÉNS! VOCÊ TEM MUITA AURA</b>” e cai estrelinha até clique/Enter.
                   </div>
+                </div>
                 </div>
 
                 <div class="taskCard">
