@@ -1103,30 +1103,30 @@
   }
 
   const SKINS = [
-    { id:"none", name:"Sem Skin", tag:"NEUTRA", icon:"🎭",
-      desc:"Sem bônus (padrão).",
+    { id:"none", name:"Sem Skin", tag:"NEUTRA", icon:"🎭", req:0,
+      desc:"Começo — 0 AURAS. Sem poder. O aluno está começando do zero.",
       svg: svgIconUnique("none","#111827","#0b1020", `<circle cx="32" cy="30" r="14" fill="rgba(255,255,255,.20)"/><circle cx="26" cy="30" r="2" fill="rgba(0,0,0,.35)"/><circle cx="38" cy="30" r="2" fill="rgba(0,0,0,.35)"/>`),
       power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
-    { id:"ninja", name:"Ninja do Foco", tag:"COMUM", icon:"🥷",
-      desc:"Skin visual — a tarefa sempre vale 100 AURAS.",
+    { id:"ninja", name:"Ninja do Foco", tag:"COMUM", icon:"🥷", req:100,
+      desc:"Foco — a partir de 100 AURAS. Significado: concentrar e não desistir. Poder: ganhos +10 AURAS nas tarefas positivas (tarefa 100 + 10 = 110).",
       svg: svgIconUnique("ninja","#4f46e5","#7c3aed", `<path d="M16 30c6-12 26-12 32 0c-6 6-26 6-32 0z" fill="rgba(0,0,0,.25)"/><rect x="18" y="28" width="28" height="10" rx="5" fill="rgba(255,255,255,.18)"/>`),
-      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
-    { id:"mage", name:"Mago da Recuperação", tag:"RARO", icon:"🧙",
-      desc:"Skin visual — a tarefa sempre vale 100 AURAS.",
+      power:{ gainBonus:10, healBonus:0, penaltyReduction:0 } },
+    { id:"mage", name:"Mago da Recuperação", tag:"RARO", icon:"🧙", req:200,
+      desc:"Recuperação — a partir de 200 AURAS. Significado: tentar de novo depois do erro. Poder: curas +20 AURAS nas tarefas de recuperação (100 + 20 = 120).",
       svg: svgIconUnique("mage","#2563eb","#0ea5e9", `<path d="M18 46l14-28l14 28z" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.26)" stroke-width="2"/><circle cx="32" cy="26" r="7" fill="rgba(255,255,255,.18)"/>`),
-      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
-    { id:"guardian", name:"Guardião da Disciplina", tag:"RARO", icon:"🛡️",
-      desc:"Skin visual — a tarefa sempre vale 100 AURAS.",
+      power:{ gainBonus:0, healBonus:20, penaltyReduction:0 } },
+    { id:"guardian", name:"Guardião da Disciplina", tag:"RARO", icon:"🛡️", req:300,
+      desc:"Disciplina — a partir de 300 AURAS. Significado: cuidar da turma e das regras. Poder: penalidades reduzidas em 25% (penalidade 100 vira 75).",
       svg: svgIconUnique("guardian","#16a34a","#0ea5e9", `<path d="M32 14l16 6v14c0 10-8 18-16 20c-8-2-16-10-16-20V20z" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.28)" stroke-width="2"/>`),
-      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
-    { id:"alchemist", name:"Alquimista do Progresso", tag:"ÉPICO", icon:"⚗️",
-      desc:"Skin visual — a tarefa sempre vale 100 AURAS.",
+      power:{ gainBonus:0, healBonus:0, penaltyReduction:0.25 } },
+    { id:"alchemist", name:"Alquimista do Progresso", tag:"ÉPICO", icon:"⚗️", req:500,
+      desc:"Progresso — a partir de 500 AURAS. Significado: transformar esforço em avanço. Poder: ganho +5 / cura +10 / penalidade -10%.",
       svg: svgIconUnique("alchemist","#db2777","#6366f1", `<path d="M26 14h12v6l-2 4v6l8 14c2 4-1 8-6 8H26c-5 0-8-4-6-8l8-14v-6l-2-4z" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.30)" stroke-width="2"/>`),
-      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } },
-    { id:"supreme", name:"SKIN SUPREMA • AURA MÁXIMA", tag:"SUPREMA", icon:"👑",
-      desc:"Somente se aluno tiver 1000 AURAS (10 ❤️). Skin visual — a tarefa sempre vale 100 AURAS.",
+      power:{ gainBonus:5, healBonus:10, penaltyReduction:0.10 } },
+    { id:"supreme", name:"SKIN SUPREMA • AURA MÁXIMA", tag:"SUPREMA", icon:"👑", req:1000,
+      desc:"Aura máxima — somente com 1000 AURAS (10 ❤️). Significado: chegou ao topo sem desistir. Poder: ganho +20 / cura +40 / penalidade -50%.",
       svg: svgIconUnique("supreme","#f5c542","#e9eefc", `<path d="M14 40l6-16l12 10l12-10l6 16" fill="rgba(0,0,0,.20)" stroke="rgba(255,255,255,.34)" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="40" width="32" height="10" rx="5" fill="rgba(0,0,0,.18)" stroke="rgba(255,255,255,.26)" stroke-width="2"/>`),
-      power:{ gainBonus:0, healBonus:0, penaltyReduction:0 } }
+      power:{ gainBonus:20, healBonus:40, penaltyReduction:0.50 } }
   ];
 
   const DEFAULT_STATE = () => ({
@@ -1679,8 +1679,9 @@
     const st=getStudent();
     if(!st){ showToast("Selecione um aluno 🙂"); return; }
     const skinId=state.ui.selectedSkinToGrant || "ninja";
-    if(skinId==="supreme" && st.auras < MAX_AURAS){
-      showToast("Skin Suprema só com 1000 AURAS (10 ❤️) 👑");
+    const skin0=getSkin(skinId);
+    if(st.auras < (skin0.req||0)){
+      showToast(`Essa skin precisa de ${skin0.req} AURAS — o aluno tem ${st.auras}.`);
       return;
     }
     const skin=getSkin(skinId);
