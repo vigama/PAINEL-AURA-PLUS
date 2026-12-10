@@ -261,9 +261,9 @@
     /* A tabela de alunos é a coluna mais larga: abaixo de 1400px ela não cabe
        em 3 colunas (ganhava ~490px e precisava de ~600px, cortando à direita).
        Em 2 colunas Escola | Alunos, e Skins/Cores ocupando a largura toda. */
+    .teacherGrid > *:last-child{ grid-column: 1 / -1; }
     @media (max-width: 1400px){
       .teacherGrid{ grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
-      .teacherGrid > *:last-child{ grid-column: 1 / -1; }
     }
     @media (max-width: 900px){ .teacherGrid{ grid-template-columns: minmax(0,1fr); } }
     /* Células da tabela de alunos podem quebrar a linha em vez de empurrar a coluna */
@@ -978,6 +978,46 @@
           </div>
         </div>
 
+        <!-- Tarefas e valor das AURAS -->
+        <div class="card">
+          <h3 class="sectionTitle"><span class="step">5</span>🎮 Tarefas e valor das AURAS</h3>
+          <div class="hint">O professor configura quanto vale cada tarefa e quais tarefas farão o aluno farmar AURA ou perder AURA. As mudanças valem na hora e são salvas junto com os dados (vão no backup).</div>
+          <div class="hr"></div>
+          <div class="row">
+            <div style="flex:1 1 220px;">
+              <label>Valor padrão da AURA por tarefa</label>
+              <input type="number" id="inpTaskValue" min="1" max="1000" step="1" value="100"/>
+            </div>
+            <div class="hint" style="flex:2 1 260px;">É o valor dos botões rápidos ✅ + / ❌ − do painel do aluno e o valor sugerido ao inserir uma tarefa nova. Cada tarefa da lista abaixo pode ter o seu próprio valor.</div>
+          </div>
+          <div class="hr"></div>
+          <div class="hint" style="margin-bottom:8px;">Tarefas atuais — edite o nome, o valor (positivo = farmar AURA, negativo = perder AURA) e o tipo. A alteração é salva ao sair do campo.</div>
+          <div id="taskListEditor"></div>
+          <div class="hr"></div>
+          <div class="hint" style="margin-bottom:8px;">Inserir tarefa nova</div>
+          <div class="row">
+            <div style="flex:2 1 240px;">
+              <label>Nome da tarefa</label>
+              <input type="text" id="inpNewTaskLabel" placeholder="Ex.: Leu um livro"/>
+            </div>
+            <div style="flex:1 1 100px;">
+              <label>Valor (AURAS)</label>
+              <input type="number" id="inpNewTaskDelta" min="-1000" max="1000" step="1" value="100"/>
+            </div>
+            <div style="flex:1 1 160px;">
+              <label>Tipo</label>
+              <select id="selNewTaskKind">
+                <option value="gain">🌱 Farmar AURA</option>
+                <option value="heal">🩹 Recuperar</option>
+                <option value="penalty">💥 Perder AURA</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn primary" id="btnAddTask" type="button">➕ Inserir tarefa</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Skins + Cores -->
         <div class="card">
           <h3 class="sectionTitle"><span class="step">3</span>🎭 Skins</h3>
@@ -1026,45 +1066,6 @@
           </div>
         </div>
 
-        <!-- Tarefas e valor das AURAS -->
-        <div class="card">
-          <h3 class="sectionTitle"><span class="step">5</span>🎮 Tarefas e valor das AURAS</h3>
-          <div class="hint">O professor configura quanto vale cada tarefa e quais tarefas farão o aluno farmar AURA ou perder AURA. As mudanças valem na hora e são salvas junto com os dados (vão no backup).</div>
-          <div class="hr"></div>
-          <div class="row">
-            <div style="flex:1 1 220px;">
-              <label>Valor padrão da AURA por tarefa</label>
-              <input type="number" id="inpTaskValue" min="1" max="1000" step="1" value="100"/>
-            </div>
-            <div class="hint" style="flex:2 1 260px;">É o valor dos botões rápidos ✅ + / ❌ − do painel do aluno e o valor sugerido ao inserir uma tarefa nova. Cada tarefa da lista abaixo pode ter o seu próprio valor.</div>
-          </div>
-          <div class="hr"></div>
-          <div class="hint" style="margin-bottom:8px;">Tarefas atuais — edite o nome, o valor (positivo = farmar AURA, negativo = perder AURA) e o tipo. A alteração é salva ao sair do campo.</div>
-          <div id="taskListEditor"></div>
-          <div class="hr"></div>
-          <div class="hint" style="margin-bottom:8px;">Inserir tarefa nova</div>
-          <div class="row">
-            <div style="flex:2 1 240px;">
-              <label>Nome da tarefa</label>
-              <input type="text" id="inpNewTaskLabel" placeholder="Ex.: Leu um livro"/>
-            </div>
-            <div style="flex:1 1 100px;">
-              <label>Valor (AURAS)</label>
-              <input type="number" id="inpNewTaskDelta" min="-1000" max="1000" step="1" value="100"/>
-            </div>
-            <div style="flex:1 1 160px;">
-              <label>Tipo</label>
-              <select id="selNewTaskKind">
-                <option value="gain">🌱 Farmar AURA</option>
-                <option value="heal">🩹 Recuperar</option>
-                <option value="penalty">💥 Perder AURA</option>
-              </select>
-            </div>
-            <div style="display:flex; align-items:flex-end;">
-              <button class="btn primary" id="btnAddTask" type="button">➕ Inserir tarefa</button>
-            </div>
-          </div>
-        </div>
 
       </div>
     </div>
