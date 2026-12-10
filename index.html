@@ -691,6 +691,7 @@
           </div>
         </div>
         <button class="btn primary" id="btnDownloadPanel" type="button">⬇️ Baixar o Painel (index.html)</button>
+        <button class="btn ghost" id="btnCopyPanelLink" type="button">🔗 Copiar link do painel</button>
         <button class="btn ghost" id="btnHowInstall" type="button">Como instalar</button>
       </div>
 
@@ -711,6 +712,12 @@
               <button class="btn ghost" id="btnSaveCloud" type="button">☁️ Guardar backup na nuvem (Google Drive)</button>
               <button class="btn ghost" id="btnSaveShare" type="button">📤 Compartilhar</button>
             </div>
+            <div class="row hidden" id="shareChoices" style="margin-top:10px;">
+              <button class="btn good" id="btnShareWhats" type="button">💬 WhatsApp</button>
+              <button class="btn good" id="btnShareEmail2" type="button">✉️ E-mail</button>
+              <button class="btn ghost" id="btnShareDrive2" type="button">☁️ Google Drive</button>
+            </div>
+            <div class="hint hidden" id="shareHint" style="margin-top:8px;">Escolha um lugar acima. Primeiro baixa o backup — depois é só anexar / subir esse arquivo na conversa, no e-mail ou no Drive.</div>
             <div class="hint" style="margin-top:8px;">⚠️ O arquivo de backup <b>não abre o painel sozinho</b> — ele só guarda os dados (um monte de letras é normal, é o arquivo de dados). Para abrir o painel em outra máquina, use o link <b>https://vigama.github.io/PAINEL-AURA-PLUS/</b> e depois clique em “Carregar backup salvo” e escolha esse arquivo.</div>
           </div>
         </div>
@@ -2235,6 +2242,11 @@
   $("btnCsvTemplate").onclick=downloadCsvTemplate;
 
   $("btnDownloadPanel").onclick=downloadPanel;
+  const bcp=$("btnCopyPanelLink"); if(bcp) bcp.onclick=async ()=>{
+    const link="https://vigama.github.io/PAINEL-AURA-PLUS/";
+    try{ await navigator.clipboard.writeText(link); showToast("Link do painel copiado 🔗 — cole onde quiser."); }
+    catch(e){ prompt("Copie o link do painel:", link); }
+  };
   $("btnHowInstall").onclick=()=>{ $("installSteps").classList.toggle("hidden"); };
   $("btnSaveAllProf").onclick=saveAllData;
   $("btnSaveAllProf2").onclick=saveAllData;
@@ -2242,7 +2254,19 @@
   const bdl=$("btnSaveDownload"); if(bdl) bdl.onclick=()=>{ downloadJsonBackup(); showToast("Backup baixado 💾 — guarde no pendrive ou no computador."); };
   const bem=$("btnSaveEmail"); if(bem) bem.onclick=emailBackup;
   const bcl=$("btnSaveCloud"); if(bcl) bcl.onclick=cloudBackup;
-  const bsh=$("btnSaveShare"); if(bsh) bsh.onclick=shareBackup;
+  const bsh=$("btnSaveShare"); if(bsh) bsh.onclick=()=>{
+    const ch=$("shareChoices"); if(ch) ch.classList.remove("hidden");
+    const hh=$("shareHint"); if(hh) hh.classList.remove("hidden");
+    showToast("Escolha onde compartilhar 📤");
+  };
+  const bzw=$("btnShareWhats"); if(bzw) bzw.onclick=()=>{
+    downloadJsonBackup();
+    const text=encodeURIComponent("Backup do Painel de AURAS — abra o painel em https://vigama.github.io/PAINEL-AURA-PLUS/ e clique em Carregar backup salvo, depois escolha o arquivo que acabei de baixar.");
+    window.open(`https://wa.me/?text=${text}`,"_blank","noopener");
+    showToast("Backup baixado — anexe-o no WhatsApp 💬");
+  };
+  const bse=$("btnShareEmail2"); if(bse) bse.onclick=emailBackup;
+  const bsd=$("btnShareDrive2"); if(bsd) bsd.onclick=cloudBackup;
 
   $("btnGrantSkin").onclick=grantSkin;
 
