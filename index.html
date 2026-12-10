@@ -7,7 +7,7 @@
 
   <style>
     :root{
-      --bgColor:#0b1020;
+      --bgColor:#14082b;
 
       --text:#f2f6ff;
       --muted:#a9badc;
@@ -25,9 +25,9 @@
       --panelHeader: rgba(255,255,255,.14);
       --panelStroke: rgba(255,255,255,.28);
 
-      --panelAlt1: rgba(124,58,237,.30);
-      --panelAlt2: rgba(37,99,235,.26);
-      --panelAlt3: rgba(233,238,252,.22);
+      --panelAlt1: rgba(255,47,179,.38);
+      --panelAlt2: rgba(0,229,255,.30);
+      --panelAlt3: rgba(124,58,237,.32);
 
       --panelBgImage: none;
 
@@ -48,12 +48,28 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(1100px 800px at 15% 10%, var(--panelAlt1), transparent 55%),
-        radial-gradient(1100px 800px at 85% 18%, var(--panelAlt2), transparent 58%),
-        radial-gradient(900px 700px at 48% 92%, var(--panelAlt3), transparent 60%),
+        radial-gradient(1100px 800px at 12% 8%, var(--panelAlt1), transparent 55%),
+        radial-gradient(1100px 800px at 88% 16%, var(--panelAlt2), transparent 58%),
+        radial-gradient(900px 700px at 50% 95%, var(--panelAlt3), transparent 60%),
+        radial-gradient(700px 500px at 65% 45%, rgba(181,23,255,.18), transparent 60%),
         var(--bgColor);
       overflow-x:hidden;
     }
+    /* Nebulosa / céu estrelado do fundo Aurora Neon — fica acima do gradiente, abaixo do conteúdo */
+    body::before{
+      content:"";
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,255,255,.95), transparent),
+        radial-gradient(1px 1px at 80px 120px, rgba(255,255,255,.7), transparent),
+        radial-gradient(1.5px 1.5px at 150px 60px, rgba(0,229,255,.95), transparent),
+        radial-gradient(1px 1px at 220px 180px, rgba(255,215,0,.85), transparent),
+        radial-gradient(1px 1px at 40px 190px, rgba(255,47,179,.8), transparent),
+        radial-gradient(1.5px 1.5px at 180px 140px, rgba(255,255,255,.8), transparent);
+      background-size: 260px 220px;
+      opacity:.55;
+    }
+    .wrap{ position:relative; z-index:1; }
 
     img,svg{ max-width:100%; }
     .wrap{ max-width: 1320px; margin: 0 auto; padding: 18px; width:100%; }
@@ -191,7 +207,7 @@
       color: var(--text);
       outline: none;
     }
-    option{ background:#0b1020; color:#f2f6ff; }
+    option{ background:#14082b; color:#f2f6ff; }
 
     input[type="file"]{
       width: 100%;
@@ -236,11 +252,23 @@
     .item:hover{ transform: translateY(-1px); border-left-color: var(--neon-pink); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
     .teacherGrid{
       display:grid;
-      grid-template-columns: 1.05fr 1.65fr 1.55fr;
+      grid-template-columns: minmax(0,1.05fr) minmax(0,1.65fr) minmax(0,1.55fr);
       gap: 12px;
       align-items:start;
     }
-    @media (max-width: 1100px){ .teacherGrid{ grid-template-columns: 1fr; } }
+    .teacherGrid > *{ min-width:0; max-width:100%; }
+    .card{ min-width:0; }
+    /* A tabela de alunos é a coluna mais larga: abaixo de 1400px ela não cabe
+       em 3 colunas (ganhava ~490px e precisava de ~600px, cortando à direita).
+       Em 2 colunas Escola | Alunos, e Skins/Cores ocupando a largura toda. */
+    @media (max-width: 1400px){
+      .teacherGrid{ grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+      .teacherGrid > *:last-child{ grid-column: 1 / -1; }
+    }
+    @media (max-width: 900px){ .teacherGrid{ grid-template-columns: minmax(0,1fr); } }
+    /* Células da tabela de alunos podem quebrar a linha em vez de empurrar a coluna */
+    th, td{ overflow-wrap:break-word; }
+    @media (max-width: 1400px){ th, td{ padding: 8px 8px; } }
 
     /* Uma só barra de rolagem: a da página. Sem rolagens internas. */
     .installBar,.actionBar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:rgba(110,231,255,.10); border:1px solid rgba(110,231,255,.35); border-radius:18px; padding:14px; margin-bottom:12px; }
@@ -388,8 +416,6 @@
       gap: 12px;
       align-items:start;
     }
-    @media (max-width: 980px){ .studentGrid{ grid-template-columns: 1fr; } }
-
     .playerArea{ display:flex; flex-direction:column; gap: 16px; min-width:0; }
     .heroGrid > *, .studentGrid > *, .heroCard, .avatarCol{ min-width:0; max-width:100%; }
 
@@ -411,7 +437,19 @@
       gap: 18px;
       align-items: stretch;
     }
-    @media (max-width: 1100px){ .heroGrid{ grid-template-columns: 1fr; } .studentGrid{ grid-template-columns: 1fr; } }
+    /* Painel do aluno mais largo: abaixo de 1400px os filtros vão para cima e
+       o jogador ocupa a largura toda; o termômetro + Aplicar Tarefa cabem lado
+       a lado a partir de 900px (auditoria de largura no fim do CSS). */
+    @media (max-width: 899px){
+      .heroGrid{ grid-template-columns: minmax(0,1fr); }
+      .studentGrid{ grid-template-columns: minmax(0,1fr); }
+    }
+    @media (min-width: 900px) and (max-width: 1399px){
+      .studentGrid{ grid-template-columns: minmax(0,1fr); }
+      .heroGrid{ grid-template-columns: minmax(0,200px) minmax(0,1fr); gap:12px; }
+      .thermoWrap{ display:grid; grid-template-columns: minmax(0,170px) minmax(120px,1fr) minmax(0,250px); gap:12px; align-items:start; }
+      .thermoCol{ align-items:flex-start; }
+    }
 
     .heartsBlock{ display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
     .heartsBig{ display:flex; gap: 6px; flex-wrap:wrap; align-items:center; user-select:none; max-width: 280px; }
@@ -522,6 +560,13 @@
       .thermoWrap{ display:grid; grid-template-columns: minmax(0,180px) minmax(140px,1fr) minmax(0,260px); gap:12px; align-items:start; }
       .thermoCol{ align-items:flex-start; }
     }
+    /* AUDITORIA DE LARGURA — Aplicar Tarefa ao lado do termômetro:
+       A 900px de viewport: .wrap 900-36=864; .panel .bd -28=836; .heroCard -28=808;
+       .heroGrid 200px skin + 12px gap = 596px para o thermoWrap;
+       trilhas 170 + 120 + 250 + 2x12 gap = 564px -> folga de 32px. OK.
+       A 1000px: thermoWrap tem 696px -> folga de 132px. A 1400px+: 180+140+260+24=604
+       contra ~678px disponíveis -> folga de 74px. Abaixo de 900px o thermoWrap
+       empilha (termômetro, texto, Aplicar Tarefa embaixo) e nunca sobrepõe texto. */
     /* Barra de XP do game: 10 níveis, % e selo de nível */
     .xpHeader{ display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; width:min(220px,100%); margin-bottom:8px; }
     .levelBadge{ font-weight:1400; font-size:16px; letter-spacing:.08em; text-transform:uppercase; padding:8px 12px; border-radius:999px; border:2px solid var(--neon-gold); background:linear-gradient(90deg, rgba(255,215,0,.35), rgba(255,47,179,.30)); color:#fff; text-shadow:0 0 10px rgba(255,215,0,.8); box-shadow:0 0 18px rgba(255,215,0,.45); white-space:nowrap; }
@@ -1157,6 +1202,7 @@
   ];
 
   const PALETTES = [
+    { id:"auroraNeon", name:"Aurora Neon", c1:"#ff2fb3", c2:"#00e5ff", c3:"#7c3aed" },
     { id:"auraMix", name:"Aura Mix", c1:"#7c3aed", c2:"#2563eb", c3:"#e9eefc" },
     { id:"arcane", name:"Arcano Roxo", c1:"#8b5cf6", c2:"#4f46e5", c3:"#c7d2fe" },
     { id:"ice", name:"Gelo Azul", c1:"#1d4ed8", c2:"#38bdf8", c3:"#e0f2fe" },
@@ -1220,8 +1266,8 @@
       filterSerie:"ALL",
       filterTurma:"ALL",
       paletteMode:"preset",
-      paletteId:"auraMix",
-      manualColors:{ c1:"#7c3aed", c2:"#2563eb", c3:"#e9eefc" },
+      paletteId:"auroraNeon",
+      manualColors:{ c1:"#ff2fb3", c2:"#00e5ff", c3:"#7c3aed" },
       panelBgDataUrl:null,
       selectedSkinToGrant:"ninja"
     }
@@ -1260,7 +1306,11 @@
       if(!obj.ui) obj.ui=DEFAULT_STATE().ui;
       if(!obj.ui.manualColors) obj.ui.manualColors=DEFAULT_STATE().ui.manualColors;
       if(!obj.ui.paletteMode) obj.ui.paletteMode="preset";
-      if(!obj.ui.paletteId) obj.ui.paletteId="auraMix";
+      if(!obj.ui.paletteId) obj.ui.paletteId="auroraNeon";
+      // O fundo padrão antigo era o "Aura Mix": quem nunca escolheu outra paleta
+      // passa a ver o novo fundo padrão "Aurora Neon". O professor pode voltar
+      // ao Aura Mix a qualquer momento no chip de paletas (seção 4, Cores e fundo).
+      if(obj.ui.paletteId==="auraMix") obj.ui.paletteId="auroraNeon";
       if(!obj.ui.selectedSkinToGrant) obj.ui.selectedSkinToGrant="ninja";
       if(!obj.schools) obj.schools=[];
       if(!obj.students) obj.students=[];
