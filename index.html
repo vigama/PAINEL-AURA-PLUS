@@ -250,22 +250,19 @@
     .hidden{ display:none !important; }
 
     .item:hover{ transform: translateY(-1px); border-left-color: var(--neon-pink); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+    /* Painel do professor em colunas (masonry): os cartões preenchem de cima
+       para baixo, sem o espaço vago que a grade deixava abaixo do cartão curto
+       da Escola, ao lado do cartão alto de Alunos. */
     .teacherGrid{
-      display:grid;
-      grid-template-columns: minmax(0,1.05fr) minmax(0,1.65fr) minmax(0,1.55fr);
-      gap: 12px;
-      align-items:start;
+      column-count: 3;
+      column-gap: 12px;
     }
-    .teacherGrid > *{ min-width:0; max-width:100%; }
+    .teacherGrid > *{ min-width:0; max-width:100%; break-inside:avoid; margin-bottom:12px; }
     .card{ min-width:0; }
-    /* A tabela de alunos é a coluna mais larga: abaixo de 1400px ela não cabe
-       em 3 colunas (ganhava ~490px e precisava de ~600px, cortando à direita).
-       Em 2 colunas Escola | Alunos, e Skins/Cores ocupando a largura toda. */
-    .teacherGrid > *:last-child{ grid-column: 1 / -1; }
     @media (max-width: 1400px){
-      .teacherGrid{ grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+      .teacherGrid{ column-count: 2; }
     }
-    @media (max-width: 900px){ .teacherGrid{ grid-template-columns: minmax(0,1fr); } }
+    @media (max-width: 900px){ .teacherGrid{ column-count: 1; } }
     /* Células da tabela de alunos podem quebrar a linha em vez de empurrar a coluna */
     th, td{ overflow-wrap:break-word; }
     @media (max-width: 1400px){ th, td{ padding: 8px 8px; } }
