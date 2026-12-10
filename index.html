@@ -673,9 +673,6 @@
       </div>
       <div class="row" style="justify-content:flex-end;">
         <button class="btn good" id="btnSaveAllProf" type="button">💾 Salvar dados</button>
-        <button class="btn ghost" id="btnExport" type="button">Exportar JSON</button>
-        <button class="btn ghost" id="btnImport" type="button">Importar JSON</button>
-        <button class="btn bad" id="btnReset" type="button">Zerar Tudo</button>
       </div>
     </div>
 
@@ -701,14 +698,12 @@
       <!-- AÇÕES DO PROFESSOR -->
       <div class="actionBar" role="region" aria-label="Ações do professor">
         <div style="flex:1 1 260px;">
-          <h2>💾 Salvar e backup</h2>
-          <p class="hint" style="margin:6px 0 0;">Os dados ficam salvos neste navegador e no backup JSON. Para continuar na próxima aula, importe o backup JSON ou abra neste mesmo navegador.</p>
+          <h2>💾 Salvar dados</h2>
+          <p class="hint" style="margin:6px 0 0;">Salva tudo neste computador e baixa um backup. Para continuar na próxima aula, é só abrir neste mesmo navegador.</p>
           <span class="saveStatus" id="saveStatusProf">Ainda não salvo nesta sessão.</span>
+          <div class="hint" style="margin-top:8px;">Em outro computador? <a href="#" id="lnkLoadBackup" style="color:inherit; font-weight:1200;">Carregar backup salvo</a></div>
         </div>
         <button class="btn good" id="btnSaveAllProf2" type="button">💾 Salvar dados</button>
-        <button class="btn ghost" id="btnExport2" type="button">Exportar JSON</button>
-        <button class="btn ghost" id="btnImport2" type="button">Importar JSON</button>
-        <button class="btn bad" id="btnReset2" type="button">Zerar Tudo</button>
       </div>
 
       <div class="teacherGrid">
@@ -2278,12 +2273,8 @@
     showToast("Tudo zerado 🧨");
   }
 
-  $("btnExport").onclick=exportJson;
-  $("btnExport2").onclick=exportJson;
-  $("btnImport").onclick=importJson;
-  $("btnImport2").onclick=importJson;
-  $("btnReset").onclick=resetAll;
-  $("btnReset2").onclick=resetAll;
+  const lnkLoad=$("lnkLoadBackup");
+  if(lnkLoad) lnkLoad.onclick=(e)=>{ e.preventDefault(); importJson(); };
 
   /* INIT */
   setTab(state.ui.tab || "prof");
