@@ -790,6 +790,52 @@
       100%{ transform: translateY(112vh) rotate(520deg) scale(1.15); opacity: 0; }
     }
 
+    /* ============ TELA SIMPLES DO PROFESSOR (2026-12-29) ============
+       Essencial primeiro, em passos grandes; o opcional fica recolhido
+       em "Mais opções". Botões de salvar/abrir bem grandes e visíveis. */
+    .stepsBar{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .stepBtn{ display:flex; align-items:center; gap:10px; text-align:left; padding:14px; border-radius:18px;
+      border:2px solid rgba(0,229,255,.45); background:linear-gradient(160deg, rgba(181,23,255,.22), rgba(0,229,255,.10));
+      color:var(--text); cursor:pointer; font-family:inherit; min-width:0; }
+    .stepBtn:hover{ transform:translateY(-1px); }
+    .stepBtn .num{ flex:0 0 auto; width:42px; height:42px; border-radius:999px; display:grid; place-items:center;
+      font-size:20px; font-weight:1400; background:rgba(0,229,255,.25); border:2px solid rgba(0,229,255,.60); }
+    .stepBtn b{ display:block; font-size:17px; line-height:1.2; }
+    .stepBtn span{ display:block; font-size:13px; color:var(--muted); line-height:1.3; margin-top:2px; }
+    .bigActions{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; width:100%; }
+    .btn.big{ font-size:19px; font-weight:1400; padding:18px 14px; border-radius:18px; min-height:64px; line-height:1.25; }
+    .btn.big small{ display:block; font-size:13px; font-weight:1100; opacity:.85; margin-top:3px; text-transform:none; letter-spacing:0; }
+    .waysGrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; width:100%; }
+    .wayCard{ border:1px solid rgba(255,255,255,.20); border-radius:16px; padding:14px; background:rgba(0,0,0,.22); min-width:0; }
+    .wayCard h3{ margin:0 0 8px; font-size:16px; }
+    .wayCard p, .wayCard li{ font-size:14px; line-height:1.55; color:rgba(255,255,255,.92); }
+    .wayCard ol{ margin:0 0 10px; padding-left:22px; }
+    .wayCard .btn{ width:100%; }
+    .warnLine{ width:100%; font-size:14px; font-weight:1200; line-height:1.5;
+      border:1px solid rgba(255,215,0,.45); background:rgba(255,215,0,.10); border-radius:14px; padding:10px 12px; }
+    details.moreOptions, details.miniOptions{
+      border:1px solid rgba(255,255,255,.22); border-radius:18px; padding:6px 14px 14px;
+      background:rgba(255,255,255,.05); min-width:0; }
+    details.moreOptions > summary, details.miniOptions > summary{
+      cursor:pointer; font-size:17px; font-weight:1400; padding:12px 4px; list-style:none; }
+    details.moreOptions > summary::-webkit-details-marker,
+    details.miniOptions > summary::-webkit-details-marker{ display:none; }
+    details.moreOptions > summary::after, details.miniOptions > summary::after{ content:"  ▾"; }
+    details.moreOptions[open] > summary::after, details.miniOptions[open] > summary::after{ content:"  ▴"; }
+    details.miniOptions{ margin-top:12px; }
+    details.miniOptions > summary{ font-size:15px; }
+    .moreGrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+    .moreGrid > *{ min-width:0; }
+    .tutorialList{ font-size:15px; line-height:1.65; margin:6px 0; padding-left:24px; }
+    .tutorialList li{ margin-bottom:6px; }
+    @media (max-width: 900px){ .moreGrid{ grid-template-columns:minmax(0,1fr); } }
+    @media (max-width: 700px){
+      .stepsBar{ grid-template-columns:minmax(0,1fr); }
+      .bigActions, .waysGrid{ grid-template-columns:minmax(0,1fr); }
+      .btn.big{ font-size:18px; min-height:60px; }
+      .stepBtn b{ font-size:16px; }
+    }
+
     /* ============ VERSÃO CELULAR (até 700px) — só vale no celular; o
        computador (>=900px) não muda nada. Este bloco vem por último no CSS
        para sobrepor as regras de 600px+ que colocavam "Aplicar tarefa" ao
@@ -891,7 +937,7 @@
     <div class="tabs">
       <button class="tabbtn active" id="tabProf" type="button">👨‍🏫 Professor</button>
       <button class="tabbtn" id="tabAluno" type="button">🧑‍🎓 Aluno</button>
-      <button class="btn ghost" id="btnWizard" type="button">❓ Ajuda / Passo a passo</button>
+      <button class="btn ghost" id="btnWizard" type="button">❓ Ajuda / Mini tutorial</button>
       <span class="autoSavePill" id="autoSaveStatus" role="status">💾 Salvo automaticamente</span>
     </div>
   </header>
@@ -905,44 +951,63 @@
         <span id="profSchoolSub">Cadastre e selecione a escola ativa.</span>
       </div>
       <div class="row" style="justify-content:flex-end;">
-        <button class="btn good" id="btnSaveAllProf" type="button">💾 Salvar dados</button>
+        <button class="btn good" id="btnSaveAllProf" type="button">💾 Salvar meus dados</button>
       </div>
     </div>
 
     <div class="bd">
-      <!-- INSTALAÇÃO -->
-      <div class="installBar" role="region" aria-label="Instalar no computador">
-        <div style="flex:1 1 320px;">
-          <h2>⬇️ Instalar no computador</h2>
-          <p class="hint" style="margin:6px 0 0;">Use este painel em qualquer computador, sem instalar programa. Os dados ficam salvos neste navegador e no backup JSON.</p>
-          <div id="installSteps" class="hint hidden" style="margin-top:8px; line-height:1.6;">
-            <b>Como instalar:</b><br/>
-            1️⃣ Clique em “Baixar o Painel (index.html)”.<br/>
-            2️⃣ Salve o arquivo numa pasta, por exemplo “Painel-AURAS”.<br/>
-            3️⃣ Dê duplo clique no arquivo para abrir no navegador.<br/>
-            4️⃣ Os dados ficam salvos neste navegador. Para continuar na próxima aula, use “💾 Salvar dados” e guarde o backup JSON, ou abra neste mesmo navegador.
-          </div>
-        </div>
-        <button class="btn primary" id="btnDownloadPanel" type="button">⬇️ Baixar o Painel (index.html)</button>
-        <button class="btn ghost" id="btnCopyPanelLink" type="button">🔗 Copiar link do painel</button>
-        <button class="btn ghost" id="btnHowInstall" type="button">Como instalar</button>
+      <!-- COMECE AQUI: só 3 passos -->
+      <div class="stepsBar" role="region" aria-label="Comece aqui em 3 passos">
+        <button class="stepBtn" id="btnStep1" type="button"><span class="num">1</span><span><b>🏫 Escola</b><span>Escreva a escola, seu nome e sua matéria</span></span></button>
+        <button class="stepBtn" id="btnStep2" type="button"><span class="num">2</span><span><b>🧑‍🎓 Alunos</b><span>Escreva os nomes dos alunos</span></span></button>
+        <button class="stepBtn" id="btnStep3" type="button"><span class="num">3</span><span><b>⭐ Aplicar tarefa</b><span>Escolha o aluno e dê as AURAS</span></span></button>
       </div>
 
-      <!-- AÇÕES DO PROFESSOR -->
-      <div class="actionBar" role="region" aria-label="Ações do professor">
-        <div style="flex:1 1 260px;">
-          <h2>💾 Salvar dados</h2>
-          <p class="hint" style="margin:6px 0 0;">⚠️ Os dados ficam salvos <b>só neste aparelho / navegador</b>. Em outro aparelho o painel abre zerado — é normal. Para levar os dados, baixe o backup aqui e carregue-o no outro aparelho. Salva tudo neste computador e baixa um backup automaticamente.</p>
+      <!-- SALVAR E ABRIR -->
+      <div class="actionBar" role="region" aria-label="Salvar e abrir meus dados" style="flex-direction:column; align-items:stretch;">
+        <div>
+          <h2>💾 Salvar e abrir meus dados</h2>
+          <p class="hint" style="margin:6px 0 0; font-size:14px;">O painel salva sozinho <b>neste aparelho</b>. Para não perder nada e para abrir em outro aparelho, use estes dois botões:</p>
           <span class="saveStatus" id="saveStatusProf">Ainda não salvo nesta sessão.</span>
-          <div class="hint" style="margin-top:10px; line-height:1.6;"><b>Vai abrir em casa?</b><br/>1️⃣ Na escola, clique em “Salvar dados” e guarde o arquivo que baixar (pendrive, e-mail ou Drive).<br/>2️⃣ Em casa, abra o link do painel e clique em “Carregar backup salvo”.<br/>3️⃣ Escolha o arquivo guardado. Pronto — os alunos, as AURAS, as skins e o histórico voltam.</div>
-          <div class="hint" style="margin-top:8px;">Em outro computador? <a href="#" id="lnkLoadBackup" style="color:inherit; font-weight:1200;">Carregar backup salvo</a></div>
+        </div>
+        <div class="bigActions">
+          <button class="btn good big" id="btnSaveAllProf2" type="button">💾 Salvar meus dados<small>Baixa um arquivo com tudo: escola, alunos, AURAS, skins e conquistas</small></button>
+          <button class="btn primary big" id="btnOpenSaved" type="button">📂 Abrir dados salvos<small>Escolha o arquivo que você salvou antes</small></button>
+        </div>
+
+        <div>
+          <h2 style="font-size:17px;">📱 Levar para outro aparelho (casa, outro computador, celular)</h2>
+          <p class="hint" style="margin:6px 0 10px; font-size:14px;">Escolha <b>um</b> dos dois jeitos. Os dois levam tudo: escolas, seu nome e matéria, alunos, AURAS, skins, conquistas, tarefas e cores.</p>
+          <div class="waysGrid">
+            <div class="wayCard">
+              <h3>Jeito 1 — pelo link (mais fácil) 🔗</h3>
+              <ol>
+                <li>Clique no botão abaixo para copiar o link da turma.</li>
+                <li>Mande esse link para você mesma (WhatsApp ou e-mail).</li>
+                <li>No outro aparelho, abra o link e confirme. Pronto!</li>
+              </ol>
+              <button class="btn primary big" id="btnCopyTurmaLink2" type="button">🔗 Copiar link da turma</button>
+              <p class="hint" style="margin-top:8px;">Se a turma for muito grande, o link fica bem longo. Nesse caso, use o Jeito 2.</p>
+            </div>
+            <div class="wayCard">
+              <h3>Jeito 2 — pelo arquivo 💾</h3>
+              <ol>
+                <li>Clique em “💾 Salvar meus dados” e guarde o arquivo que baixar (pendrive, e-mail ou Drive).</li>
+                <li>No outro aparelho, abra o painel pelo link.</li>
+                <li>Clique em “📂 Abrir dados salvos” e escolha esse arquivo. Pronto!</li>
+              </ol>
+              <p class="hint">Link do painel: <b>https://vigama.github.io/PAINEL-AURA-PLUS/</b></p>
+            </div>
+          </div>
+          <p class="warnLine" style="margin-top:12px;">⚠️ Mudou alguma coisa depois? Copie o link ou salve o arquivo <b>de novo</b> — o link e o arquivo antigos não se atualizam sozinhos.</p>
+        </div>
           <div class="card hidden" id="saveOptions" style="margin-top:10px;">
-            <div style="font-weight:1300; font-size:13px;">Onde quer guardar o backup?</div>
-            <div class="hint" style="margin:4px 0 10px;">Os dados já foram salvos neste computador. Escolha onde guardar uma cópia para levar para casa:</div>
+            <div style="font-weight:1300; font-size:13px;">Onde quer guardar o arquivo com os seus dados?</div>
+            <div class="hint" style="margin:4px 0 10px;">Pronto: o arquivo já baixou neste aparelho. Se quiser, guarde uma cópia dele num destes lugares:</div>
             <div class="row">
-              <button class="btn primary" id="btnSaveDownload" type="button">💾 Baixar backup (pendrive / computador)</button>
-              <button class="btn good" id="btnSaveEmail" type="button">✉️ Enviar backup por e-mail</button>
-              <button class="btn ghost" id="btnSaveCloud" type="button">☁️ Guardar backup na nuvem (Google Drive)</button>
+              <button class="btn primary" id="btnSaveDownload" type="button">💾 Baixar de novo (pendrive / computador)</button>
+              <button class="btn good" id="btnSaveEmail" type="button">✉️ Enviar por e-mail</button>
+              <button class="btn ghost" id="btnSaveCloud" type="button">☁️ Guardar no Google Drive</button>
               <button class="btn ghost" id="btnSaveShare" type="button">📤 Compartilhar</button>
             </div>
             <div class="row hidden" id="shareChoices" style="margin-top:10px;">
@@ -950,17 +1015,15 @@
               <button class="btn good" id="btnShareEmail2" type="button">✉️ E-mail</button>
               <button class="btn ghost" id="btnShareDrive2" type="button">☁️ Google Drive</button>
             </div>
-            <div class="hint hidden" id="shareHint" style="margin-top:8px;">Escolha um lugar acima. Primeiro baixa o backup — depois é só anexar / subir esse arquivo na conversa, no e-mail ou no Drive.</div>
-            <div class="hint" style="margin-top:8px;">⚠️ O arquivo de backup <b>não abre o painel sozinho</b> — ele só guarda os dados (um monte de letras é normal, é o arquivo de dados). Para abrir o painel em outra máquina, use o link <b>https://vigama.github.io/PAINEL-AURA-PLUS/</b> e depois clique em “Carregar backup salvo” e escolha esse arquivo.</div>
+            <div class="hint hidden" id="shareHint" style="margin-top:8px;">Escolha um lugar acima. Primeiro o arquivo baixa — depois é só anexar esse arquivo na conversa, no e-mail ou no Drive.</div>
+            <div class="hint" style="margin-top:8px;">⚠️ Esse arquivo <b>não abre o painel sozinho</b> — ele só guarda os seus dados. Para abrir em outro aparelho, entre no link <b>https://vigama.github.io/PAINEL-AURA-PLUS/</b> e clique em “📂 Abrir dados salvos”, escolhendo esse arquivo.</div>
           </div>
-        </div>
-        <button class="btn good" id="btnSaveAllProf2" type="button">💾 Salvar dados</button>
       </div>
 
       <div class="teacherGrid">
 
         <!-- Escolas -->
-        <div class="card">
+        <div class="card" id="cardEscola">
           <h3 class="sectionTitle"><span class="step">1</span>🏫 Escola</h3>
           <div class="hr"></div>
 
@@ -978,12 +1041,8 @@
               <label>Nome da escola</label>
               <input type="text" id="inpSchoolName" placeholder="Ex.: Escola Municipal Aurora"/>
             </div>
-            <div style="flex:1 1 240px;">
-              <label>Logo (upload)</label>
-              <input type="file" id="inpSchoolLogo" accept="image/*"/>
-            </div>
             <div style="display:flex; align-items:flex-end;">
-              <button class="btn primary" id="btnAddSchool" type="button">Adicionar Escola</button>
+              <button class="btn primary big" id="btnAddSchool" type="button">➕ Adicionar escola</button>
             </div>
           </div>
 
@@ -999,44 +1058,36 @@
               <input type="text" id="inpTeacherSubject" placeholder="Ex.: Informática e Robótica"/>
             </div>
           </div>
-          <div class="hint" style="margin-top:6px;">O nome e a disciplina aparecem no topo do painel e são salvos junto com os dados (vão no backup).</div>
+          <div class="hint" style="margin-top:6px;">Seu nome e sua matéria aparecem no topo do painel e vão junto quando você salvar ou levar para outro aparelho.</div>
 
-          <div class="hr"></div>
+          <details class="miniOptions">
+            <summary>Mais opções da escola (opcional)</summary>
+            <div style="margin-top:10px;">
+              <label>Foto/logo da escola (opcional)</label>
+              <input type="file" id="inpSchoolLogo" accept="image/*"/>
+            </div>
+            <div class="hr"></div>
           <div class="row">
             <div style="flex:1 1 240px;">
               <label>Código da turma</label>
               <div style="font-size:20px; font-weight:1400; letter-spacing:.08em;" id="turmaCode">AURA-····</div>
-              <div class="hint" style="margin-top:4px;">Guarde este código. Ele identifica a sua turma quando você levar os dados para outro aparelho.</div>
+              <div class="hint" style="margin-top:4px;">Você não precisa decorar este código. Ele só identifica a sua turma.</div>
             </div>
             <div style="display:flex; align-items:flex-end;">
               <button class="btn primary" id="btnCopyTurmaLink" type="button">🔗 Copiar link da turma</button>
             </div>
           </div>
-          <div class="hint" style="margin-top:6px;">O link carrega os dados dentro dele — guarde-o no WhatsApp ou no e-mail. Se a turma for muito grande, o link fica longo; nesse caso, use o backup (o arquivo que o botão “Salvar dados” baixa).</div>
-
-          <div class="hr"></div>
-          <div class="list" id="listSchools"></div>
+          <div class="hint" style="margin-top:6px;">Este é o mesmo link do “Jeito 1”, lá em cima. Se a turma for muito grande, o link fica bem longo; nesse caso, use o arquivo do “Jeito 2”.</div>
+            <div class="hr"></div>
+            <label>Escolas já cadastradas</label>
+            <div class="list" id="listSchools"></div>
+          </details>
         </div>
 
         <!-- Alunos -->
-        <div class="card">
+        <div class="card" id="cardAlunos">
           <h3 class="sectionTitle"><span class="step">2</span>🧑‍🎓 Alunos</h3>
           <div class="hr"></div>
-
-          <div class="row">
-            <div style="flex:1 1 260px;">
-              <label>Importar planilha (CSV)</label>
-              <input type="file" id="inpCsv" accept=".csv,text/csv,.txt,text/plain"/>
-              <div class="hint" style="margin-top:6px;">Aceita CSV com ; , ou tab. Se for .XLSX, salve como CSV no Excel / Planilhas Google: Arquivo → Fazer download → CSV. Baixe o modelo abaixo.</div>
-              <div class="row" style="margin-top:8px;">
-                <button class="btn ghost" id="btnCsvTemplate" type="button">⬇️ Baixar modelo CSV</button>
-              </div>
-              <div class="csvResult hidden" id="csvResult" role="status"></div>
-            </div>
-            <div style="display:flex; align-items:flex-end;">
-              <button class="btn good" id="btnImportCsv" type="button">Importar CSV</button>
-            </div>
-          </div>
 
           <div class="hr"></div>
 
@@ -1072,30 +1123,9 @@
           </div>
 
           <div class="row" style="margin-top:10px;">
-            <div style="flex:1 1 260px;">
-              <label>Skin (upload)</label>
-              <input type="file" id="inpStuAvatar" accept="image/*"/>
-            </div>
             <div style="display:flex; gap:10px; align-items:flex-end;">
-              <button class="btn primary" id="btnSaveStudent" type="button">Adicionar/Atualizar</button>
-              <button class="btn ghost" id="btnClearStudent" type="button">Limpar</button>
-            </div>
-          </div>
-
-          <div class="hr"></div>
-          <div>
-            <label>Foto do aluno — banco de personagens e avatares</label>
-            <div class="hint">Escolha um personagem ou um avatar para o aluno. Clique numa opção: se estiver editando um aluno, a foto muda na hora; se for um aluno novo, ela vai junto quando clicar em “Adicionar/Atualizar”. A foto de verdade (upload acima) continua funcionando.</div>
-            <div class="avatarGrid" id="gridAvatars"></div>
-          </div>
-
-          <div class="hr"></div>
-
-          <div class="row" style="justify-content:space-between;">
-            <div class="hint">Aluno selecionado: <b id="lblSelected">—</b></div>
-            <div class="row">
-              <button class="btn ghost" id="btnClearHistoryProf" type="button">Limpar histórico</button>
-              <button class="btn bad" id="btnDeleteStudent" type="button">Excluir aluno</button>
+              <button class="btn primary" id="btnSaveStudent" type="button">➕ Adicionar aluno</button>
+              <button class="btn ghost" id="btnClearStudent" type="button">Limpar os campos</button>
             </div>
           </div>
 
@@ -1109,12 +1139,61 @@
               <tbody></tbody>
             </table>
           </div>
+          <details class="miniOptions">
+            <summary>Mais opções dos alunos (opcional): foto, lista pronta da escola, excluir</summary>
+          <div class="row" style="margin-top:10px;">
+            <div style="flex:1 1 260px;">
+              <label>Foto do aluno (opcional)</label>
+              <input type="file" id="inpStuAvatar" accept="image/*"/>
+            </div>
+            </div>
+          <div class="hr"></div>
+          <div>
+            <label>Ou escolha uma foto pronta (personagens e rostinhos)</label>
+            <div class="hint">Toque numa foto pronta: se você já escolheu um aluno, a foto muda na hora. Se for um aluno novo, ela vai junto quando clicar em “Adicionar aluno”.</div>
+            <div class="avatarGrid" id="gridAvatars"></div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="row" style="justify-content:space-between;">
+            <div class="hint">Aluno selecionado: <b id="lblSelected">—</b></div>
+            <div class="row">
+              <button class="btn ghost" id="btnClearHistoryProf" type="button">Limpar histórico</button>
+              <button class="btn bad" id="btnDeleteStudent" type="button">Excluir aluno</button>
+            </div>
+          </div>
+
+            <div class="hr"></div>
+          <div class="row">
+            <div style="flex:1 1 260px;">
+              <label>Trazer a lista pronta da escola (planilha)</label>
+              <input type="file" id="inpCsv" accept=".csv,text/csv,.txt,text/plain"/>
+              <div class="hint" style="margin-top:6px;">Se a escola já tem a lista numa planilha, traga ela para cá. No Excel ou nas Planilhas Google: Arquivo → Fazer download → CSV. Depois escolha esse arquivo aqui.</div>
+              <div class="row" style="margin-top:8px;">
+                <button class="btn ghost" id="btnCsvTemplate" type="button">⬇️ Baixar modelo de planilha</button>
+              </div>
+              <div class="csvResult hidden" id="csvResult" role="status"></div>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button class="btn good" id="btnImportCsv" type="button">Trazer os alunos da planilha</button>
+            </div>
+          </div>
+
+          </details>
+
         </div>
 
+      </div>
+
+      <details class="moreOptions">
+        <summary>⚙️ Mais opções (opcional) — tarefas, Skins, cores e guardar o painel</summary>
+        <p class="hint" style="font-size:14px;">Você <b>não precisa</b> mexer em nada aqui para usar o painel. Abra só se quiser mudar alguma coisa.</p>
+        <div class="moreGrid">
         <!-- Tarefas e valor das AURAS -->
         <div class="card">
-          <h3 class="sectionTitle"><span class="step">5</span>🎮 Tarefas e valor das AURAS</h3>
-          <div class="hint">O professor configura quanto vale cada tarefa e quais tarefas farão o aluno farmar AURA ou perder AURA. As mudanças valem na hora e são salvas junto com os dados (vão no backup).</div>
+          <h3 class="sectionTitle">🎮 Tarefas e valor das AURAS</h3>
+          <div class="hint">Só mexa aqui se quiser mudar quanto vale cada tarefa. Do jeito que está, já funciona: cada tarefa vale 100 AURAS. As mudanças valem na hora e vão junto quando você salvar.</div>
           <div class="hr"></div>
           <div class="row">
             <div style="flex:1 1 220px;">
@@ -1153,8 +1232,8 @@
 
         <!-- Skins + Cores -->
         <div class="card">
-          <h3 class="sectionTitle"><span class="step">3</span>🎭 Skins</h3>
-          <div class="hint">Skins e descrições visíveis. Banco de skins: 12 modelos originais para o professor atribuir a qualquer aluno. As 6 primeiras têm poder por AURAS; as do banco são só visuais.</div>
+          <h3 class="sectionTitle">🎭 Skins</h3>
+          <div class="hint">A Skin é a roupinha do aluno no painel. As 6 primeiras dão poder quando o aluno junta AURAS; as outras são só enfeite. Você também pode dar a Skin na tela do Aluno.</div>
 
           <div class="hr"></div>
           <div class="row" style="justify-content:space-between;">
@@ -1166,7 +1245,7 @@
           <div class="skinsGrid" id="gridSkins"></div>
 
           <div class="hr"></div>
-          <h3 class="sectionTitle"><span class="step">4</span>🎨 Cores e fundo</h3>
+          <h3 class="sectionTitle">🎨 Cores e fundo</h3>
           <div class="hint">As cores são globais: mudam o painel do professor e do aluno ao mesmo tempo.</div>
           <div style="font-weight:1200; font-size:12px; margin-bottom:8px;">Paletas prontas</div>
           <div class="chipRow" id="chipsPal"></div>
@@ -1200,7 +1279,26 @@
         </div>
 
 
+      <!-- INSTALAÇÃO -->
+      <div class="installBar" role="region" aria-label="Instalar no computador">
+        <div style="flex:1 1 320px;">
+          <h2>⬇️ Guardar o painel neste computador (opcional)</h2>
+          <p class="hint" style="margin:6px 0 0;">Você não precisa disto para usar o painel — o link já funciona. Só guarde uma cópia se quiser abrir sem internet.</p>
+          <div id="installSteps" class="hint hidden" style="margin-top:8px; line-height:1.6;">
+            <b>Como instalar:</b><br/>
+            1️⃣ Clique em “Baixar o Painel para o computador”.<br/>
+            2️⃣ Salve o arquivo numa pasta, por exemplo “Painel-AURAS”.<br/>
+            3️⃣ Dê duplo clique no arquivo para abrir no navegador.<br/>
+            4️⃣ Os dados ficam salvos neste navegador. Para continuar em outro aparelho, use “💾 Salvar meus dados” e guarde o arquivo com os seus dados.
+          </div>
+        </div>
+        <button class="btn primary" id="btnDownloadPanel" type="button">⬇️ Baixar o Painel para o computador</button>
+        <button class="btn ghost" id="btnCopyPanelLink" type="button">🔗 Copiar link do painel</button>
+        <button class="btn ghost" id="btnHowInstall" type="button">Como guardar</button>
       </div>
+
+        </div>
+      </details>
     </div>
   </section>
 
@@ -1213,7 +1311,8 @@
         <span>10 ❤️ • 500 AURAS por ❤️ • Começa em 0 • Máx: 5000</span>
       </div>
       <div class="row" style="justify-content:flex-end;">
-        <button class="btn good" id="btnSaveAllAluno" type="button">💾 Salvar dados</button>
+        <button class="btn good" id="btnSaveAllAluno" type="button">💾 Salvar meus dados</button>
+        <button class="btn primary" id="btnOpenSavedAluno" type="button">📂 Abrir dados salvos</button>
         <span class="saveStatus" id="saveStatusAluno">Ainda não salvo nesta sessão.</span>
         <span class="btn ghost" style="pointer-events:none;">
           🎯 <span id="lblCount">0 alunos</span>
@@ -1253,7 +1352,7 @@
             <div><label>Cor 3</label><input type="color" id="alunoC3"></div>
             <button class="btn primary" id="btnApplyColorsAluno" type="button">Aplicar (Aluno)</button>
           </div>
-          <div class="hint" style="margin-top:6px;">As cores são globais (mudam o painel do app inteiro). Para continuar na próxima aula, use “💾 Salvar dados” no topo e guarde o backup JSON — ele salva nome, série, turma, escola, AURAS, skin e histórico.</div>
+          <div class="hint" style="margin-top:6px;">As cores mudam o painel inteiro. Para continuar em outro aparelho, use “💾 Salvar meus dados” e guarde o arquivo com os seus dados.</div>
         </div>
 
         <div class="playerArea">
@@ -1384,11 +1483,11 @@
 
 <div class="wizardOverlay" id="wizardOverlay" role="dialog" aria-label="Passo a passo">
   <div class="wizardBox">
-    <h2>👋 Vamos começar?</h2>
-    <div class="hint">São só 3 passos. Você pode voltar aqui quando quiser, no botão “Ajuda / Passo a passo”.</div>
+    <h2>👋 Mini tutorial</h2>
+    <div class="hint">São 5 passos curtinhos: começar, salvar e abrir em outro aparelho. Volte aqui quando quiser, no botão “Ajuda / Mini tutorial”.</div>
     <div class="wizardStepTitle" id="wizardStepTitle">Passo 1 de 3</div>
     <div class="wizardStepText" id="wizardStepText"></div>
-    <div class="wizardDots" id="wizardDots">● ○ ○</div>
+    <div class="wizardDots" id="wizardDots">● ○ ○ ○ ○</div>
     <div class="row">
       <button class="btn primary" id="btnWizardNext" type="button">Próximo ➡️</button>
       <button class="btn ghost" id="btnWizardSkip" type="button">Pular</button>
@@ -1691,9 +1790,11 @@
     return true;
   }
   const WIZARD_STEPS=[
-    { title:"Passo 1 de 3 — Sua escola e você", text:"Escreva o nome da escola, o seu nome e a sua matéria na seção “Escola”. É só isso para começar.", target:"inpSchoolName", tab:"prof" },
-    { title:"Passo 2 de 3 — Seus alunos", text:"Escreva o nome de cada aluno, a série e a turma, e clique em “Adicionar”. Para vários alunos de uma vez, escreva um nome em cada linha no campo “Adicionar vários alunos”. Ou traga a lista pronta da escola.", target:"inpStuName", tab:"prof" },
-    { title:"Passo 3 de 3 — Dar AURAS", text:"Clique num aluno, abra o painel do Aluno e clique em “Aplicar tarefa”. Cada tarefa vale as AURAS que você escolheu. Quando o aluno chegar a 5000, aparece a comemoração!", target:"stuTask", tab:"aluno" }
+    { title:"Passo 1 de 5 — Sua escola e você 🏫", text:"No cartão “1 Escola”, escreva o nome da escola e clique em “Adicionar escola”. Depois escreva o seu nome e a sua matéria. É só isso para começar.", target:"inpSchoolName", tab:"prof" },
+    { title:"Passo 2 de 5 — Seus alunos 🧑‍🎓", text:"No cartão “2 Alunos”, escreva a série e a turma. Para vários alunos de uma vez, escreva um nome em cada linha e clique em “Adicionar alunos”.", target:"inpBulkStudents", tab:"prof" },
+    { title:"Passo 3 de 5 — Dar AURAS ⭐", text:"Clique no botão “3 Aplicar tarefa” (ou na aba Aluno), escolha o aluno e clique em “Aplicar tarefa”. Cada tarefa vale 100 AURAS. Com 5.000, aparece a comemoração!", target:"stuTask", tab:"aluno" },
+    { title:"Passo 4 de 5 — Salvar 💾", text:"O painel salva sozinho neste aparelho. Para não perder nada, clique em “💾 Salvar meus dados”: baixa um arquivo com tudo (escola, alunos, AURAS, skins e conquistas). Guarde esse arquivo.", target:"btnSaveAllProf2", tab:"prof" },
+    { title:"Passo 5 de 5 — Abrir em outro aparelho 📱", text:"Jeito 1 (mais fácil): clique em “🔗 Copiar link da turma”, mande o link para você e abra no outro aparelho. Jeito 2: no outro aparelho, abra o painel e clique em “📂 Abrir dados salvos”, escolhendo o arquivo guardado. Mudou algo depois? Copie ou salve de novo.", target:"btnOpenSaved", tab:"prof" }
   ];
   let wizardStep=0;
   function showWizardStep(i){
@@ -1701,7 +1802,7 @@
     const s=WIZARD_STEPS[i];
     $("wizardStepTitle").textContent=s.title;
     $("wizardStepText").textContent=s.text;
-    $("wizardDots").textContent=["● ○ ○","○ ● ○","○ ○ ●"][i];
+    $("wizardDots").textContent=WIZARD_STEPS.map((_,k)=>k===i?"●":"○").join(" ");
     $("btnWizardNext").textContent = i<WIZARD_STEPS.length-1 ? "Próximo ➡️" : "Começar a usar 🚀";
   }
   function openWizard(){
@@ -1751,7 +1852,7 @@
     const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
     const a=document.createElement("a");
     a.href=URL.createObjectURL(blob);
-    a.download=`backup_auras_${stamp}.json`;
+    a.download=`meus-dados-auras_${stamp}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(a.href);
   }
@@ -1760,32 +1861,32 @@
     try{ saveState(); }catch(e){ showToast("Não consegui salvar neste navegador 😕"); return; }
     downloadJsonBackup();
     const t=stampNow();
-    const p=$("saveStatusProf"); if(p) p.textContent=`Salvo às ${t} ✅ — backup baixado. Guarde esse arquivo para abrir em outro aparelho.`;
-    const a=$("saveStatusAluno"); if(a) a.textContent=`Salvo às ${t} ✅ — backup baixado. Guarde esse arquivo para abrir em outro aparelho.`;
+    const p=$("saveStatusProf"); if(p) p.textContent=`Salvo às ${t} ✅ — arquivo com os seus dados baixado. Guarde esse arquivo para abrir em outro aparelho.`;
+    const a=$("saveStatusAluno"); if(a) a.textContent=`Salvo às ${t} ✅ — arquivo com os seus dados baixado. Guarde esse arquivo para abrir em outro aparelho.`;
     const opt=$("saveOptions"); if(opt) opt.classList.remove("hidden");
-    showToast(`Dados salvos às ${t} 💾 — backup baixado`);
+    showToast(`Dados salvos às ${t} 💾 — arquivo baixado`);
     if(opt) opt.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
   function emailBackup(){
     downloadJsonBackup();
     const d=new Date().toLocaleDateString("pt-BR");
-    const subject=encodeURIComponent(`Backup Painel de AURAS — ${d}`);
-    const body=encodeURIComponent(`Olá!\n\nSegue em anexo o backup do Painel de AURAS de ${d}, com alunos, AURAS, skins e histórico.\n\nPara usar em casa: abra o link do painel e clique em "Carregar backup salvo", depois escolha esse arquivo.\n\nLink do painel: https://vigama.github.io/PAINEL-AURA-PLUS/`);
+    const subject=encodeURIComponent(`Meus dados do Painel de AURAS — ${d}`);
+    const body=encodeURIComponent(`Olá!\n\nSegue em anexo o arquivo com os meus dados do Painel de AURAS de ${d} (alunos, AURAS, skins e conquistas).\n\nPara abrir em outro aparelho: abra o link do painel e clique em "Abrir dados salvos", depois escolha esse arquivo.\n\nLink do painel: https://vigama.github.io/PAINEL-AURA-PLUS/`);
     window.location.href=`mailto:?subject=${subject}&body=${body}`;
     showToast("Arquivo baixado — anexe-o no e-mail ✉️");
   }
   function cloudBackup(){
     downloadJsonBackup();
     window.open("https://drive.google.com/drive/my-drive","_blank","noopener");
-    showToast("Backup baixado — suba-o no Google Drive. Depois, abra o painel pelo link e carregue esse backup. ☁️");
+    showToast("Arquivo baixado — guarde no Google Drive. Depois, abra o painel pelo link e clique em Abrir dados salvos. ☁️");
   }
   async function shareBackup(){
     const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
     const d=new Date();
     const stamp=d.toISOString().slice(0,10)+"_"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
-    const file=new File([blob],`backup_auras_${stamp}.json`,{type:"application/json"});
+    const file=new File([blob],`meus-dados-auras_${stamp}.json`,{type:"application/json"});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file], title:"Backup Painel de AURAS", text:"Backup do Painel de AURAS com alunos, AURAS, skins e histórico."}); return; }catch(e){ /* usuário cancelou */ return; }
+      try{ await navigator.share({files:[file], title:"Meus dados do Painel de AURAS", text:"Arquivo com os meus dados do Painel de AURAS: alunos, AURAS, skins e conquistas."}); return; }catch(e){ /* usuário cancelou */ return; }
     }
     downloadJsonBackup();
     showToast("Compartilhar não disponível aqui — arquivo baixado 📤");
@@ -3107,12 +3208,16 @@
   const bw=$("btnWizard"); if(bw) bw.onclick=openWizard;
   const bwn=$("btnWizardNext"); if(bwn) bwn.onclick=wizardNext;
   const bws=$("btnWizardSkip"); if(bws) bws.onclick=closeWizard;
-  const bct=$("btnCopyTurmaLink");
-  if(bct) bct.onclick=async ()=>{
+  async function copyTurmaLink(){
     const link=buildTurmaLink();
-    try{ await navigator.clipboard.writeText(link); showToast("Link da turma copiado 🔗 — cole no WhatsApp ou no e-mail."); }
+    try{ await navigator.clipboard.writeText(link); showToast("Link da turma copiado 🔗 — mande para você no WhatsApp ou no e-mail e abra no outro aparelho."); }
     catch(e){ prompt("Copie o link da turma:", link); }
-  };
+  }
+  const bct=$("btnCopyTurmaLink"); if(bct) bct.onclick=copyTurmaLink;
+  const bct2=$("btnCopyTurmaLink2"); if(bct2) bct2.onclick=copyTurmaLink;
+  const bs1=$("btnStep1"); if(bs1) bs1.onclick=()=>{ const el=$("cardEscola"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); const f=$("inpSchoolName"); if(f) setTimeout(()=>f.focus(),350); };
+  const bs2=$("btnStep2"); if(bs2) bs2.onclick=()=>{ const el=$("cardAlunos"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); const f=$("inpBulkStudents"); if(f) setTimeout(()=>f.focus(),350); };
+  const bs3=$("btnStep3"); if(bs3) bs3.onclick=()=>setTab("aluno");
   const bba=$("btnBulkAddStudents"); if(bba) bba.onclick=addBulkStudents;
 
   $("btnAddSchool").onclick=addSchool;
@@ -3143,7 +3248,7 @@
   $("btnSaveAllProf").onclick=saveAllData;
   $("btnSaveAllProf2").onclick=saveAllData;
   $("btnSaveAllAluno").onclick=saveAllData;
-  const bdl=$("btnSaveDownload"); if(bdl) bdl.onclick=()=>{ downloadJsonBackup(); showToast("Backup baixado 💾 — guarde no pendrive ou no computador."); };
+  const bdl=$("btnSaveDownload"); if(bdl) bdl.onclick=()=>{ downloadJsonBackup(); showToast("Arquivo baixado 💾 — guarde no pendrive ou no computador."); };
   const bem=$("btnSaveEmail"); if(bem) bem.onclick=emailBackup;
   const bcl=$("btnSaveCloud"); if(bcl) bcl.onclick=cloudBackup;
   const bsh=$("btnSaveShare"); if(bsh) bsh.onclick=()=>{
@@ -3153,9 +3258,9 @@
   };
   const bzw=$("btnShareWhats"); if(bzw) bzw.onclick=()=>{
     downloadJsonBackup();
-    const text=encodeURIComponent("Backup do Painel de AURAS — abra o painel em https://vigama.github.io/PAINEL-AURA-PLUS/ e clique em Carregar backup salvo, depois escolha o arquivo que acabei de baixar.");
+    const text=encodeURIComponent("Meus dados do Painel de AURAS — abra o painel em https://vigama.github.io/PAINEL-AURA-PLUS/ e clique em Abrir dados salvos, depois escolha o arquivo que acabei de baixar.");
     window.open(`https://wa.me/?text=${text}`,"_blank","noopener");
-    showToast("Backup baixado — anexe-o no WhatsApp 💬");
+    showToast("Arquivo baixado — anexe no WhatsApp 💬");
   };
   const bse=$("btnShareEmail2"); if(bse) bse.onclick=emailBackup;
   const bsd=$("btnShareDrive2"); if(bsd) bsd.onclick=cloudBackup;
@@ -3229,7 +3334,7 @@
 
   function exportJson(){
     downloadJsonBackup();
-    showToast("Backup exportado 📦");
+    showToast("Arquivo com os seus dados baixado 📦");
   }
   function importJson(){
     const inp=document.createElement("input");
@@ -3238,6 +3343,10 @@
       const f=inp.files[0]; if(!f) return;
       try{
         const obj=JSON.parse(await f.text());
+        if(!obj || typeof obj!=="object" || !Array.isArray(obj.students) || !Array.isArray(obj.schools)){
+          showToast("Esse arquivo não parece ser dos dados do painel 😕"); return;
+        }
+        if(!confirm("Abrir esses dados? Eles vão substituir o que está neste aparelho agora.")) return;
         state=obj;
         if(!Array.isArray(state.tasks) || !state.tasks.length) state.tasks=TASKS_DEFAULT.map(x=>({...x}));
         state.tasks=state.tasks.filter(x=>x && typeof x.id==="string" && typeof x.label==="string").map(x=>({
@@ -3261,8 +3370,9 @@
           if(typeof s.auras!=="number") s.auras=MIN_AURAS;
           s.auras=clamp(s.auras, MIN_AURAS, MAX_AURAS);
         });
-        saveState(); renderAll(); showToast("Backup importado ✅");
-      }catch{ showToast("JSON inválido 😕"); }
+        ensureTurmaCode();
+        saveState(); renderAll(); showToast("Dados abertos ✅ — escola, alunos, AURAS e conquistas voltaram.");
+      }catch{ showToast("Não consegui abrir esse arquivo 😕"); }
     };
     inp.click();
   }
@@ -3273,8 +3383,8 @@
     showToast("Tudo zerado 🧨");
   }
 
-  const lnkLoad=$("lnkLoadBackup");
-  if(lnkLoad) lnkLoad.onclick=(e)=>{ e.preventDefault(); importJson(); };
+  const btnOpen=$("btnOpenSaved"); if(btnOpen) btnOpen.onclick=importJson;
+  const btnOpenA=$("btnOpenSavedAluno"); if(btnOpenA) btnOpenA.onclick=importJson;
 
   /* INIT */
   const turmaLoaded=loadTurmaFromHash();
